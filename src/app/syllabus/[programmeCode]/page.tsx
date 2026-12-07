@@ -118,18 +118,18 @@ export default async function ProgrammeSemestersPage({ params: paramsPromise, se
         {/* Back link */}
         <Link
           href="/engineering"
-          className="inline-flex items-center text-xs sm:text-sm font-semibold text-slate-500 hover:text-blue-600 transition"
+          className="inline-flex items-center text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition"
         >
           <ChevronLeft className="h-4 w-4 mr-1" />
           Back to Engineering Programs
         </Link>
 
         {/* Programme Header Card */}
-        <div className="card-hero bg-white border border-slate-200 p-6 sm:p-10 rounded-2xl shadow-sm">
-          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b border-slate-100">
+        <div className="card-hero bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-6 sm:p-10 rounded-2xl shadow-sm">
+          <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b border-slate-100 dark:border-slate-700/80">
             <div>
-              <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-blue-800 uppercase tracking-wider mb-2">
-                <span className="px-2.5 py-0.5 bg-blue-50 rounded-full border border-blue-200">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-blue-800 dark:text-blue-300 uppercase tracking-wider mb-2">
+                <span className="px-2.5 py-0.5 bg-blue-50 dark:bg-blue-950/60 rounded-full border border-blue-200 dark:border-blue-800/70">
                   {programme.degreeLevel}
                 </span>
                 <span>•</span>
@@ -139,24 +139,24 @@ export default async function ProgrammeSemestersPage({ params: paramsPromise, se
                     <span>•</span>
                     <span className={`px-2 py-0.5 rounded-full text-[11px] font-bold ${
                       isLateralSelected
-                        ? "bg-purple-100 text-purple-900 border border-purple-200"
-                        : "bg-blue-100 text-blue-900 border border-blue-200"
+                        ? "bg-purple-100 dark:bg-purple-900/50 text-purple-900 dark:text-purple-200 border border-purple-200 dark:border-purple-800/70"
+                        : "bg-blue-100 dark:bg-blue-900/50 text-blue-900 dark:text-blue-200 border border-blue-200 dark:border-blue-800/70"
                     }`}>
                       {isLateralSelected ? `Lateral Entry Scheme (Sem ${getLateralSemesterRangeRoman(canonicalCode)})` : `Regular ${activeDetails.durationYears}-Year Scheme`}
                     </span>
                   </>
                 )}
                 {isLateralSelected && activeDetails.officialCode && (
-                  <span className="px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-indigo-100 text-indigo-900 border border-indigo-200">
+                  <span className="px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-indigo-100 dark:bg-indigo-900/50 text-indigo-900 dark:text-indigo-200 border border-indigo-200 dark:border-indigo-800/70">
                     {activeDetails.officialCode}
                   </span>
                 )}
               </div>
 
-              <h1 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight">
+              <h1 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">
                 {programme.name}
                 {isLateralSelected && (
-                  <span className="text-blue-700 text-xl sm:text-2xl font-bold ml-2">
+                  <span className="text-blue-700 dark:text-blue-300 text-xl sm:text-2xl font-bold ml-2">
                     (Lateral Entry)
                   </span>
                 )}
@@ -166,40 +166,40 @@ export default async function ProgrammeSemestersPage({ params: paramsPromise, se
               </p>
             </div>
 
-            <div className="flex items-center space-x-3 bg-slate-50 px-4 py-3 rounded-xl border border-slate-200 shrink-0">
-              <Calendar className="h-5 w-5 text-blue-600 flex-shrink-0" />
+            <div className="flex items-center space-x-3 bg-slate-50 dark:bg-slate-900 px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 shrink-0">
+              <Calendar className="h-5 w-5 text-blue-600 dark:text-blue-400 flex-shrink-0" />
               <div className="text-xs">
                 <span className="block text-slate-400 font-medium">Curriculum Scheme</span>
-                <span className="font-bold text-slate-900">{currentCurriculum?.regulationName || "Session 2023-24"}</span>
+                <span className="font-bold text-slate-900 dark:text-slate-100">{currentCurriculum?.regulationName || "Session 2023-24"}</span>
               </div>
             </div>
           </div>
 
           {/* Quick Overview Summary */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-6">
-            <div className="bg-slate-50 p-4 rounded-xl border border-slate-100">
-              <span className="block text-xs text-slate-500">Duration</span>
-              <span className="text-base font-bold text-slate-900">{activeDetails.durationYears} Academic Years</span>
+            <div className="bg-slate-50 dark:bg-slate-900 p-4 rounded-xl border border-slate-100 dark:border-slate-700/80">
+              <span className="block text-xs text-slate-500 dark:text-slate-400">Duration</span>
+              <span className="text-base font-bold text-slate-900 dark:text-slate-100">{activeDetails.durationYears} Academic Years</span>
             </div>
-            <div className="bg-slate-50 p-4 rounded-xl border border-slate-100">
-              <span className="block text-xs text-slate-500">Active Semesters</span>
-              <span className="text-base font-bold text-slate-900">{semesters.length} Semesters ({activeDetails.minSemester}–{activeDetails.maxSemester})</span>
+            <div className="bg-slate-50 dark:bg-slate-900 p-4 rounded-xl border border-slate-100 dark:border-slate-700/80">
+              <span className="block text-xs text-slate-500 dark:text-slate-400">Active Semesters</span>
+              <span className="text-base font-bold text-slate-900 dark:text-slate-100">{semesters.length} Semesters ({activeDetails.minSemester}–{activeDetails.maxSemester})</span>
             </div>
-            <div className="bg-slate-50 p-4 rounded-xl border border-slate-100">
-              <span className="block text-xs text-slate-500">Total Subjects</span>
-              <span className="text-base font-bold text-slate-900">
+            <div className="bg-slate-50 dark:bg-slate-900 p-4 rounded-xl border border-slate-100 dark:border-slate-700/80">
+              <span className="block text-xs text-slate-500 dark:text-slate-400">Total Subjects</span>
+              <span className="text-base font-bold text-slate-900 dark:text-slate-100">
                 {totalSubjectsCount} Subjects
               </span>
             </div>
-            <div className="bg-slate-50 p-4 rounded-xl border border-slate-100">
-              <span className="block text-xs text-slate-500">Degree Credits</span>
-              <span className="text-base font-bold text-slate-900">
+            <div className="bg-slate-50 dark:bg-slate-900 p-4 rounded-xl border border-slate-100 dark:border-slate-700/80">
+              <span className="block text-xs text-slate-500 dark:text-slate-400">Degree Credits</span>
+              <span className="text-base font-bold text-slate-900 dark:text-slate-100">
                 {creditConfig?.officialDegreeCredits
                   ? `${creditConfig.officialDegreeCredits.toFixed(1)} Credits`
                   : `${totalCreditsCount.toFixed(1)} Credits`}
               </span>
               {creditConfig?.officialDegreeCredits && totalCreditsCount > creditConfig.officialDegreeCredits && (
-                <span className="block text-[10px] text-slate-500 font-medium mt-0.5">
+                <span className="block text-[10px] text-slate-500 dark:text-slate-400 font-medium mt-0.5">
                   ({totalCreditsCount.toFixed(1)} in course pool)
                 </span>
               )}
@@ -208,19 +208,19 @@ export default async function ProgrammeSemestersPage({ params: paramsPromise, se
 
           {/* Lateral Entry Pathway Callout */}
           {isLateralSelected && (
-            <div className="mt-6 p-4 sm:p-5 rounded-xl bg-purple-50/80 border border-purple-200 text-purple-950 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="mt-6 p-4 sm:p-5 rounded-xl bg-purple-50/80 dark:bg-purple-950/45 border border-purple-200 dark:border-purple-800/70 text-purple-950 dark:text-purple-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="space-y-1">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-purple-700 bg-purple-100 px-2 py-0.5 rounded border border-purple-200">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-purple-700 dark:text-purple-300 bg-purple-100 dark:bg-purple-900/50 px-2 py-0.5 rounded border border-purple-200 dark:border-purple-800/70">
                   Lateral Entry Pathway (Direct Admission to 2nd Year)
                 </span>
-                <p className="text-xs sm:text-sm text-purple-900 leading-relaxed">
+                <p className="text-xs sm:text-sm text-purple-900 dark:text-purple-200 leading-relaxed">
                   Students join directly in <strong>Semester III</strong> and follow the verified curriculum through <strong>Semester {getLateralSemesterRangeRoman(canonicalCode).split("–")[1] || "VIII"}</strong>. 
                   Displaying <strong>{semesters.length} active semesters</strong> and <strong>{totalSubjectsCount} subjects</strong>.
                 </p>
               </div>
               <Link
                 href={`/syllabus/${programme.code}`}
-                className="shrink-0 text-xs font-bold text-purple-800 hover:text-purple-950 bg-white px-3.5 py-2 rounded-lg border border-purple-200 shadow-2xs hover:shadow-xs transition flex items-center"
+                className="shrink-0 text-xs font-bold text-purple-800 dark:text-purple-300 hover:text-purple-950 dark:hover:text-purple-100 bg-white dark:bg-slate-800 px-3.5 py-2 rounded-lg border border-purple-200 dark:border-purple-800/70 shadow-2xs hover:shadow-xs transition flex items-center"
               >
                 <span>Switch to {admissionConfig?.regular?.durationYears || programme.durationYears}-Year Regular Scheme</span>
                 <ArrowRight className="h-3 w-3 ml-1" />
@@ -240,27 +240,27 @@ export default async function ProgrammeSemestersPage({ params: paramsPromise, se
 
         {/* Semester Selection Grid */}
         {semesters.length === 0 ? (
-          <div className="card-hero bg-white border border-slate-200 p-8 sm:p-12 text-center space-y-4 rounded-2xl">
-            <div className="w-14 h-14 bg-amber-50 text-amber-700 rounded-full flex items-center justify-center mx-auto border border-amber-200">
+          <div className="card-hero bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-8 sm:p-12 text-center space-y-4 rounded-2xl">
+            <div className="w-14 h-14 bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 rounded-full flex items-center justify-center mx-auto border border-amber-200 dark:border-amber-800/70">
               <BookOpen className="w-7 h-7" />
             </div>
-            <h2 className="font-heading text-xl font-bold text-slate-900">
+            <h2 className="font-heading text-xl font-bold text-slate-900 dark:text-slate-100">
               Official University Syllabus Document Pending
             </h2>
-            <p className="text-sm text-slate-600 max-w-lg mx-auto leading-relaxed">
+            <p className="text-sm text-slate-600 dark:text-slate-300 max-w-lg mx-auto leading-relaxed">
               In accordance with university source priority and our strict zero-hallucination policy, semester-wise subjects are only published when official university syllabus PDFs are ingested.
             </p>
             <div className="pt-2 flex flex-wrap justify-center gap-3">
               <Link
                 href={`/programmes/${encodeURIComponent(programme.code)}`}
-                className="inline-flex items-center space-x-1.5 px-4 py-2.5 bg-brand-navy hover:bg-slate-900 text-white rounded-lg text-xs font-bold transition"
+                className="inline-flex items-center space-x-1.5 px-4 py-2.5 bg-brand-navy dark:bg-blue-600 hover:bg-slate-900 dark:hover:bg-blue-500 text-white rounded-lg text-xs font-bold transition"
               >
                 <span>View Programme Details & Eligibility</span>
                 <ArrowRight className="w-4 h-4 ml-1" />
               </Link>
               <Link
                 href="/engineering"
-                className="inline-flex items-center space-x-1.5 px-4 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold transition"
+                className="inline-flex items-center space-x-1.5 px-4 py-2.5 bg-slate-100 dark:bg-slate-700/70 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 rounded-lg text-xs font-semibold transition"
               >
                 <span>Browse Engineering Programs</span>
               </Link>
@@ -269,11 +269,11 @@ export default async function ProgrammeSemestersPage({ params: paramsPromise, se
         ) : (
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="font-heading text-xl sm:text-2xl font-bold text-slate-900 flex items-center">
-                <Layers className="h-5 w-5 mr-2 text-blue-600" />
+              <h2 className="font-heading text-xl sm:text-2xl font-bold text-slate-900 dark:text-slate-100 flex items-center">
+                <Layers className="h-5 w-5 mr-2 text-blue-600 dark:text-blue-400" />
                 {isLateralSelected ? `Lateral Entry Semesters (Sem ${getLateralSemesterRangeRoman(canonicalCode)})` : "Choose Semester"}
               </h2>
-              <span className="text-xs text-slate-500">
+              <span className="text-xs text-slate-500 dark:text-slate-400">
                 {isLateralSelected ? `Semesters ${activeDetails.minSemester} to ${activeDetails.maxSemester} active` : "Select a semester to inspect prescribed subjects"}
               </span>
             </div>
@@ -288,30 +288,30 @@ export default async function ProgrammeSemestersPage({ params: paramsPromise, se
                 return (
                   <div
                     key={sem.id}
-                    className="card-standard p-5 sm:p-6 bg-white border border-slate-200 rounded-xl hover:border-blue-400 hover:shadow-md transition-all duration-200 flex flex-col justify-between group"
+                    className="card-standard p-5 sm:p-6 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl hover:border-blue-400 dark:hover:border-blue-500 hover:shadow-md transition-all duration-200 flex flex-col justify-between group"
                   >
                     <div>
                       {/* Semester Number Header */}
                       <div className="flex items-center justify-between mb-3">
-                        <span className="w-8 h-8 rounded-lg bg-blue-50 text-blue-700 font-bold text-sm flex items-center justify-center border border-blue-200">
+                        <span className="w-8 h-8 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 font-bold text-sm flex items-center justify-center border border-blue-200 dark:border-blue-800/70">
                           {sem.semesterNumber}
                         </span>
-                        <span className="text-xs font-semibold px-2 py-0.5 bg-slate-100 text-slate-600 rounded">
+                        <span className="text-xs font-semibold px-2 py-0.5 bg-slate-100 dark:bg-slate-700/70 text-slate-600 dark:text-slate-300 rounded">
                           {sem.subjects.length} Subjects
                         </span>
                       </div>
 
-                      <h3 className="font-heading text-lg font-bold text-slate-900 group-hover:text-blue-600 transition mb-2">
+                      <h3 className="font-heading text-lg font-bold text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition mb-2">
                         {sem.title}
                       </h3>
 
                       {/* Breakdown */}
-                      <div className="space-y-1.5 text-xs text-slate-600 mb-5">
-                        <div className="flex items-center justify-between py-1 border-b border-slate-100">
-                          <span className="text-slate-500">
+                      <div className="space-y-1.5 text-xs text-slate-600 dark:text-slate-300 mb-5">
+                        <div className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-slate-700/80">
+                          <span className="text-slate-500 dark:text-slate-400">
                             {creditConfig?.semesters?.[sem.semesterNumber] ? "Prescribed Credits:" : "Total Credits:"}
                           </span>
-                          <strong className="text-slate-900 font-semibold">
+                          <strong className="text-slate-900 dark:text-slate-100 font-semibold">
                             {(creditConfig?.semesters?.[sem.semesterNumber]?.prescribedCredits || totalCredits).toFixed(1)}
                             {creditConfig?.semesters?.[sem.semesterNumber] && totalCredits > creditConfig.semesters[sem.semesterNumber].prescribedCredits && (
                               <span className="text-[10px] font-normal text-slate-400 ml-1">
@@ -320,20 +320,20 @@ export default async function ProgrammeSemestersPage({ params: paramsPromise, se
                             )}
                           </strong>
                         </div>
-                        <div className="flex items-center justify-between py-1 border-b border-slate-100">
-                          <span className="text-slate-500">Course Breakdown:</span>
-                          <span className="text-slate-700">
+                        <div className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-slate-700/80">
+                          <span className="text-slate-500 dark:text-slate-400">Course Breakdown:</span>
+                          <span className="text-slate-700 dark:text-slate-200">
                             {theoryCount} Theory • {practicalCount} Lab
                           </span>
                         </div>
                         {electiveCount > 0 && (
-                          <div className="flex items-center justify-between py-1 border-b border-slate-100 text-amber-700">
+                          <div className="flex items-center justify-between py-1 border-b border-slate-100 dark:border-slate-700/80 text-amber-700 dark:text-amber-300">
                             <span>Electives Available:</span>
                             <span className="font-semibold">{electiveCount} Courses</span>
                           </div>
                         )}
                         {creditConfig?.semesters?.[sem.semesterNumber]?.electiveRule && (
-                          <div className="p-2 mt-1 rounded bg-blue-50/70 border border-blue-200 text-[11px] text-blue-900 font-medium leading-tight">
+                          <div className="p-2 mt-1 rounded bg-blue-50/70 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800/70 text-[11px] text-blue-900 dark:text-blue-200 font-medium leading-tight">
                             {creditConfig.semesters[sem.semesterNumber].electiveRule}
                           </div>
                         )}
@@ -342,7 +342,7 @@ export default async function ProgrammeSemestersPage({ params: paramsPromise, se
 
                     <Link
                       href={`/syllabus/${encodeURIComponent(programme.code)}/semester/${sem.semesterNumber}${isLateralSelected ? "?entry=lateral" : ""}`}
-                      className="w-full inline-flex items-center justify-between px-3.5 py-2.5 text-xs font-bold text-blue-700 bg-blue-50 hover:bg-blue-600 hover:text-white rounded-lg transition"
+                      className="w-full inline-flex items-center justify-between px-3.5 py-2.5 text-xs font-bold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-600 hover:text-white rounded-lg transition"
                     >
                       <span>View Subjects</span>
                       <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />

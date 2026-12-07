@@ -9,10 +9,10 @@ export interface BreadcrumbItem {
 
 export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="w-full min-w-0 flex items-center space-x-2 text-xs sm:text-sm text-slate-500 overflow-x-auto py-1.5 no-scrollbar">
+    <nav aria-label="Breadcrumb" className="w-full min-w-0 flex items-center space-x-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400 overflow-x-auto py-1.5 no-scrollbar">
       <Link
         href="/"
-        className="flex items-center text-slate-500 hover:text-blue-600 transition font-medium whitespace-nowrap shrink-0"
+        className="flex items-center text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition font-medium whitespace-nowrap shrink-0"
       >
         <Home className="h-3.5 w-3.5 sm:h-4 sm:w-4 mr-1 text-slate-400" />
         <span>Home</span>
@@ -25,12 +25,12 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
             {item.href && !isLast ? (
               <Link
                 href={item.href}
-                className="hover:text-blue-600 transition font-medium whitespace-nowrap shrink-0"
+                className="hover:text-blue-600 dark:hover:text-blue-400 transition font-medium whitespace-nowrap shrink-0"
               >
                 {item.label}
               </Link>
             ) : (
-              <span className={`whitespace-nowrap shrink-0 ${isLast ? "font-semibold text-slate-900" : ""}`}>
+              <span className={`whitespace-nowrap shrink-0 ${isLast ? "font-semibold text-slate-900 dark:text-slate-100" : ""}`}>
                 {item.label}
               </span>
             )}

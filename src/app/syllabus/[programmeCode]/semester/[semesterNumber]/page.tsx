@@ -135,7 +135,7 @@ export default async function SemesterSubjectsPage({ params: paramsPromise, sear
         {/* Back Link */}
         <Link
           href={`/syllabus/${encodeURIComponent(programme.code)}${isLateralSelected ? "?entry=lateral" : ""}`}
-          className="inline-flex items-center text-xs sm:text-sm font-semibold text-slate-500 hover:text-blue-600 transition"
+          className="inline-flex items-center text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition"
         >
           <ChevronLeft className="h-4 w-4 mr-1" />
           Back to {programme.code} Semesters ({isLateralSelected ? "Lateral Scheme" : "All Semesters"})
@@ -143,26 +143,26 @@ export default async function SemesterSubjectsPage({ params: paramsPromise, sear
 
         {/* Informative Notice if a Lateral user opened a Sem 1 or 2 URL */}
         {!isSemAllowedInCurrentMode && (
-          <div className="bg-amber-50 border-2 border-amber-300 rounded-xl p-5 sm:p-6 shadow-sm space-y-3">
-            <div className="flex items-center space-x-2 text-amber-900 font-bold text-sm sm:text-base">
-              <AlertCircle className="w-5 h-5 text-amber-600 shrink-0" />
+          <div className="bg-amber-50 dark:bg-amber-950/50 border-2 border-amber-300 dark:border-amber-700/80 rounded-xl p-5 sm:p-6 shadow-sm space-y-3">
+            <div className="flex items-center space-x-2 text-amber-900 dark:text-amber-200 font-bold text-sm sm:text-base">
+              <AlertCircle className="w-5 h-5 text-amber-600 dark:text-amber-400 shrink-0" />
               <span>Semester {semNum} is Part of the 4-Year Regular Scheme</span>
             </div>
-            <p className="text-xs sm:text-sm text-amber-800 leading-relaxed max-w-3xl">
+            <p className="text-xs sm:text-sm text-amber-800 dark:text-amber-300 leading-relaxed max-w-3xl">
               You are currently viewing in <strong>Lateral Entry mode</strong>, but lateral entry students join directly in <strong>Semester III</strong>. 
               Semesters I and II constitute the first-year foundation for students admitted via the standard 4-year Regular Entry route.
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
                 href={`/syllabus/${canonicalCode}/semester/${semNum}`}
-                className="inline-flex items-center space-x-1.5 px-4 py-2 bg-brand-navy hover:bg-slate-900 text-white rounded-lg text-xs font-bold transition shadow-xs"
+                className="inline-flex items-center space-x-1.5 px-4 py-2 bg-brand-navy dark:bg-blue-600 hover:bg-slate-900 dark:hover:bg-blue-500 text-white rounded-lg text-xs font-bold transition shadow-xs"
               >
                 <GraduationCap className="w-4 h-4" />
                 <span>Switch to Regular Entry (View Semester {semNum})</span>
               </Link>
               <Link
                 href={`/syllabus/${canonicalCode}/semester/${activeDetails.minSemester}?entry=lateral`}
-                className="inline-flex items-center space-x-1.5 px-4 py-2 bg-white hover:bg-slate-100 text-brand-navy border border-slate-300 rounded-lg text-xs font-bold transition"
+                className="inline-flex items-center space-x-1.5 px-4 py-2 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-brand-navy dark:text-slate-100 border border-slate-300 dark:border-slate-600 rounded-lg text-xs font-bold transition"
               >
                 <span>Jump to Lateral Entry Start (Semester {activeDetails.minSemester})</span>
                 <ArrowRight className="w-3.5 h-3.5 ml-1" />
@@ -172,26 +172,26 @@ export default async function SemesterSubjectsPage({ params: paramsPromise, sear
         )}
 
         {/* Semester Header Card */}
-        <div className="card-hero bg-white border border-slate-200 p-6 md:p-8 rounded-2xl shadow-sm">
+        <div className="card-hero bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-6 md:p-8 rounded-2xl shadow-sm">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-              <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-blue-800 uppercase tracking-wider mb-2">
+              <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-blue-800 dark:text-blue-300 uppercase tracking-wider mb-2">
                 <span>{programme.name}</span>
                 <span>•</span>
                 <span>{currentCurriculum.regulationName}</span>
                 {isLateralSelected && (
                   <>
                     <span>•</span>
-                    <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 text-purple-900 border border-purple-200">
+                    <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-purple-100 dark:bg-purple-900/50 text-purple-900 dark:text-purple-200 border border-purple-200 dark:border-purple-800/70">
                       Lateral Entry (Sem {getLateralSemesterRangeRoman(programme.code)})
                     </span>
                   </>
                 )}
               </div>
-              <h1 className="font-heading text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+              <h1 className="font-heading text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">
                 {semester.title} Subjects & Syllabi
               </h1>
-              <p className="text-sm text-slate-600 mt-1 max-w-3xl leading-relaxed">
+              <p className="text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-3xl leading-relaxed">
                 Displaying official curriculum scheme and subject-wise details for Semester {semester.semesterNumber}
                 {isLateralSelected ? " under the accelerated lateral entry pathway." : "."}
               </p>
@@ -199,15 +199,15 @@ export default async function SemesterSubjectsPage({ params: paramsPromise, sear
 
             {/* Quick Metrics */}
             <div className="flex items-center gap-3 shrink-0">
-              <div className="bg-blue-50 border border-blue-200 px-4 py-2.5 rounded-xl text-center min-w-[100px]">
-                <span className="block text-[11px] text-blue-700 font-semibold uppercase">Subjects</span>
-                <span className="font-heading text-xl font-bold text-blue-900">{semester.subjects.length}</span>
+              <div className="bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800/70 px-4 py-2.5 rounded-xl text-center min-w-[100px]">
+                <span className="block text-[11px] text-blue-700 dark:text-blue-300 font-semibold uppercase">Subjects</span>
+                <span className="font-heading text-xl font-bold text-blue-900 dark:text-blue-200">{semester.subjects.length}</span>
               </div>
-              <div className="bg-slate-50 border border-slate-200 px-4 py-2.5 rounded-xl text-center min-w-[100px]">
-                <span className="block text-[11px] text-slate-500 font-semibold uppercase">
+              <div className="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-4 py-2.5 rounded-xl text-center min-w-[100px]">
+                <span className="block text-[11px] text-slate-500 dark:text-slate-400 font-semibold uppercase">
                   {semCreditRule ? "Prescribed Credits" : "Total Credits"}
                 </span>
-                <span className="font-heading text-xl font-bold text-slate-900">{displayCredits.toFixed(1)}</span>
+                <span className="font-heading text-xl font-bold text-slate-900 dark:text-slate-100">{displayCredits.toFixed(1)}</span>
                 {semCreditRule && totalCredits > semCreditRule.prescribedCredits && (
                   <span className="block text-[10px] text-slate-400 font-medium">
                     (Pool: {totalCredits.toFixed(1)})
@@ -220,9 +220,9 @@ export default async function SemesterSubjectsPage({ params: paramsPromise, sear
 
         {/* Degree Regulation Requirement Notice */}
         {semCreditRule && (
-          <div className="p-4 bg-blue-50/80 border border-blue-200 rounded-xl text-xs text-blue-950 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
+          <div className="p-4 bg-blue-50/80 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800/70 rounded-xl text-xs text-blue-950 dark:text-blue-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-2xs">
             <div className="space-y-0.5">
-              <span className="font-bold text-blue-900 uppercase tracking-wider text-[10px] bg-blue-100 px-2 py-0.5 rounded border border-blue-200 inline-block mb-1">
+              <span className="font-bold text-blue-900 dark:text-blue-200 uppercase tracking-wider text-[10px] bg-blue-100 dark:bg-blue-900/50 px-2 py-0.5 rounded border border-blue-200 dark:border-blue-800/70 inline-block mb-1">
                 Degree Regulation Scheme
               </span>
               <p className="leading-relaxed">
@@ -230,7 +230,7 @@ export default async function SemesterSubjectsPage({ params: paramsPromise, sear
               </p>
             </div>
             <div className="shrink-0 flex items-center space-x-2">
-              <span className="font-mono text-xs font-bold bg-white px-3 py-1 rounded-lg border border-blue-200 text-blue-800 shadow-2xs">
+              <span className="font-mono text-xs font-bold bg-white dark:bg-slate-800 px-3 py-1 rounded-lg border border-blue-200 dark:border-blue-800/70 text-blue-800 dark:text-blue-300 shadow-2xs">
                 {semCreditRule.prescribedCredits.toFixed(1)} Prescribed Credits
               </span>
             </div>

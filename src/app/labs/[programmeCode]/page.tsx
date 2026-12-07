@@ -122,7 +122,7 @@ export default async function LabsProgrammeSemestersPage({ params: paramsPromise
         {/* Back link */}
         <Link
           href="/labs"
-          className="inline-flex items-center text-xs font-semibold text-slate-500 hover:text-brand-blue transition"
+          className="inline-flex items-center text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-brand-blue dark:hover:text-blue-400 transition"
         >
           <ChevronLeft className="h-4 w-4 mr-1" />
           Back to All Programmes
@@ -132,14 +132,14 @@ export default async function LabsProgrammeSemestersPage({ params: paramsPromise
         <div className="card-hero p-8">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-              <div className="flex items-center space-x-2 text-xs font-bold text-brand-blue uppercase tracking-wider mb-2">
-                <span className="px-2.5 py-0.5 bg-blue-50 rounded-full border border-blue-200">
+              <div className="flex items-center space-x-2 text-xs font-bold text-brand-blue dark:text-blue-400 uppercase tracking-wider mb-2">
+                <span className="px-2.5 py-0.5 bg-blue-50 dark:bg-blue-950/60 rounded-full border border-blue-200 dark:border-blue-800/70">
                   {programme.degreeLevel}
                 </span>
                 <span>•</span>
                 <span>{programme.department?.name}</span>
               </div>
-              <h1 className="font-heading text-2xl sm:text-3xl font-extrabold text-brand-navy tracking-tight">
+              <h1 className="font-heading text-2xl sm:text-3xl font-extrabold text-brand-navy dark:text-slate-100 tracking-tight">
                 {programme.name} — Laboratory Manuals
               </h1>
               <p className="text-xs font-mono font-bold text-slate-400 mt-1">
@@ -152,23 +152,23 @@ export default async function LabsProgrammeSemestersPage({ params: paramsPromise
         {/* Semester Selection Grid */}
         {semesters.length === 0 ? (
           <div className="card-standard p-8 sm:p-12 text-center space-y-4">
-            <div className="w-14 h-14 bg-blue-50 text-brand-blue rounded-full flex items-center justify-center mx-auto border border-blue-200">
+            <div className="w-14 h-14 bg-blue-50 dark:bg-blue-950/60 text-brand-blue dark:text-blue-400 rounded-full flex items-center justify-center mx-auto border border-blue-200 dark:border-blue-800/70">
               <FlaskConical className="w-7 h-7" />
             </div>
-            <h2 className="font-heading text-lg font-bold text-brand-navy">
+            <h2 className="font-heading text-lg font-bold text-brand-navy dark:text-slate-100">
               No Practical Semesters Configured
             </h2>
-            <p className="text-xs text-slate-500 max-w-md mx-auto">
+            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
               Practical laboratories are being registered for this academic programme.
             </p>
           </div>
         ) : (
           <div className="space-y-4">
             <div className="flex items-center justify-between">
-              <h2 className="font-heading text-lg font-bold text-brand-navy">
+              <h2 className="font-heading text-lg font-bold text-brand-navy dark:text-slate-100">
                 Select Academic Semester
               </h2>
-              <span className="text-xs text-slate-500 font-medium">
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
                 {semesters.length} Semesters Available
               </span>
             </div>
@@ -184,29 +184,29 @@ export default async function LabsProgrammeSemestersPage({ params: paramsPromise
                   <Link
                     key={sem.id}
                     href={`/labs/${encodeURIComponent(programme.code)}/semester/${sem.semesterNumber}`}
-                    className="card-standard p-5 flex flex-col justify-between group hover:border-blue-400 transition"
+                    className="card-standard p-5 flex flex-col justify-between group hover:border-blue-400 dark:hover:border-blue-500 transition"
                   >
                     <div>
                       <div className="flex items-center justify-between mb-3">
-                        <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded bg-blue-50 text-brand-blue border border-blue-200">
+                        <span className="text-[10px] font-bold font-mono px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-brand-blue dark:text-blue-400 border border-blue-200 dark:border-blue-800/70">
                           SEM {sem.semesterNumber}
                         </span>
                         {totalLabsInSem > 0 && (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-brand-blue">
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/50 text-brand-blue dark:text-blue-400">
                             {totalLabsInSem} Manuals
                           </span>
                         )}
                       </div>
 
-                      <h3 className="font-heading text-base font-bold text-brand-navy group-hover:text-brand-blue transition mb-1">
+                      <h3 className="font-heading text-base font-bold text-brand-navy dark:text-slate-100 group-hover:text-brand-blue dark:group-hover:text-blue-400 transition mb-1">
                         {sem.title}
                       </h3>
-                      <p className="text-xs text-slate-500">
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
                         {sem.subjects.length} Practical Laboratory Courses
                       </p>
                     </div>
 
-                    <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-brand-blue group-hover:text-blue-700">
+                    <div className="pt-4 mt-4 border-t border-slate-100 dark:border-slate-700/80 flex items-center justify-between text-xs font-semibold text-brand-blue dark:text-blue-400 group-hover:text-blue-700 dark:group-hover:text-blue-300">
                       <span>Browse Semester {sem.semesterNumber} Labs</span>
                       <ArrowRight className="h-4 w-4 ml-1 transition group-hover:translate-x-0.5" />
                     </div>

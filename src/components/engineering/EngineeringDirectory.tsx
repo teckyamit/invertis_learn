@@ -139,21 +139,21 @@ export function EngineeringDirectory({ programmes }: EngineeringDirectoryProps) 
   // Helper icon for CSE specialization & degree tier
   const getBranchIcon = (code: string) => {
     if (code.startsWith("PHD")) {
-      return <GraduationCap className="w-5 h-5 text-rose-600" />;
+      return <GraduationCap className="w-5 h-5 text-rose-600 dark:text-rose-400" />;
     }
     if (code.includes("AI")) {
-      return <Sparkles className="w-5 h-5 text-purple-600" />;
+      return <Sparkles className="w-5 h-5 text-purple-600 dark:text-purple-400" />;
     }
     if (code.includes("CC")) {
-      return <Layers className="w-5 h-5 text-sky-600" />;
+      return <Layers className="w-5 h-5 text-sky-600 dark:text-sky-400" />;
     }
     if (code.includes("MTECH")) {
-      return <GraduationCap className="w-5 h-5 text-indigo-600" />;
+      return <GraduationCap className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />;
     }
     if (code.startsWith("DIP")) {
-      return <BookOpen className="w-5 h-5 text-amber-600" />;
+      return <BookOpen className="w-5 h-5 text-amber-600 dark:text-amber-400" />;
     }
-    return <Cpu className="w-5 h-5 text-blue-600" />;
+    return <Cpu className="w-5 h-5 text-blue-600 dark:text-blue-400" />;
   };
 
   const renderProgrammeCard = (prog: Programme) => {
@@ -184,30 +184,30 @@ export function EngineeringDirectory({ programmes }: EngineeringDirectoryProps) 
     return (
       <div
         key={prog.id}
-        className={`bg-white rounded-xl border transition flex flex-col justify-between overflow-hidden shadow-sm ${
+        className={`bg-white dark:bg-slate-800 rounded-xl border transition flex flex-col justify-between overflow-hidden shadow-sm ${
           hasCurriculum
-            ? "border-blue-200 hover:border-blue-400 hover:shadow-md"
-            : "border-slate-200 hover:border-slate-300"
+            ? "border-blue-200 dark:border-blue-800/70 hover:border-blue-400 dark:hover:border-blue-500 hover:shadow-md"
+            : "border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600"
         }`}
       >
         <div className="p-4 sm:p-5">
           {/* Header Badges */}
           <div className="flex items-center justify-between gap-2 mb-3">
             <div className="flex items-center space-x-2">
-              <div className="p-1.5 rounded-lg bg-slate-50 border border-slate-200">
+              <div className="p-1.5 rounded-lg bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700">
                 {getBranchIcon(prog.code)}
               </div>
               <div>
-                <span className="font-mono text-xs font-bold text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded">
+                <span className="font-mono text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-700/70 px-1.5 py-0.5 rounded">
                   {prog.code}
                 </span>
                 {admissionConfig?.regular?.officialCode && (
-                  <span className="ml-1.5 font-mono text-[10px] font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 px-1.5 py-0.5 rounded" title="Official Invertis Program Code">
+                  <span className="ml-1.5 font-mono text-[10px] font-semibold text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/55 border border-indigo-200 dark:border-indigo-800/70 px-1.5 py-0.5 rounded" title="Official Invertis Program Code">
                     {admissionConfig.regular.officialCode}
                   </span>
                 )}
                 {supportsLateral && admissionConfig?.lateral?.officialCode && admissionConfig.lateral.officialCode !== admissionConfig?.regular?.officialCode && (
-                  <span className="ml-1.5 font-mono text-[10px] font-semibold text-purple-700 bg-purple-50 border border-purple-200 px-1.5 py-0.5 rounded" title="Official Lateral Entry Code">
+                  <span className="ml-1.5 font-mono text-[10px] font-semibold text-purple-700 dark:text-purple-300 bg-purple-50 dark:bg-purple-950/55 border border-purple-200 dark:border-purple-800/70 px-1.5 py-0.5 rounded" title="Official Lateral Entry Code">
                     {admissionConfig.lateral.officialCode}
                   </span>
                 )}
@@ -215,12 +215,12 @@ export function EngineeringDirectory({ programmes }: EngineeringDirectoryProps) 
             </div>
 
             {hasCurriculum ? (
-              <span className="inline-flex items-center space-x-1 text-[11px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+              <span className="inline-flex items-center space-x-1 text-[11px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 px-2.5 py-0.5 rounded-full">
+                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                 <span>Resources Live</span>
               </span>
             ) : (
-              <span className="inline-flex items-center space-x-1 text-[11px] font-medium text-slate-600 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full">
+              <span className="inline-flex items-center space-x-1 text-[11px] font-medium text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/70 border border-slate-200 dark:border-slate-700 px-2 py-0.5 rounded-full">
                 <Clock className="w-3 h-3 text-slate-400" />
                 <span>Syllabus Ingestion</span>
               </span>
@@ -228,15 +228,15 @@ export function EngineeringDirectory({ programmes }: EngineeringDirectoryProps) 
           </div>
 
           {/* Title */}
-          <h3 className="text-base font-bold text-slate-900 leading-snug mb-2 hover:text-blue-600 transition">
+          <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 leading-snug mb-2 hover:text-blue-600 dark:hover:text-blue-400 transition">
             <Link href={`/programmes/${prog.code}`}>
               {prog.name}
             </Link>
           </h3>
 
           {/* Duration & Type Details */}
-          <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-600 mb-3">
-            <span className="inline-flex items-center space-x-1 bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-md text-[11px] font-medium whitespace-nowrap shrink-0">
+          <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-600 dark:text-slate-300 mb-3">
+            <span className="inline-flex items-center space-x-1 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-2 py-0.5 rounded-md text-[11px] font-medium whitespace-nowrap shrink-0">
               <Clock className="w-3 h-3 text-slate-400" />
               {prog.category === "DOCTORAL" || prog.code.startsWith("PHD") ? (
                 <span>3–6 Years Doctoral</span>
@@ -247,24 +247,24 @@ export function EngineeringDirectory({ programmes }: EngineeringDirectoryProps) 
               )}
             </span>
 
-            <span className="bg-slate-50 border border-slate-200 px-2 py-0.5 rounded-md text-[11px] font-medium capitalize whitespace-nowrap shrink-0">
+            <span className="bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 px-2 py-0.5 rounded-md text-[11px] font-medium capitalize whitespace-nowrap shrink-0">
               {prog.category.toLowerCase()}
             </span>
 
             {supportsLateral && (
-              <span className="text-purple-700 font-semibold bg-purple-50 px-2 py-0.5 rounded-md border border-purple-200 text-[11px] whitespace-nowrap shrink-0">
+              <span className="text-purple-700 dark:text-purple-300 font-semibold bg-purple-50 dark:bg-purple-950/55 px-2 py-0.5 rounded-md border border-purple-200 dark:border-purple-800/70 text-[11px] whitespace-nowrap shrink-0">
                 Lateral Entry
               </span>
             )}
 
             {(prog.code === "BTECH-CSE-AI" || prog.code === "BTECH-CSE-CC") && (
-              <span className="text-teal-700 font-semibold bg-teal-50 px-2 py-0.5 rounded-md border border-teal-200 text-[11px] whitespace-nowrap shrink-0">
+              <span className="text-teal-700 dark:text-teal-300 font-semibold bg-teal-50 dark:bg-teal-950/50 px-2 py-0.5 rounded-md border border-teal-200 dark:border-teal-800/70 text-[11px] whitespace-nowrap shrink-0">
                 Specialization
               </span>
             )}
 
             {(prog.category === "DOCTORAL" || prog.code.startsWith("PHD")) && (
-              <span className="text-rose-700 font-semibold bg-rose-50 px-2 py-0.5 rounded-md border border-rose-200 text-[11px] whitespace-nowrap shrink-0">
+              <span className="text-rose-700 dark:text-rose-300 font-semibold bg-rose-50 dark:bg-rose-950/55 px-2 py-0.5 rounded-md border border-rose-200 dark:border-rose-800/70 text-[11px] whitespace-nowrap shrink-0">
                 Doctoral Research
               </span>
             )}
@@ -273,12 +273,12 @@ export function EngineeringDirectory({ programmes }: EngineeringDirectoryProps) 
           {/* Focus Areas */}
           {specs.length > 0 && (
             <div className="mb-3">
-              <div className="text-[11px] font-semibold text-slate-500 mb-1">Focus Areas:</div>
+              <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Focus Areas:</div>
               <div className="flex flex-wrap gap-1">
                 {specs.slice(0, 3).map((spec, idx) => (
                   <span
                     key={idx}
-                    className="text-[10px] bg-slate-50 text-slate-700 border border-slate-200 px-2 py-0.5 rounded"
+                    className="text-[10px] bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 px-2 py-0.5 rounded"
                   >
                     {spec}
                   </span>
@@ -294,16 +294,16 @@ export function EngineeringDirectory({ programmes }: EngineeringDirectoryProps) 
 
           {/* Dual Curriculum Stats */}
           {hasCurriculum ? (
-            <div className="bg-blue-50/70 border border-blue-100 rounded-lg p-2.5 text-xs text-blue-900 space-y-1">
+            <div className="bg-blue-50/70 dark:bg-blue-950/50 border border-blue-100 dark:border-blue-900/70 rounded-lg p-2.5 text-xs text-blue-900 dark:text-blue-200 space-y-1">
               <div className="font-semibold flex items-center justify-between">
                 <span>Curriculum Active:</span>
-                <span className="font-mono font-bold text-blue-700">
+                <span className="font-mono font-bold text-blue-700 dark:text-blue-300">
                   {supportsLateral
                     ? `Regular: ${regularSubjectCount} • Lateral: ${lateralSubjectCount}`
                     : `${regularSubjectCount} Subjects`}
                 </span>
               </div>
-              <div className="text-[11px] text-blue-700 flex items-center space-x-3">
+              <div className="text-[11px] text-blue-700 dark:text-blue-300 flex items-center space-x-3">
                 <span>• Full Syllabi</span>
                 <span>• Solved PYQs</span>
                 <span>• Lab Manuals</span>
@@ -311,14 +311,14 @@ export function EngineeringDirectory({ programmes }: EngineeringDirectoryProps) 
               </div>
             </div>
           ) : (
-            <p className="text-[11px] text-slate-500 line-clamp-2 bg-slate-50 p-2 rounded border border-slate-100">
+            <p className="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 bg-slate-50 dark:bg-slate-900 p-2 rounded border border-slate-100 dark:border-slate-700/80">
               {prog.eligibility ? `Eligibility: ${prog.eligibility}` : "Verified academic branch of Invertis Institute of Engineering & Technology."}
             </p>
           )}
         </div>
 
         {/* Action Buttons with Universal Entry Support */}
-        <div className="px-4 sm:px-5 py-3.5 bg-slate-50/80 border-t border-slate-100 flex flex-col gap-2">
+        <div className="px-4 sm:px-5 py-3.5 bg-slate-50/80 dark:bg-slate-900/80 border-t border-slate-100 dark:border-slate-700/80 flex flex-col gap-2">
           <div className="flex items-center justify-between gap-2">
             {(prog.category === "DOCTORAL" || prog.code.startsWith("PHD")) ? (
               <div className="flex items-center justify-between gap-2 w-full">
@@ -331,9 +331,9 @@ export function EngineeringDirectory({ programmes }: EngineeringDirectoryProps) 
                 </Link>
                 <Link
                   href="/phd"
-                  className="inline-flex items-center justify-center space-x-1.5 text-xs font-bold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 px-3 py-2 rounded-lg transition min-h-[36px]"
+                  className="inline-flex items-center justify-center space-x-1.5 text-xs font-bold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/55 hover:bg-rose-100 dark:hover:bg-rose-900/60 border border-rose-200 dark:border-rose-800/70 px-3 py-2 rounded-lg transition min-h-[36px]"
                 >
-                  <GraduationCap className="w-3.5 h-3.5 text-rose-600 shrink-0" />
+                  <GraduationCap className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400 shrink-0" />
                   <span>Doctoral Hub</span>
                 </Link>
               </div>
@@ -349,7 +349,7 @@ export function EngineeringDirectory({ programmes }: EngineeringDirectoryProps) 
 
                 <Link
                   href={`/pyq/${prog.code}`}
-                  className="inline-flex items-center justify-center space-x-1 text-xs font-semibold text-slate-700 hover:text-blue-600 px-2 py-2"
+                  className="inline-flex items-center justify-center space-x-1 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 px-2 py-2"
                 >
                   <span>PYQs</span>
                   <ArrowRight className="w-3 h-3 shrink-0" />
@@ -359,9 +359,9 @@ export function EngineeringDirectory({ programmes }: EngineeringDirectoryProps) 
               <div className="flex items-center justify-between gap-2 w-full">
                 <Link
                   href={`/programmes/${prog.code}`}
-                  className="inline-flex items-center justify-center space-x-1.5 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-100 border border-slate-200 px-3 py-2 rounded-lg shadow-xs transition flex-1"
+                  className="inline-flex items-center justify-center space-x-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 px-3 py-2 rounded-lg shadow-xs transition flex-1"
                 >
-                  <FileText className="w-3.5 h-3.5 text-slate-500 shrink-0" />
+                  <FileText className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 shrink-0" />
                   <span>View Program Overview</span>
                 </Link>
                 {prog.officialSourceUrl && (
@@ -369,7 +369,7 @@ export function EngineeringDirectory({ programmes }: EngineeringDirectoryProps) 
                     href={prog.officialSourceUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-[11px] font-semibold text-blue-600 hover:text-blue-800 inline-flex items-center space-x-0.5 px-2 py-1"
+                    className="text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-200 inline-flex items-center space-x-0.5 px-2 py-1"
                   >
                     <span>Portal</span>
                     <ExternalLink className="w-3 h-3 ml-0.5 shrink-0" />
@@ -381,11 +381,11 @@ export function EngineeringDirectory({ programmes }: EngineeringDirectoryProps) 
 
           {/* Quick Lateral Entry Link if supported */}
           {supportsLateral && hasCurriculum && (
-            <div className="pt-2 border-t border-slate-200/60 flex items-center justify-between text-[11px]">
-              <span className="text-slate-500 font-medium">Looking for Lateral Entry?</span>
+            <div className="pt-2 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between text-[11px]">
+              <span className="text-slate-500 dark:text-slate-400 font-medium">Looking for Lateral Entry?</span>
               <Link
                 href={`/syllabus/${prog.code}?entry=lateral`}
-                className="font-bold text-purple-700 hover:text-purple-900 hover:underline flex items-center gap-0.5"
+                className="font-bold text-purple-700 dark:text-purple-300 hover:text-purple-900 dark:hover:text-purple-200 hover:underline flex items-center gap-0.5"
               >
                 <span>Lateral Entry (Sem {getLateralSemesterRangeRoman(prog.code)})</span>
                 <ArrowRight className="w-3 h-3" />
@@ -400,7 +400,7 @@ export function EngineeringDirectory({ programmes }: EngineeringDirectoryProps) 
   return (
     <div className="space-y-6">
       {/* Category Tabs & Search Bar */}
-      <div className="bg-white rounded-xl border border-slate-200 p-4 shadow-sm space-y-4">
+      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4 shadow-sm space-y-4">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
           {/* Navigation Filter Pills with smooth horizontal swipe on mobile */}
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 sm:pb-0 sm:flex-wrap w-full sm:w-auto">
@@ -408,13 +408,13 @@ export function EngineeringDirectory({ programmes }: EngineeringDirectoryProps) 
               onClick={() => setActiveTab("ALL")}
               className={`px-3 sm:px-3.5 py-2 rounded-lg text-xs font-bold transition flex items-center space-x-1.5 shrink-0 ${
                 activeTab === "ALL"
-                  ? "bg-brand-900 text-white shadow-sm"
-                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  ? "bg-brand-900 dark:bg-blue-600 text-white shadow-sm"
+                  : "bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600"
               }`}
             >
               <span>All CSE Programs</span>
               <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${
-                activeTab === "ALL" ? "bg-white/20 text-white" : "bg-slate-200 text-slate-700"
+                activeTab === "ALL" ? "bg-white/20 text-white" : "bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200"
               }`}>
                 {tabCounts.ALL}
               </span>
@@ -425,12 +425,12 @@ export function EngineeringDirectory({ programmes }: EngineeringDirectoryProps) 
               className={`px-3 sm:px-3.5 py-2 rounded-lg text-xs font-bold transition flex items-center space-x-1.5 shrink-0 ${
                 activeTab === "DIPLOMA"
                   ? "bg-amber-600 text-white shadow-sm"
-                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  : "bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600"
               }`}
             >
               <span>Diploma</span>
               <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${
-                activeTab === "DIPLOMA" ? "bg-white/20 text-white" : "bg-slate-200 text-slate-700"
+                activeTab === "DIPLOMA" ? "bg-white/20 text-white" : "bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200"
               }`}>
                 {tabCounts.DIPLOMA}
               </span>
@@ -441,12 +441,12 @@ export function EngineeringDirectory({ programmes }: EngineeringDirectoryProps) 
               className={`px-3 sm:px-3.5 py-2 rounded-lg text-xs font-bold transition flex items-center space-x-1.5 shrink-0 ${
                 activeTab === "BTECH"
                   ? "bg-blue-600 text-white shadow-sm"
-                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  : "bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600"
               }`}
             >
               <span>B.Tech</span>
               <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${
-                activeTab === "BTECH" ? "bg-white/20 text-white" : "bg-slate-200 text-slate-700"
+                activeTab === "BTECH" ? "bg-white/20 text-white" : "bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200"
               }`}>
                 {tabCounts.BTECH}
               </span>
@@ -457,12 +457,12 @@ export function EngineeringDirectory({ programmes }: EngineeringDirectoryProps) 
               className={`px-3 sm:px-3.5 py-2 rounded-lg text-xs font-bold transition flex items-center space-x-1.5 shrink-0 ${
                 activeTab === "LATERAL"
                   ? "bg-purple-600 text-white shadow-sm"
-                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  : "bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600"
               }`}
             >
               <span>Lateral Entry</span>
               <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${
-                activeTab === "LATERAL" ? "bg-white/20 text-white" : "bg-slate-200 text-slate-700"
+                activeTab === "LATERAL" ? "bg-white/20 text-white" : "bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200"
               }`}>
                 {tabCounts.LATERAL}
               </span>
@@ -473,12 +473,12 @@ export function EngineeringDirectory({ programmes }: EngineeringDirectoryProps) 
               className={`px-3 sm:px-3.5 py-2 rounded-lg text-xs font-bold transition flex items-center space-x-1.5 shrink-0 ${
                 activeTab === "MTECH"
                   ? "bg-indigo-600 text-white shadow-sm"
-                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  : "bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600"
               }`}
             >
               <span>M.Tech</span>
               <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${
-                activeTab === "MTECH" ? "bg-white/20 text-white" : "bg-slate-200 text-slate-700"
+                activeTab === "MTECH" ? "bg-white/20 text-white" : "bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200"
               }`}>
                 {tabCounts.MTECH}
               </span>
@@ -489,12 +489,12 @@ export function EngineeringDirectory({ programmes }: EngineeringDirectoryProps) 
               className={`px-3 sm:px-3.5 py-2 rounded-lg text-xs font-bold transition flex items-center space-x-1.5 shrink-0 ${
                 activeTab === "PHD"
                   ? "bg-rose-600 text-white shadow-sm"
-                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  : "bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600"
               }`}
             >
               <span>Ph.D.</span>
               <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${
-                activeTab === "PHD" ? "bg-white/20 text-white" : "bg-slate-200 text-slate-700"
+                activeTab === "PHD" ? "bg-white/20 text-white" : "bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200"
               }`}>
                 {tabCounts.PHD}
               </span>
@@ -505,12 +505,12 @@ export function EngineeringDirectory({ programmes }: EngineeringDirectoryProps) 
               className={`px-3 sm:px-3.5 py-2 rounded-lg text-xs font-bold transition flex items-center space-x-1.5 shrink-0 ${
                 activeTab === "SPECIALIZATIONS"
                   ? "bg-teal-600 text-white shadow-sm"
-                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  : "bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600"
               }`}
             >
               <span>Specializations</span>
               <span className={`px-1.5 py-0.2 rounded-full text-[10px] ${
-                activeTab === "SPECIALIZATIONS" ? "bg-white/20 text-white" : "bg-slate-200 text-slate-700"
+                activeTab === "SPECIALIZATIONS" ? "bg-white/20 text-white" : "bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200"
               }`}>
                 {tabCounts.SPECIALIZATIONS}
               </span>
@@ -525,7 +525,7 @@ export function EngineeringDirectory({ programmes }: EngineeringDirectoryProps) 
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search programme or code..."
-              className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white"
+              className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white dark:bg-slate-800"
             />
           </div>
         </div>
@@ -533,10 +533,10 @@ export function EngineeringDirectory({ programmes }: EngineeringDirectoryProps) 
 
       {/* Consolidated Programme Cards Grid */}
       {displayedProgrammes.length === 0 ? (
-        <div className="bg-white rounded-xl border border-slate-200 p-12 text-center">
+        <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-12 text-center">
           <GraduationCap className="w-10 h-10 text-slate-300 mx-auto mb-2" />
-          <h3 className="text-sm font-bold text-slate-700">No matching CSE programs found</h3>
-          <p className="text-xs text-slate-500 mt-1">Try clearing your search query or selecting a different filter.</p>
+          <h3 className="text-sm font-bold text-slate-700 dark:text-slate-200">No matching CSE programs found</h3>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Try clearing your search query or selecting a different filter.</p>
         </div>
       ) : activeTab === "ALL" && !searchQuery.trim() ? (
         <div className="space-y-8">
@@ -544,16 +544,16 @@ export function EngineeringDirectory({ programmes }: EngineeringDirectoryProps) 
             if (section.programmes.length === 0) return null;
             return (
               <div key={section.level} className="space-y-4">
-                <div className={`p-4 rounded-xl bg-white border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${section.meta.headerBorderClass}`}>
+                <div className={`p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 ${section.meta.headerBorderClass}`}>
                   <div>
                     <div className="flex items-center space-x-2">
                       <span className="text-xs font-mono font-bold text-slate-400">0{section.meta.priority}</span>
-                      <h3 className="text-base font-bold text-slate-900">{section.meta.title}</h3>
+                      <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">{section.meta.title}</h3>
                       <span className={`text-[10px] font-bold px-2 py-0.5 rounded border ${section.meta.badgeClass}`}>
                         {section.programmes.length} {section.programmes.length === 1 ? "Program" : "Programs"}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-500 mt-0.5">{section.meta.description}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{section.meta.description}</p>
                   </div>
                 </div>
 
@@ -571,12 +571,12 @@ export function EngineeringDirectory({ programmes }: EngineeringDirectoryProps) 
       )}
 
       {/* University Departments Directory Callout */}
-      <div className="bg-gradient-to-r from-slate-100 to-blue-50/40 rounded-xl border border-slate-200 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="bg-gradient-to-r from-slate-100 dark:from-slate-800 to-blue-50/40 dark:to-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h4 className="text-sm font-bold text-slate-900 mb-1">
+          <h4 className="text-sm font-bold text-slate-900 dark:text-slate-100 mb-1">
             Looking for Other Engineering Branches or Academic Faculties?
           </h4>
-          <p className="text-xs text-slate-600 max-w-2xl leading-relaxed">
+          <p className="text-xs text-slate-600 dark:text-slate-300 max-w-2xl leading-relaxed">
             Non-computing engineering disciplines (Mechanical, Civil, Electrical) and all other university faculties 
             (Management, Computer Applications, Pharmacy, Law, Applied Sciences, Agriculture, Education, Journalism) 
             are catalogued in the Comprehensive University Directory.
@@ -584,7 +584,7 @@ export function EngineeringDirectory({ programmes }: EngineeringDirectoryProps) 
         </div>
         <Link
           href="/programmes"
-          className="shrink-0 inline-flex items-center space-x-1.5 px-4 py-2 bg-white text-slate-800 hover:text-blue-600 font-semibold text-xs rounded-lg border border-slate-300 shadow-sm transition"
+          className="shrink-0 inline-flex items-center space-x-1.5 px-4 py-2 bg-white dark:bg-slate-800 text-slate-800 dark:text-slate-100 hover:text-blue-600 dark:hover:text-blue-400 font-semibold text-xs rounded-lg border border-slate-300 dark:border-slate-600 shadow-sm transition"
         >
           <span>Explore All 9 Departments</span>
           <ArrowRight className="w-3.5 h-3.5" />

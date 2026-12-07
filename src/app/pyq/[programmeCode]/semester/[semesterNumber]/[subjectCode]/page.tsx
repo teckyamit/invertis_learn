@@ -108,7 +108,7 @@ export default async function PYQSubjectArchivePage({ params: paramsPromise, sea
         {/* Back Link */}
         <Link
           href={`/pyq/${encodeURIComponent(programme.code)}/semester/${semester.semesterNumber}`}
-          className="inline-flex items-center text-xs font-semibold text-slate-500 hover:text-brand-blue transition"
+          className="inline-flex items-center text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-brand-blue dark:hover:text-blue-400 transition"
         >
           <ChevronLeft className="h-4 w-4 mr-1" />
           Back to {semester.title} Papers
@@ -116,24 +116,24 @@ export default async function PYQSubjectArchivePage({ params: paramsPromise, sea
 
         {/* Subject Header Banner */}
         <div className="card-hero p-6 md:p-8">
-          <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 pb-6 border-b border-slate-100">
+          <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 pb-6 border-b border-slate-100 dark:border-slate-700/80">
             <div className="space-y-2">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-xs font-bold px-3 py-1 bg-brand-navy text-white rounded-md tracking-wider">
+                <span className="font-mono text-xs font-bold px-3 py-1 bg-brand-navy dark:bg-blue-600 text-white rounded-md tracking-wider">
                   {subject.code}
                 </span>
-                <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-brand-blue border border-blue-200">
+                <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-brand-blue dark:text-blue-400 border border-blue-200 dark:border-blue-800/70">
                   {subject.subjectType}
                 </span>
-                <span className="text-xs text-slate-500 font-medium ml-1">
+                <span className="text-xs text-slate-500 dark:text-slate-400 font-medium ml-1">
                   {semester.title} • {programme.name}
                 </span>
               </div>
 
-              <h1 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-navy tracking-tight">
+              <h1 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-extrabold text-brand-navy dark:text-slate-100 tracking-tight">
                 {subject.name} — Past Question Papers
               </h1>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 Official Invertis University Examination Archive • {curriculum.regulationName}
               </p>
             </div>
@@ -142,9 +142,9 @@ export default async function PYQSubjectArchivePage({ params: paramsPromise, sea
             <div className="flex-shrink-0">
               <Link
                 href={`/syllabus/${encodeURIComponent(programme.code)}/semester/${semester.semesterNumber}/${encodeURIComponent(subject.code)}`}
-                className="inline-flex items-center px-4 py-2 text-xs font-semibold text-brand-blue bg-blue-50 hover:bg-blue-100 rounded-xl border border-blue-200 transition"
+                className="inline-flex items-center px-4 py-2 text-xs font-semibold text-brand-blue dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 rounded-xl border border-blue-200 dark:border-blue-800/70 transition"
               >
-                <BookOpen className="h-4 w-4 mr-1.5 text-brand-blue" />
+                <BookOpen className="h-4 w-4 mr-1.5 text-brand-blue dark:text-blue-400" />
                 View Course Syllabus & PDF
               </Link>
             </div>
@@ -152,17 +152,17 @@ export default async function PYQSubjectArchivePage({ params: paramsPromise, sea
 
           {/* Quick Specifications */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 mt-6">
-            <div className="bg-surface-ground p-3.5 rounded-xl border border-slate-200">
-              <span className="text-xs text-slate-500 font-medium block">Credits</span>
-              <span className="text-base font-bold text-brand-navy">{subject.credits} Credits</span>
+            <div className="bg-surface-ground p-3.5 rounded-xl border border-slate-200 dark:border-slate-700">
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-medium block">Credits</span>
+              <span className="text-base font-bold text-brand-navy dark:text-slate-100">{subject.credits} Credits</span>
             </div>
-            <div className="bg-surface-ground p-3.5 rounded-xl border border-slate-200">
-              <span className="text-xs text-slate-500 font-medium block">Evaluation Scheme</span>
-              <span className="text-xs font-semibold text-brand-navy">{subject.evaluationMarks || "University Prescribed"}</span>
+            <div className="bg-surface-ground p-3.5 rounded-xl border border-slate-200 dark:border-slate-700">
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-medium block">Evaluation Scheme</span>
+              <span className="text-xs font-semibold text-brand-navy dark:text-slate-100">{subject.evaluationMarks || "University Prescribed"}</span>
             </div>
-            <div className="bg-surface-ground p-3.5 rounded-xl border border-slate-200 col-span-2 sm:col-span-1">
-              <span className="text-xs text-slate-500 font-medium block">Archived Papers</span>
-              <span className="text-base font-bold text-brand-blue">{pyqResources.length} Past Papers</span>
+            <div className="bg-surface-ground p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 col-span-2 sm:col-span-1">
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-medium block">Archived Papers</span>
+              <span className="text-base font-bold text-brand-blue dark:text-blue-400">{pyqResources.length} Past Papers</span>
             </div>
           </div>
         </div>

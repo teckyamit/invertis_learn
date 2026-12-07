@@ -557,7 +557,7 @@ export function VideoLecturesSection({
   const getChannelBadge = (channel: string) => {
     if (channel.toLowerCase().includes("gate smashers")) {
       return (
-        <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 text-rose-800 border border-rose-200">
+        <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-50 dark:bg-rose-950/55 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70">
           <span className="w-1.5 h-1.5 rounded-full bg-rose-600 inline-block mr-1"></span>
           GATE Smashers
         </span>
@@ -565,7 +565,7 @@ export function VideoLecturesSection({
     }
     if (channel.toLowerCase().includes("knowledge gate")) {
       return (
-        <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-50 text-purple-800 border border-purple-200">
+        <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-50 dark:bg-purple-950/55 text-purple-800 dark:text-purple-300 border border-purple-200 dark:border-purple-800/70">
           <span className="w-1.5 h-1.5 rounded-full bg-purple-600 inline-block mr-1"></span>
           Knowledge Gate
         </span>
@@ -573,42 +573,42 @@ export function VideoLecturesSection({
     }
     if (channel.toLowerCase().includes("nptel")) {
       return (
-        <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-800 border border-blue-200">
+        <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800/70">
           <span className="w-1.5 h-1.5 rounded-full bg-blue-600 inline-block mr-1"></span>
           NPTEL / IIT
         </span>
       );
     }
     return (
-      <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-200">
+      <span className="inline-flex items-center space-x-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
         {channel}
       </span>
     );
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-xs space-y-6">
+    <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 md:p-8 shadow-xs space-y-6">
       {/* Section Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-slate-100">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-700/80">
         <div className="flex items-center space-x-3">
-          <div className="p-2.5 bg-rose-50 text-rose-700 rounded-xl">
+          <div className="p-2.5 bg-rose-50 dark:bg-rose-950/55 text-rose-700 dark:text-rose-300 rounded-xl">
             <Video className="h-5 w-5" />
           </div>
           <div>
             <div className="flex items-center space-x-2">
-              <h2 className="text-lg font-bold text-slate-900">Recommended Video Lectures</h2>
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 border border-rose-200 uppercase tracking-wide">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">Recommended Video Lectures</h2>
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-rose-100 dark:bg-rose-900/50 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70 uppercase tracking-wide">
                 Verified Playlists
               </span>
             </div>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Curated lecture series and structured playlists prioritizing <strong>GATE Smashers</strong>, <strong>Knowledge Gate</strong>, and <strong>NPTEL</strong>
             </p>
           </div>
         </div>
 
         {allVideos.length > 0 && (
-          <span className="text-xs font-semibold px-2.5 py-1 bg-rose-50 text-rose-800 border border-rose-200 rounded-lg shrink-0">
+          <span className="text-xs font-semibold px-2.5 py-1 bg-rose-50 dark:bg-rose-950/55 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70 rounded-lg shrink-0">
             {allVideos.length} Verified Series
           </span>
         )}
@@ -617,7 +617,7 @@ export function VideoLecturesSection({
       {allVideos.length > 0 ? (
         <div className="space-y-6">
           {/* Controls Bar: Filters & Search */}
-          <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3 text-xs">
+          <div className="bg-slate-50 dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-700 space-y-3 text-xs">
             <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
               {/* Search */}
               <div className="relative flex-1 max-w-sm">
@@ -627,12 +627,12 @@ export function VideoLecturesSection({
                   placeholder="Search lectures, topics or channels..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-8 pr-3 py-1.5 bg-white border border-slate-200 rounded-lg text-xs placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-rose-500"
+                  className="w-full pl-8 pr-3 py-1.5 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-xs placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-rose-500"
                 />
                 {searchQuery && (
                   <button
                     onClick={() => setSearchQuery("")}
-                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-300"
                   >
                     <X className="h-3 w-3" />
                   </button>
@@ -641,15 +641,15 @@ export function VideoLecturesSection({
 
               {/* Type Filter */}
               <div className="flex items-center space-x-1.5">
-                <span className="font-semibold text-slate-500 uppercase tracking-wider mr-1 text-[11px]">
+                <span className="font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mr-1 text-[11px]">
                   Format:
                 </span>
                 <button
                   onClick={() => setSelectedType("ALL")}
                   className={`px-2.5 py-1 rounded-md font-semibold transition ${
                     selectedType === "ALL"
-                      ? "bg-slate-900 text-white shadow-xs"
-                      : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
+                      ? "bg-slate-900 dark:bg-blue-600 text-white shadow-xs"
+                      : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700"
                   }`}
                 >
                   All ({allVideos.length})
@@ -658,8 +658,8 @@ export function VideoLecturesSection({
                   onClick={() => setSelectedType("PLAYLIST")}
                   className={`px-2.5 py-1 rounded-md font-semibold transition ${
                     selectedType === "PLAYLIST"
-                      ? "bg-slate-900 text-white shadow-xs"
-                      : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
+                      ? "bg-slate-900 dark:bg-blue-600 text-white shadow-xs"
+                      : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700"
                   }`}
                 >
                   Playlists ({allVideos.filter(v => v.videoType === "PLAYLIST").length})
@@ -668,8 +668,8 @@ export function VideoLecturesSection({
                   onClick={() => setSelectedType("INDIVIDUAL_VIDEO")}
                   className={`px-2.5 py-1 rounded-md font-semibold transition ${
                     selectedType === "INDIVIDUAL_VIDEO"
-                      ? "bg-slate-900 text-white shadow-xs"
-                      : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
+                      ? "bg-slate-900 dark:bg-blue-600 text-white shadow-xs"
+                      : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700"
                   }`}
                 >
                   Single Lectures ({allVideos.filter(v => v.videoType !== "PLAYLIST").length})
@@ -679,8 +679,8 @@ export function VideoLecturesSection({
 
             {/* Unit Filters */}
             {availableUnits.length > 0 && (
-              <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-200/60">
-                <span className="font-semibold text-slate-500 uppercase tracking-wider mr-1 text-[11px]">
+              <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-200/60 dark:border-slate-700/60">
+                <span className="font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mr-1 text-[11px]">
                   Unit Scope:
                 </span>
                 <button
@@ -688,7 +688,7 @@ export function VideoLecturesSection({
                   className={`px-2.5 py-0.5 rounded-md font-semibold text-[11px] transition ${
                     selectedUnit === "ALL"
                       ? "bg-rose-700 text-white"
-                      : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
+                      : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700"
                   }`}
                 >
                   All Units
@@ -700,7 +700,7 @@ export function VideoLecturesSection({
                     className={`px-2.5 py-0.5 rounded-md font-semibold text-[11px] transition ${
                       selectedUnit === String(u)
                         ? "bg-rose-700 text-white"
-                        : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
+                        : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700"
                     }`}
                   >
                     Unit {u} ({allVideos.filter((v) => v.unitNumber === u).length})
@@ -719,7 +719,7 @@ export function VideoLecturesSection({
                 return (
                   <div
                     key={video.id}
-                    className="border border-slate-200 hover:border-slate-300 rounded-2xl bg-white shadow-xs hover:shadow-md transition flex flex-col justify-between p-5 space-y-4 group"
+                    className="border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 rounded-2xl bg-white dark:bg-slate-800 shadow-xs hover:shadow-md transition flex flex-col justify-between p-5 space-y-4 group"
                   >
                     <div className="space-y-3">
                       {/* Top Badges */}
@@ -728,13 +728,13 @@ export function VideoLecturesSection({
                           {getChannelBadge(video.channelName)}
 
                           {isPlaylist ? (
-                            <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 flex items-center">
-                              <ListVideo className="h-3 w-3 mr-1 text-rose-600" />
+                            <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center">
+                              <ListVideo className="h-3 w-3 mr-1 text-rose-600 dark:text-rose-400" />
                               PLAYLIST
                             </span>
                           ) : (
-                            <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200 flex items-center">
-                              <Tv className="h-3 w-3 mr-1 text-blue-600" />
+                            <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 flex items-center">
+                              <Tv className="h-3 w-3 mr-1 text-blue-600 dark:text-blue-400" />
                               LECTURE
                             </span>
                           )}
@@ -742,16 +742,16 @@ export function VideoLecturesSection({
 
                         <div className="flex items-center space-x-1.5">
                           {video.academicLevel && (
-                            <span className="font-semibold text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-700 capitalize border border-slate-200">
+                            <span className="font-semibold text-[10px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200 capitalize border border-slate-200 dark:border-slate-700">
                               {video.academicLevel}
                             </span>
                           )}
                           {video.unitNumber && (
-                            <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-700 border border-blue-200">
+                            <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/70">
                               Unit {video.unitNumber}
                             </span>
                           )}
-                          <span className="text-[10px] font-bold px-2 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded">
+                          <span className="text-[10px] font-bold px-2 py-0.5 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 rounded">
                             {video.pricingType}
                           </span>
                         </div>
@@ -759,11 +759,11 @@ export function VideoLecturesSection({
 
                       {/* Title & Topic */}
                       <div>
-                        <h3 className="text-sm font-bold text-slate-900 group-hover:text-rose-700 transition leading-snug">
+                        <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-rose-700 dark:group-hover:text-rose-300 transition leading-snug">
                           {video.title}
                         </h3>
                         {video.topic && (
-                          <p className="text-xs font-semibold text-slate-600 mt-1 flex items-center">
+                          <p className="text-xs font-semibold text-slate-600 dark:text-slate-300 mt-1 flex items-center">
                             <Sparkles className="h-3 w-3 mr-1 text-amber-500 shrink-0" />
                             <span>{video.topic}</span>
                           </p>
@@ -771,18 +771,18 @@ export function VideoLecturesSection({
                       </div>
 
                       {/* Description */}
-                      <p className="text-xs text-slate-600 leading-relaxed line-clamp-3">
+                      <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed line-clamp-3">
                         {video.description}
                       </p>
                     </div>
 
                     {/* Bottom Metadata & External Watch Link */}
-                    <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
-                      <div className="flex items-center space-x-2 text-slate-500 text-[11px]">
+                    <div className="pt-3 border-t border-slate-100 dark:border-slate-700/80 flex items-center justify-between gap-2 text-xs">
+                      <div className="flex items-center space-x-2 text-slate-500 dark:text-slate-400 text-[11px]">
                         <Globe className="h-3.5 w-3.5 text-slate-400" />
                         <span>{video.language || "Hindi / English"}</span>
                         <span>•</span>
-                        <span className="text-emerald-700 font-semibold flex items-center">
+                        <span className="text-emerald-700 dark:text-emerald-300 font-semibold flex items-center">
                           <CheckCircle2 className="h-3 w-3 mr-1" />
                           {video.verifiedAt ? `Verified ${video.verifiedAt}` : "Verified Nov 2026"}
                         </span>
@@ -793,7 +793,7 @@ export function VideoLecturesSection({
                           type="button"
                           onClick={() => setReportVideo(video)}
                           title="Report broken or unavailable video link"
-                          className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition flex items-center gap-1 text-[11px] font-medium cursor-pointer"
+                          className="p-2 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/55 rounded-xl transition flex items-center gap-1 text-[11px] font-medium cursor-pointer"
                         >
                           <Flag className="h-3.5 w-3.5" />
                           <span className="hidden sm:inline">Report</span>
@@ -815,21 +815,21 @@ export function VideoLecturesSection({
               })}
             </div>
           ) : (
-            <div className="p-8 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200 text-xs text-slate-500">
+            <div className="p-8 text-center bg-slate-50 dark:bg-slate-900 rounded-xl border border-dashed border-slate-200 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400">
               No lecture series match your selected filter criteria.
             </div>
           )}
         </div>
       ) : (
         /* Friendly Empty State with syllabus guidance */
-        <div className="bg-slate-50 rounded-2xl border border-dashed border-slate-300 p-8 text-center space-y-3">
-          <div className="mx-auto w-12 h-12 bg-rose-50 text-rose-600 rounded-full flex items-center justify-center">
+        <div className="bg-slate-50 dark:bg-slate-900 rounded-2xl border border-dashed border-slate-300 dark:border-slate-600 p-8 text-center space-y-3">
+          <div className="mx-auto w-12 h-12 bg-rose-50 dark:bg-rose-950/55 text-rose-600 dark:text-rose-400 rounded-full flex items-center justify-center">
             <Video className="h-6 w-6" />
           </div>
-          <h4 className="text-base font-bold text-slate-800">
+          <h4 className="text-base font-bold text-slate-800 dark:text-slate-100">
             Video Lectures Under Academic Mapping
           </h4>
-          <p className="text-xs text-slate-500 max-w-md mx-auto leading-relaxed">
+          <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto leading-relaxed">
             Curated video lectures from <strong>GATE Smashers</strong> and <strong>Knowledge Gate</strong> are being mapped for <strong>{subjectCode}</strong> ({subjectName}). In the interim, consult the verified textbooks and unit syllabus above.
           </p>
         </div>

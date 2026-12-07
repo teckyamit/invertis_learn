@@ -293,11 +293,11 @@ export function ResourceUploadModal({
   const getModalIcon = () => {
     switch (mode) {
       case "NOTES":
-        return <BookOpen className="h-5 w-5 text-emerald-600" />;
+        return <BookOpen className="h-5 w-5 text-emerald-600 dark:text-emerald-400" />;
       case "PRACTICAL":
-        return <FlaskConical className="h-5 w-5 text-indigo-600" />;
+        return <FlaskConical className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />;
       case "PYQ":
-        return <FileQuestion className="h-5 w-5 text-blue-600" />;
+        return <FileQuestion className="h-5 w-5 text-blue-600 dark:text-blue-400" />;
     }
   };
 
@@ -325,24 +325,24 @@ export function ResourceUploadModal({
 
   return (
     <Modal label={getModalTitle()} onClose={close}>
-      <div className="bg-white rounded-2xl p-6 sm:p-7 max-w-xl w-full max-h-[90vh] overflow-y-auto space-y-5 shadow-2xl border border-slate-200">
+      <div className="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-7 max-w-xl w-full max-h-[90vh] overflow-y-auto space-y-5 shadow-2xl border border-slate-200 dark:border-slate-700">
         {/* Modal Header */}
-        <div className="flex items-start justify-between border-b border-slate-100 pb-3">
+        <div className="flex items-start justify-between border-b border-slate-100 dark:border-slate-700/80 pb-3">
           <div className="flex items-center space-x-3">
-            <div className="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+            <div className="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-100 dark:border-slate-700/80">
               {getModalIcon()}
             </div>
             <div>
-              <h2 className="text-lg font-bold text-slate-900 leading-snug">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 leading-snug">
                 {getModalTitle()}
               </h2>
-              <p className="text-xs text-slate-500">{getModalSubtitle()}</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">{getModalSubtitle()}</p>
             </div>
           </div>
           <button
             onClick={close}
             disabled={uploading}
-            className="text-slate-400 hover:text-slate-600 p-1 rounded-lg transition"
+            className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 p-1 rounded-lg transition"
           >
             <X className="h-5 w-5" />
           </button>
@@ -351,38 +351,38 @@ export function ResourceUploadModal({
         {/* Success View */}
         {successData ? (
           <div className="py-6 text-center space-y-4">
-            <div className="mx-auto w-14 h-14 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center">
+            <div className="mx-auto w-14 h-14 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400 rounded-full flex items-center justify-center">
               <CheckCircle2 className="h-8 w-8" />
             </div>
 
             <div className="space-y-1.5 max-w-md mx-auto">
-              <h3 className="text-base font-bold text-slate-900">
+              <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">
                 Submission Received!
               </h3>
-              <p className="text-xs text-slate-600 leading-relaxed font-medium">
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
                 {successData.message}
               </p>
             </div>
 
-            <div className="bg-slate-50 p-4 rounded-xl border border-slate-200 inline-block text-left max-w-sm w-full space-y-1 text-xs">
-              <div className="flex justify-between text-slate-500">
+            <div className="bg-slate-50 dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-700 inline-block text-left max-w-sm w-full space-y-1 text-xs">
+              <div className="flex justify-between text-slate-500 dark:text-slate-400">
                 <span>Reference Code:</span>
-                <span className="font-mono font-bold text-slate-900">{successData.reference}</span>
+                <span className="font-mono font-bold text-slate-900 dark:text-slate-100">{successData.reference}</span>
               </div>
-              <div className="flex justify-between text-slate-500">
+              <div className="flex justify-between text-slate-500 dark:text-slate-400">
                 <span>Target Subject:</span>
-                <span className="font-semibold text-slate-800">{selectedSubjectCode}</span>
+                <span className="font-semibold text-slate-800 dark:text-slate-100">{selectedSubjectCode}</span>
               </div>
-              <div className="flex justify-between text-slate-500">
+              <div className="flex justify-between text-slate-500 dark:text-slate-400">
                 <span>Verification:</span>
-                <span className="text-amber-700 font-semibold">Department Curator Moderation</span>
+                <span className="text-amber-700 dark:text-amber-300 font-semibold">Department Curator Moderation</span>
               </div>
             </div>
 
             <div className="pt-2">
               <button
                 onClick={close}
-                className="px-6 py-2.5 bg-slate-900 hover:bg-slate-800 text-white font-bold rounded-xl text-xs transition"
+                className="px-6 py-2.5 bg-slate-900 dark:bg-blue-600 hover:bg-slate-800 dark:hover:bg-blue-500 text-white font-bold rounded-xl text-xs transition"
               >
                 Close & Return
               </button>
@@ -392,27 +392,27 @@ export function ResourceUploadModal({
           /* Form View */
           <form onSubmit={submit} className="space-y-4">
             {errorMessage && (
-              <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start space-x-2">
-                <AlertCircle className="h-4 w-4 text-rose-600 shrink-0 mt-0.5" />
+              <div className="p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/55 border border-rose-200 dark:border-rose-800/70 text-rose-800 dark:text-rose-300 text-xs flex items-start space-x-2">
+                <AlertCircle className="h-4 w-4 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
                 <span>{errorMessage}</span>
               </div>
             )}
 
             {/* Subject Context Header */}
             {initialSubjectId ? (
-              <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs space-y-0.5">
+              <div className="bg-slate-50 dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs space-y-0.5">
                 <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">
                   Subject Scope
                 </span>
-                <div className="font-bold text-slate-900 text-sm">
+                <div className="font-bold text-slate-900 dark:text-slate-100 text-sm">
                   {selectedSubjectCode} · {selectedSubjectName}
                 </div>
               </div>
             ) : (
               /* Global Course/Subject Pickers */
-              <div className="space-y-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200 text-xs">
+              <div className="space-y-3 bg-slate-50 dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs">
                 <div>
-                  <label htmlFor="prog-select" className="font-semibold text-slate-700 block mb-1">
+                  <label htmlFor="prog-select" className="font-semibold text-slate-700 dark:text-slate-200 block mb-1">
                     Select Programme
                   </label>
                   <select
@@ -423,7 +423,7 @@ export function ResourceUploadModal({
                       setSelectedSemester("");
                       setSelectedSubjectId("");
                     }}
-                    className="w-full bg-white border border-slate-300 rounded-lg p-2 text-xs"
+                    className="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg p-2 text-xs"
                   >
                     {hierarchy.map(p => (
                       <option key={p.id} value={p.code}>{p.code} - {p.name}</option>
@@ -433,14 +433,14 @@ export function ResourceUploadModal({
 
                 {availableSemesters.length > 0 && (
                   <div>
-                    <label htmlFor="sem-select" className="font-semibold text-slate-700 block mb-1">
+                    <label htmlFor="sem-select" className="font-semibold text-slate-700 dark:text-slate-200 block mb-1">
                       Select Semester
                     </label>
                     <select
                       id="sem-select"
                       value={selectedSemester}
                       onChange={(e) => setSelectedSemester(Number(e.target.value))}
-                      className="w-full bg-white border border-slate-300 rounded-lg p-2 text-xs"
+                      className="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg p-2 text-xs"
                     >
                       <option value="">-- Choose Semester --</option>
                       {availableSemesters.map(s => (
@@ -452,14 +452,14 @@ export function ResourceUploadModal({
 
                 {availableSubjects.length > 0 && (
                   <div>
-                    <label htmlFor="sub-select" className="font-semibold text-slate-700 block mb-1">
+                    <label htmlFor="sub-select" className="font-semibold text-slate-700 dark:text-slate-200 block mb-1">
                       Select Subject
                     </label>
                     <select
                       id="sub-select"
                       value={selectedSubjectId}
                       onChange={(e) => handleSubjectChange(e.target.value)}
-                      className="w-full bg-white border border-slate-300 rounded-lg p-2 text-xs"
+                      className="w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg p-2 text-xs"
                     >
                       <option value="">-- Choose Subject --</option>
                       {availableSubjects.map(s => {
@@ -485,10 +485,10 @@ export function ResourceUploadModal({
               const currentSub = availableSubjects.find(s => s.id === selectedSubjectId);
               if (currentSub && currentSub.isPracticalEligible === false) {
                 return (
-                  <div className="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-xs text-amber-900 flex items-start space-x-2.5">
-                    <AlertCircle className="h-4 w-4 text-amber-600 flex-shrink-0 mt-0.5" />
+                  <div className="bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 rounded-xl p-3.5 text-xs text-amber-900 dark:text-amber-200 flex items-start space-x-2.5">
+                    <AlertCircle className="h-4 w-4 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
                     <div>
-                      <span className="font-bold block text-amber-950">Theory-Only Course</span>
+                      <span className="font-bold block text-amber-950 dark:text-amber-200">Theory-Only Course</span>
                       <span>{selectedSubjectCode} is classified as a theory-only course with no laboratory work prescribed in the curriculum. Practical submissions are not eligible for this subject.</span>
                     </div>
                   </div>
@@ -499,7 +499,7 @@ export function ResourceUploadModal({
 
             {/* Title */}
             <div>
-              <label htmlFor={titleInputId} className="block text-xs font-semibold text-slate-700 mb-1">
+              <label htmlFor={titleInputId} className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">
                 Document Title <span className="text-rose-500">*</span>
               </label>
               <input
@@ -516,21 +516,21 @@ export function ResourceUploadModal({
                     ? "e.g. Complete Practical Manual with 10 C Programs"
                     : "e.g. 2024 End-Semester Examination Paper"
                 }
-                className="w-full border border-slate-300 rounded-xl p-2.5 text-xs text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-600 transition"
+                className="w-full border border-slate-300 dark:border-slate-600 rounded-xl p-2.5 text-xs text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/50 focus:border-blue-600 dark:focus:border-blue-400 transition"
               />
             </div>
 
             {/* Category / Type Selector */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label htmlFor={typeSelectId} className="block text-xs font-semibold text-slate-700 mb-1">
+                <label htmlFor={typeSelectId} className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">
                   Resource Category <span className="text-rose-500">*</span>
                 </label>
                 <select
                   id={typeSelectId}
                   value={resourceType}
                   onChange={(e) => setResourceType(e.target.value)}
-                  className="w-full border border-slate-300 rounded-xl p-2.5 text-xs text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-600 transition"
+                  className="w-full border border-slate-300 dark:border-slate-600 rounded-xl p-2.5 text-xs text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/50 focus:border-blue-600 dark:focus:border-blue-400 transition"
                 >
                   {mode === "NOTES" &&
                     NOTE_RESOURCE_TYPES.map(t => (
@@ -555,14 +555,14 @@ export function ResourceUploadModal({
               {/* Mode-specific secondary field */}
               {mode === "NOTES" ? (
                 <div>
-                  <label htmlFor={unitSelectId} className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label htmlFor={unitSelectId} className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">
                     Syllabus Scope
                   </label>
                   <select
                     id={unitSelectId}
                     value={unitNumber}
                     onChange={(e) => setUnitNumber(e.target.value)}
-                    className="w-full border border-slate-300 rounded-xl p-2.5 text-xs text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-600 transition"
+                    className="w-full border border-slate-300 dark:border-slate-600 rounded-xl p-2.5 text-xs text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/50 focus:border-blue-600 dark:focus:border-blue-400 transition"
                   >
                     <option value="">Complete Syllabus (All Units)</option>
                     <option value="1">Unit 1</option>
@@ -574,14 +574,14 @@ export function ResourceUploadModal({
                 </div>
               ) : mode === "PRACTICAL" ? (
                 <div>
-                  <label htmlFor={langSelectId} className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label htmlFor={langSelectId} className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">
                     Language / Environment
                   </label>
                   <select
                     id={langSelectId}
                     value={programmingLanguage}
                     onChange={(e) => setProgrammingLanguage(e.target.value)}
-                    className="w-full border border-slate-300 rounded-xl p-2.5 text-xs text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-600 transition"
+                    className="w-full border border-slate-300 dark:border-slate-600 rounded-xl p-2.5 text-xs text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/50 focus:border-blue-600 dark:focus:border-blue-400 transition"
                   >
                     <option value="C">C Language</option>
                     <option value="Python">Python</option>
@@ -596,14 +596,14 @@ export function ResourceUploadModal({
                 </div>
               ) : (
                 <div>
-                  <label htmlFor={yearSelectId} className="block text-xs font-semibold text-slate-700 mb-1">
+                  <label htmlFor={yearSelectId} className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">
                     Academic Session
                   </label>
                   <select
                     id={yearSelectId}
                     value={academicYear}
                     onChange={(e) => setAcademicYear(e.target.value)}
-                    className="w-full border border-slate-300 rounded-xl p-2.5 text-xs text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-600 transition"
+                    className="w-full border border-slate-300 dark:border-slate-600 rounded-xl p-2.5 text-xs text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/50 focus:border-blue-600 dark:focus:border-blue-400 transition"
                   >
                     <option value="2024-2025">2024–2025</option>
                     <option value="2023-2024">2023–2024</option>
@@ -617,7 +617,7 @@ export function ResourceUploadModal({
             {/* Contributor & Source Info */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label htmlFor={authorInputId} className="block text-xs font-semibold text-slate-700 mb-1">
+                <label htmlFor={authorInputId} className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">
                   Contributor Name <span className="text-slate-400 font-normal">(Optional)</span>
                 </label>
                 <input
@@ -627,12 +627,12 @@ export function ResourceUploadModal({
                   value={authorName}
                   onChange={(e) => setAuthorName(e.target.value)}
                   placeholder="e.g. Amit Patel / Department Class"
-                  className="w-full border border-slate-300 rounded-xl p-2.5 text-xs text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-600 transition"
+                  className="w-full border border-slate-300 dark:border-slate-600 rounded-xl p-2.5 text-xs text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/50 focus:border-blue-600 dark:focus:border-blue-400 transition"
                 />
               </div>
 
               <div>
-                <label htmlFor={sourceInputId} className="block text-xs font-semibold text-slate-700 mb-1">
+                <label htmlFor={sourceInputId} className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">
                   Source or Attribution <span className="text-slate-400 font-normal">(Optional)</span>
                 </label>
                 <input
@@ -642,17 +642,17 @@ export function ResourceUploadModal({
                   value={sourceReference}
                   onChange={(e) => setSourceReference(e.target.value)}
                   placeholder="e.g. Lecture notes taken during Class"
-                  className="w-full border border-slate-300 rounded-xl p-2.5 text-xs text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-blue-100 focus:border-blue-600 transition"
+                  className="w-full border border-slate-300 dark:border-slate-600 rounded-xl p-2.5 text-xs text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/50 focus:border-blue-600 dark:focus:border-blue-400 transition"
                 />
               </div>
             </div>
 
             {/* PDF File Picker */}
             <div>
-              <label htmlFor={fileInputId} className="block text-xs font-semibold text-slate-700 mb-1">
+              <label htmlFor={fileInputId} className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">
                 Select PDF Document <span className="text-rose-500">*</span>
               </label>
-              <div className="border-2 border-dashed border-slate-300 rounded-xl p-4 text-center hover:border-blue-500 transition bg-slate-50">
+              <div className="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-4 text-center hover:border-blue-500 dark:hover:border-blue-400 transition bg-slate-50 dark:bg-slate-900">
                 <input
                   id={fileInputId}
                   type="file"
@@ -663,7 +663,7 @@ export function ResourceUploadModal({
                 />
                 <label htmlFor={fileInputId} className="cursor-pointer block space-y-1">
                   <Upload className="h-6 w-6 text-slate-400 mx-auto" />
-                  <span className="text-xs font-bold text-blue-700 block">
+                  <span className="text-xs font-bold text-blue-700 dark:text-blue-300 block">
                     {file ? file.name : "Click to select PDF or drag and drop"}
                   </span>
                   <span className="text-[11px] text-slate-400 block">
@@ -673,14 +673,14 @@ export function ResourceUploadModal({
                   </span>
                 </label>
               </div>
-              {fileError && <p className="text-xs text-rose-600 mt-1">{fileError}</p>}
+              {fileError && <p className="text-xs text-rose-600 dark:text-rose-400 mt-1">{fileError}</p>}
             </div>
 
             {/* Rights & Permission Confirmation */}
-            <div className="p-3 bg-slate-50 rounded-xl border border-slate-200">
+            <div className="p-3 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700">
               <label
                 htmlFor={permissionCheckboxId}
-                className="flex items-start space-x-2 text-xs text-slate-700 cursor-pointer"
+                className="flex items-start space-x-2 text-xs text-slate-700 dark:text-slate-200 cursor-pointer"
               >
                 <input
                   id={permissionCheckboxId}
@@ -688,7 +688,7 @@ export function ResourceUploadModal({
                   required
                   checked={confirmedPermission}
                   onChange={(e) => setConfirmedPermission(e.target.checked)}
-                  className="h-4 w-4 rounded text-blue-600 focus:ring-blue-500 border-slate-300 mt-0.5"
+                  className="h-4 w-4 rounded text-blue-600 dark:text-blue-400 focus:ring-blue-500 border-slate-300 dark:border-slate-600 mt-0.5"
                 />
                 <span className="leading-relaxed">
                   I confirm that I have the right to share this educational material and that it does not infringe copyright or university examination policies.
@@ -697,19 +697,19 @@ export function ResourceUploadModal({
             </div>
 
             {/* Action Buttons */}
-            <div className="pt-2 flex items-center justify-end space-x-2.5 border-t border-slate-100">
+            <div className="pt-2 flex items-center justify-end space-x-2.5 border-t border-slate-100 dark:border-slate-700/80">
               <button
                 type="button"
                 onClick={close}
                 disabled={uploading}
-                className="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition"
+                className="px-4 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl transition"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={uploading || !file || !confirmedPermission || (mode === "PRACTICAL" && availableSubjects.find(s => s.id === selectedSubjectId)?.isPracticalEligible === false)}
-                className="px-5 py-2.5 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-xl shadow-xs transition disabled:opacity-50 flex items-center space-x-1.5"
+                className="px-5 py-2.5 text-xs font-bold text-white bg-slate-900 dark:bg-blue-600 hover:bg-slate-800 dark:hover:bg-blue-500 rounded-xl shadow-xs transition disabled:opacity-50 flex items-center space-x-1.5"
               >
                 {uploading ? (
                   <>

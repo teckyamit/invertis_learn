@@ -40,9 +40,9 @@ export function PDFViewer({ filePath, fileName, title, fileSizeBytes }: PDFViewe
   };
 
   return (
-    <div className="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+    <div className="bg-white dark:bg-slate-800 rounded-xl shadow-sm border border-slate-200 dark:border-slate-700 overflow-hidden">
       {/* Document Information & Action Bar */}
-      <div className="bg-slate-900 text-white p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="bg-slate-900 dark:bg-blue-600 text-white p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div className="flex items-center space-x-3.5 min-w-0">
           <div className="p-3 bg-emerald-500/20 text-emerald-400 rounded-xl flex-shrink-0">
             <FileText className="h-6 w-6" />
@@ -95,9 +95,9 @@ export function PDFViewer({ filePath, fileName, title, fileSizeBytes }: PDFViewe
       </div>
 
       {/* Footer Notice */}
-      <div className="px-5 py-3 bg-slate-50 border-t border-slate-200 text-xs text-slate-500 flex items-center justify-between">
+      <div className="px-5 py-3 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700 text-xs text-slate-500 dark:text-slate-400 flex items-center justify-between">
         <span className="flex items-center">
-          <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 mr-1.5 flex-shrink-0" />
+          <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 mr-1.5 flex-shrink-0" />
           Verified authentic curriculum document approved by Invertis University Academic Council
         </span>
         <span className="font-mono text-slate-400 hidden sm:inline">PDF • Session 2023-2024</span>

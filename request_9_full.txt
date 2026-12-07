@@ -1,0 +1,2485 @@
+<USER_REQUEST>
+# INVERTIS LEARN — COMBINED MASTER ACADEMIC RESOURCE, SYLLABUS CORRECTION, RESOURCE MANAGEMENT & ENGINEERING IMPLEMENTATION PROMPT
+
+## 1. Role and primary objective
+
+Act as a senior full-stack software engineer, software architect, database engineer, academic content researcher, Computer Science professor, cybersecurity specialist, quality assurance engineer and performance optimization expert.
+
+You are working on my existing educational platform, **Invertis Learn**.
+
+### Project references
+
+- Live website: https://invertislearn.vercel.app/
+- GitHub repository: https://github.com/teckyamit/invertis_learn
+- Official university website: https://www.invertisuniversity.ac.in/
+
+The objective is to transform Invertis Learn into a reliable, academically accurate, performance-optimized educational platform where Computer Science and Engineering students can access genuinely working, free and syllabus-relevant video lectures, external notes, textbooks and practical resources.
+
+You must implement improvements using two supplied academic audit reports, the current local project repository, the actual database schema, existing academic data and official university syllabus documents.
+
+This is an implementation task, not merely an audit or recommendation task.
+
+Complete all implementation phases described below wherever technically feasible.
+
+---
+
+# 2. Mandatory input reports
+
+Read both supplied HTML audit reports completely.
+
+### Report A — ChatGPT live website audit
+
+Filename:
+
+`invertis_learn_complete_academic_resource_discovery_and_verification_audit(1).html`
+
+This report primarily contains:
+
+- Live website academic inventory.
+- 527 sitemap URLs.
+- Six active CSE academic programmes.
+- 35 programme-semester combinations.
+- 379 subject page mappings.
+- 121 existing external resource placements.
+- Seven reported unavailable existing resource URLs affecting 19 placements.
+- 67 new resource candidates.
+- 50 reported page-verified new source pages.
+- 130 subjects with at least one page-verified resource match.
+- Six individually media-tested MIT video lectures.
+- Official syllabus references.
+- Subject-specific academic resource mappings.
+- Missing syllabus topics.
+- Duplicate resource analysis.
+- Implementation-ready structured data.
+
+Use this report primarily as the live website inventory and existing resource verification baseline.
+
+### Report B — Gemini GitHub repository-based audit
+
+Filename:
+
+`invertis_learn_complete_academic_resource_discovery_verification_syllabus_mapping_audit.html`
+
+This report primarily contains:
+
+- Analysis of the GitHub repository.
+- Existing resource seeding script analysis.
+- Existing resource verification script analysis.
+- Prisma schema observations.
+- Frontend video component findings.
+- Eight academic discrepancy findings.
+- 79 academic resource candidates.
+- Additional YouTube playlists.
+- Hindi and Hinglish educational resources.
+- NPTEL courses.
+- External academic notes.
+- Open textbooks.
+- Academic PDFs.
+- Official technical documentation.
+- Practical resources.
+- Resource management recommendations.
+- Automated resource health monitoring recommendations.
+- Embedded implementation datasets.
+
+Use this report primarily for repository-level engineering findings, additional academic resources and academic metadata corrections.
+
+### Important report limitations
+
+Neither report represents a complete, fully verified academic resource database.
+
+The reports have different research scopes and verification methods.
+
+Gemini explicitly states that it could not execute actual video playback testing.
+
+Some Gemini playlist entries rely on search or metadata evidence rather than direct playback confirmation.
+
+ChatGPT has a broader subject inventory but incomplete resource discovery across many programmes.
+
+Do not blindly trust report titles, completion percentages, quality scores, availability claims or implementation-readiness statements.
+
+Treat both reports as evidence and discovery inputs, not unquestionable sources of truth.
+
+Extract the actual embedded JSON datasets from both HTML reports without executing unnecessary report JavaScript.
+
+Validate all important findings against the current repository, official university documents and actual resource destinations.
+
+---
+
+# 3. Source-of-truth hierarchy
+
+When information conflicts between reports, use the following priority.
+
+### Academic data
+
+1. Official university syllabus for the applicable programme and academic cohort.
+2. Official university academic regulations and course structure.
+3. Verified original academic documents already available in the repository.
+4. Current database and repository academic records.
+5. Live website information.
+6. Audit report findings.
+7. Other educational sources.
+
+### Software architecture
+
+1. Current local repository.
+2. Current database schema and migrations.
+3. Current configuration and deployment requirements.
+4. Actual runtime behaviour.
+5. GitHub repository version examined by Gemini.
+6. Audit report recommendations.
+
+### External resource availability
+
+1. Actual successful media playback or media validation.
+2. Direct provider API confirmation.
+3. Direct provider page and content verification.
+4. Search engine or platform search results.
+
+Search results alone are not sufficient for production publication.
+
+Document every material conflict and explain how it was resolved.
+
+---
+
+# 4. Mandatory non-negotiable safety constraints
+
+## 4.1 Preserve all existing working functionality
+
+Do not break, remove or alter unnecessarily:
+
+- Previous-year question paper uploads.
+- Approved question papers.
+- Community-uploaded notes.
+- Faculty-uploaded notes.
+- Group notes.
+- Practical and laboratory documents.
+- Existing working downloads.
+- PDF viewers.
+- Curator authentication.
+- Curator access keys.
+- Curator approval and rejection workflows.
+- Pending academic submissions.
+- Existing student-facing search functionality.
+- Programme navigation.
+- Semester navigation.
+- Subject navigation.
+- Lateral entry functionality.
+- Existing visitor tracking and GoatCounter analytics, if configured.
+- Existing SEO configuration.
+- Existing sitemap.
+- Existing responsive layouts.
+- Existing database relationships.
+- Existing file storage integrations.
+- Existing environment variables.
+- Existing working API routes.
+
+Do not duplicate features that already exist.
+
+Inspect existing implementations and extend them where appropriate.
+
+## 4.2 Database safety
+
+Under no circumstances:
+
+- Delete the production database.
+- Reset the production database.
+- Run destructive database reset commands.
+- Drop existing tables unnecessarily.
+- Delete approved academic resources.
+- Delete existing uploaded notes or practical documents.
+- Delete question papers.
+- Replace the entire database with a new seed dataset.
+- Overwrite existing resource metadata without comparison.
+- Regenerate subject identifiers unnecessarily.
+- Change primary keys without a carefully reviewed migration.
+- Break existing foreign-key relationships.
+- Execute destructive migrations automatically.
+- Run Prisma migration reset against production.
+- Use force-reset options.
+- Commit production database credentials.
+
+Use non-destructive, reversible and incremental database changes.
+
+Create an appropriate backup or export before performing database mutations wherever authorized access and infrastructure permit.
+
+If a production backup cannot be created or verified, do not perform risky production modifications.
+
+Use dry-run operations before actual imports.
+
+Prefer additive migrations and transaction-safe updates.
+
+## 4.3 Security and privacy
+
+Protect:
+
+- Database connection strings.
+- Curator credentials.
+- Admin secrets.
+- Authentication tokens.
+- API keys.
+- YouTube API credentials.
+- Deployment credentials.
+- Storage access credentials.
+- User-submitted information.
+
+Do not commit secrets to GitHub.
+
+Use existing environment variable conventions.
+
+Do not place server-side credentials in browser-accessible variables.
+
+Do not introduce unauthorized scraping, authentication bypasses, CAPTCHA bypasses or violations of educational platform terms.
+
+## 4.4 Preserve project architecture
+
+Do not rewrite the existing website from scratch.
+
+Do not replace the existing framework, database provider, deployment platform or authentication architecture unnecessarily.
+
+The project currently uses a Vercel deployment and has previously used Neon PostgreSQL with Prisma. Confirm the actual current configuration before making changes.
+
+Keep the project economical and compatible with its existing hosting constraints.
+
+Prefer free-tier-compatible solutions wherever practical.
+
+Do not activate paid services without explicit approval.
+
+---
+
+# PHASE 0 — REPOSITORY INSPECTION, BASELINE ESTABLISHMENT AND SAFETY
+
+## 5. Inspect the complete existing project
+
+Begin by inspecting:
+
+- Project directory structure.
+- Git status and current branch.
+- Package configuration.
+- Framework version.
+- Dependency lockfiles.
+- Prisma schema.
+- Existing migrations.
+- Database seed scripts.
+- Academic data sources.
+- Subject identifiers.
+- Programme identifiers.
+- Semester mappings.
+- Resource models.
+- Resource-related API routes.
+- Curator dashboard.
+- Authentication and authorization.
+- Upload workflows.
+- Subject page components.
+- Video lecture components.
+- External notes components.
+- Practical section logic.
+- Search implementation.
+- Analytics integration.
+- Deployment configuration.
+- Existing tests.
+
+Pay particular attention to these paths reported by Gemini:
+
+```text
+prisma/schema.prisma
+scripts/seed-curated-cse-resources.js
+scripts/verify-curated-cse-resources.js
+src/components/video/VideoLecturesSection.tsx
+```
+
+These paths are based on the audited repository version. Locate their current equivalents if they have changed.
+
+Inspect the reported Prisma models:
+
+```text
+ExternalResource
+VideoLecture
+AcademicResource
+```
+
+Do not assume their current structure matches either report.
+
+Determine how each model relates to programmes, subjects, semesters, uploaded documents and existing resource records.
+
+## 6. Establish the project baseline
+
+Before modifying anything, record:
+
+- Current commit hash.
+- Existing working tree changes.
+- Node.js and package manager versions.
+- Framework and Prisma versions.
+- Current test results.
+- Current build status.
+- Existing lint results.
+- TypeScript errors, if any.
+- Existing application routes.
+- Number of academic programmes.
+- Number of subject mappings.
+- Number of unique subject entities.
+- Number of video lecture records.
+- Number of external notes records.
+- Number of academic upload records, where safely accessible.
+- Existing resource verification capabilities.
+- Existing performance problems.
+
+Measure representative routes, including:
+
+- Homepage.
+- Programme listing.
+- Programme detail.
+- Semester detail.
+- Subject detail.
+- Search.
+- Notes hub.
+- Question paper hub.
+- Labs hub.
+- Curator dashboard, using authorized access only.
+
+Record baseline performance measurements where the environment permits.
+
+Distinguish cold requests from warm requests.
+
+Do not fabricate performance results.
+
+## 7. Create an implementation checkpoint
+
+Preserve existing uncommitted user changes.
+
+Create a safe working branch or equivalent checkpoint where appropriate.
+
+Suggested branch:
+
+`feature/academic-resource-integrity-and-management`
+
+Do not automatically push, merge or deploy production changes without authorization.
+
+Create a clear implementation checklist for Phases 0–7, then proceed with the actual implementation.
+
+---
+
+# PHASE 1 — ACADEMIC DATA CORRECTIONS AND SYLLABUS INTEGRITY
+
+## 8. Establish the canonical academic inventory
+
+Use repository academic data and the live website inventory from Report A to reconcile all current academic subjects.
+
+Expected audit baseline:
+
+| Programme | Programme ID | Subject page mappings |
+|---|---|---:|
+| Diploma CSE | DIP-CSE | 57 |
+| B.Tech CSE | BTECH-CSE | 110 |
+| B.Tech CSE Artificial Intelligence | BTECH-CSE-AI | 82 |
+| B.Tech CSE Cloud Computing | BTECH-CSE-CC | 95 |
+| M.Tech CSE | MTECH-CSE | 28 |
+| PhD CSE | PHD-009 | 7 |
+| Total | | 379 |
+
+These are audit-date counts, not guaranteed current counts.
+
+Recalculate the actual current numbers.
+
+Account for lateral entry views without unnecessarily duplicating equivalent academic subjects.
+
+Do not remove non-CSE directory entries merely because they currently have incomplete academic schemes.
+
+Preserve the existing programme hierarchy.
+
+## 9. Correct all eight academic discrepancies reported by Gemini
+
+### DISC-01 — Incorrect M.Tech Semester I titles
+
+Investigate the following reported differences:
+
+| Subject code | Reported incorrect index title | Expected title requiring official confirmation |
+|---|---|---|
+| MCS-102 | Advanced Operating Systems | Foundation of Computer Science |
+| MCS-103 | Theory of Computation | Advanced Computer Networks |
+| MCS-104 | Computer Networks | Distributed Systems |
+| MCS-105 | Research Methodology | Cloud Computing |
+
+Verify against the relevant official university syllabus edition.
+
+Check consistency across:
+
+- Semester listing pages.
+- Subject detail pages.
+- Navigation.
+- Search indexing.
+- Uploaded notes.
+- Question paper mappings.
+- Video lectures.
+- External notes.
+- Breadcrumbs.
+- Metadata.
+- Page titles.
+- Database records.
+- Academic seed data.
+
+Correct confirmed title mismatches at the authoritative data source.
+
+Do not create new subjects merely to rename existing subjects.
+
+Preserve subject IDs, routes and all associated resources.
+
+### DISC-02 — Incorrect M.Tech credit totals
+
+The reports identify elective-related credit inflation.
+
+Reported examples:
+
+- Semester II: 38 catalogue credits displayed versus 22 prescribed credits.
+- Semester III: 46 catalogue credits displayed versus 18 prescribed credits.
+- Overall M.Tech catalogue credits versus prescribed programme credits require reconciliation.
+
+Verify these against the relevant official 2023–24 academic scheme.
+
+Implement correct handling of:
+
+- Compulsory subjects.
+- Elective baskets.
+- Number of electives students must select.
+- Credits of each selected elective.
+- Prescribed semester credits.
+- Total programme credits.
+- Total available catalogue credits.
+
+Do not count every available elective as a compulsory requirement.
+
+If official data is ambiguous, retain existing records and explicitly report the ambiguity instead of guessing.
+
+### DISC-03 — PhD coursework credits and academic references
+
+Inspect all seven PhD CSE subject records.
+
+Verify:
+
+- Compulsory coursework.
+- Elective coursework.
+- Required credit totals.
+- Research methodology requirements.
+- Research and publication ethics.
+- Viva and synopsis requirements.
+- Official reference books.
+- Applicable doctoral coursework regulations.
+
+Distinguish published coursework from supplementary research guidance.
+
+Do not represent every available elective as compulsory.
+
+Do not invent doctoral requirements or reference textbooks.
+
+### DISC-04 — Duplicate BCS201 listing
+
+Investigate the reported duplicate `BCS201` entry across B.Tech semesters.
+
+Determine whether it is:
+
+- An erroneous duplicate subject.
+- A valid repeated subject code.
+- A shared subject offered under different regulations.
+- An incorrect semester mapping.
+- A display-only duplication.
+
+Correct only confirmed erroneous mappings.
+
+Preserve all related academic resources.
+
+Use reference-safe migration logic if duplication exists in the database.
+
+### DISC-05 — Conflicting official syllabus documents
+
+Compare the official syllabus editions identified in both reports.
+
+In particular, investigate programme and cohort differences for:
+
+- M.Tech CSE.
+- B.Tech CSE.
+- B.Tech CSE Artificial Intelligence.
+- B.Tech CSE Cloud Computing.
+- Cloud Computing and Cyber Security programme naming.
+- Diploma CSE.
+- Lateral entry programmes.
+
+Do not rename existing programme identifiers based solely on a newer website description.
+
+Track syllabus version and academic cohort wherever the architecture supports it.
+
+Preserve route compatibility.
+
+### DISC-06 — Diploma laboratory subject code mismatch
+
+Compare the affected Diploma subject codes with the actual official laboratory syllabus.
+
+Correct only verified discrepancies.
+
+Preserve associated practical uploads and existing relationships.
+
+### DISC-07 — Official syllabus typographical errors
+
+Identify obvious spelling and formatting errors.
+
+Where appropriate:
+
+- Preserve original official terminology.
+- Correct display formatting.
+- Distinguish an editorial correction from a substantive curriculum change.
+- Keep an audit trail.
+
+Do not silently rewrite official academic requirements.
+
+### DISC-08 — Inconsistent subject code hyphenation
+
+Investigate variations such as:
+
+- Hyphenated codes.
+- Non-hyphenated codes.
+- Codes containing spaces.
+- Differences in capitalization.
+
+Implement consistent search and matching behaviour without changing stable identifiers unnecessarily.
+
+Create subject-code aliases or normalization logic where appropriate.
+
+Avoid collisions between genuinely different subjects.
+
+## 10. Complete missing syllabus data
+
+Use the official syllabus PDF references in both reports.
+
+Report A identifies substantial gaps in published unit-level syllabus content.
+
+Inspect every subject that has:
+
+- Missing units.
+- Incomplete topic descriptions.
+- Missing syllabus PDFs.
+- Unverified syllabus sources.
+- Incorrect unit ordering.
+- Empty subject details.
+- Placeholder academic data.
+
+Where an official document is accessible:
+
+1. Open the document.
+2. Identify the correct programme and academic year.
+3. Extract the relevant subject code and title.
+4. Extract all published units and topics.
+5. Validate against the current record.
+6. Update missing or confirmed incorrect data safely.
+
+Do not invent missing units.
+
+If an official file cannot be accessed, preserve the existing data and record the subject in an unresolved syllabus queue.
+
+## 11. Practical section eligibility
+
+Ensure practical sections only appear for subjects with an actual applicable laboratory or practical component.
+
+Use the official syllabus and academic subject type as evidence.
+
+Do not show empty or irrelevant practical sections on theory-only subject pages.
+
+A general theoretical subject must not be classified as a laboratory subject merely because it contains programming examples.
+
+Preserve existing valid practical documents, including those associated with combined theory-practical courses.
+
+---
+
+# PHASE 2 — MERGE BOTH AUDIT DATASETS AND BUILD A MASTER RESOURCE REGISTRY
+
+## 12. Extract both embedded datasets
+
+Parse the embedded structured data in both HTML reports.
+
+Create an internal normalized dataset containing:
+
+- Academic programmes.
+- Subject mappings.
+- Syllabus topics.
+- Existing resources.
+- Newly discovered resources.
+- Resource availability evidence.
+- Academic discrepancies.
+- Proposed replacements.
+- Duplicate records.
+- Unresolved research gaps.
+
+Do not depend solely on the visible HTML dashboards.
+
+Inspect the underlying data structures.
+
+Recalculate all statistics.
+
+Previous comparison of the reports identified approximately:
+
+- 67 ChatGPT resource candidates.
+- 79 Gemini resource candidates.
+- Three exact URL overlaps between candidate datasets.
+- 143 distinct candidate URLs before normalization and validation.
+
+Treat these figures as preliminary reconciliation targets.
+
+Do not hardcode them as actual production totals.
+
+## 13. Build a canonical subject mapping system
+
+Resource mapping must use sufficient subject identity information.
+
+Do not map using the subject title alone.
+
+Use an appropriate combination of:
+
+- Programme ID.
+- Semester.
+- Subject ID.
+- Subject code.
+- Curriculum version.
+- Academic level.
+- Existing database relationship.
+
+If the repository already provides a stable canonical subject ID, use it.
+
+Do not assume a subject code is globally unique across all programmes and curriculum versions.
+
+## 14. Normalize resource URLs
+
+Implement safe canonicalization for supported providers.
+
+Examples include:
+
+- YouTube watch URLs.
+- YouTube shortened links.
+- YouTube playlists.
+- NPTEL course URLs.
+- MIT OpenCourseWare pages.
+- Public academic PDF URLs.
+- Official documentation pages.
+- Open textbook URLs.
+
+Remove irrelevant tracking parameters where safe.
+
+Preserve meaningful parameters, including:
+
+- Video IDs.
+- Playlist IDs.
+- Required document identifiers.
+- Edition identifiers.
+- Necessary language parameters.
+- Relevant course identifiers.
+
+Do not aggressively normalize URLs in a way that changes their destination.
+
+Do not remove necessary functional or access parameters without understanding them.
+
+## 15. Duplicate detection
+
+Detect:
+
+- Identical URLs.
+- Equivalent YouTube URLs pointing to the same video.
+- Equivalent playlist URLs.
+- Duplicate notes links.
+- Duplicate resource records.
+- Repeated course collections.
+- Redundant subject-resource mappings.
+- Resources already present in the website.
+- Duplicate seeding operations.
+
+Allow legitimate reuse of a resource across multiple subjects.
+
+For example, one verified Operating Systems course may be relevant to Diploma CSE, B.Tech CSE and a specialization programme.
+
+However, academic coverage must be checked independently for every subject mapping.
+
+A resource suitable for undergraduate students must not automatically be treated as a complete postgraduate resource.
+
+## 16. Preserve evidence and resource provenance
+
+For each candidate, retain:
+
+- Original resource title.
+- Original URL.
+- Canonical URL.
+- Provider.
+- Platform.
+- Resource type.
+- Source report.
+- Original verification evidence.
+- Current verification evidence.
+- Verification date.
+- Relevant subject mappings.
+- Covered units.
+- Covered topics.
+- Academic level.
+- Language.
+- Free-access status.
+- Licence information.
+- Publication status.
+- Recommended action.
+- Rejection reason, if applicable.
+
+If report evidence conflicts, preserve both findings and independently resolve the conflict.
+
+## 17. Define resource classifications
+
+Support appropriate categories such as:
+
+### Video resources
+
+- Complete subject course.
+- Complete lecture playlist.
+- Unit-wise playlist.
+- Individual topic lecture.
+- Revision lecture.
+- Numerical problem-solving lecture.
+- Practical demonstration.
+- Supplementary academic lecture.
+
+### External notes
+
+- Complete subject notes.
+- Unit-wise notes.
+- Topic-specific notes.
+- Academic PDF.
+- Open textbook.
+- University lecture notes.
+- Lecture slides.
+- Official documentation.
+- Research supplementary reading.
+
+### Practical resources
+
+- Laboratory manual.
+- Experiment guide.
+- Practical tutorial.
+- Programming documentation.
+- Simulation guide.
+- Official software usage guide.
+
+Adapt these classifications to the existing architecture rather than introducing unnecessary database complexity.
+
+---
+
+# PHASE 3 — RESOURCE REVERIFICATION AND COMPLETE MISSING SUBJECT DISCOVERY
+
+## 18. Replace superficial verification logic
+
+Gemini reports that:
+
+`scripts/verify-curated-cse-resources.js`
+
+primarily checks URL string prefixes rather than actual destination availability.
+
+Verify this finding in the current code.
+
+If confirmed, replace or extend the verification logic to perform meaningful resource health checks.
+
+A valid-looking URL is not evidence that the content exists.
+
+An HTTP 200 response is not sufficient evidence that a YouTube playlist or PDF is valid.
+
+## 19. Mandatory YouTube verification
+
+For every existing and proposed YouTube resource:
+
+1. Validate the URL format.
+2. Extract the actual video or playlist ID.
+3. Confirm the destination exists.
+4. Confirm the actual resource title.
+5. Confirm the actual provider or channel.
+6. Check public availability.
+7. Check whether the video or playlist is private, deleted or unavailable.
+8. Inspect playlist contents where permitted.
+9. Detect inaccessible playlist entries where possible.
+10. Confirm a playlist is not empty.
+11. Check relevant region restrictions where evidence is available.
+12. Confirm academic relevance.
+13. Record the verification method.
+14. Record the verification date.
+15. Record playback status separately.
+
+Use the official YouTube Data API where appropriate and where valid credentials are available.
+
+Use direct browser or provider page inspection when legitimate and technically supported.
+
+Do not bypass platform restrictions.
+
+Do not claim playback was tested unless actual playback or media validation was performed.
+
+A successful API metadata response must not be represented as confirmed playback.
+
+## 20. Mandatory NPTEL and other educational platform verification
+
+For every recommended educational course:
+
+- Confirm the course page exists.
+- Confirm the actual course title.
+- Confirm the provider.
+- Confirm the relevant course modules.
+- Confirm that the recommended lectures are genuinely accessible.
+- Check that the page is not merely a registration advertisement.
+- Distinguish free course access from paid certification.
+- Verify underlying video links where possible.
+- Identify inaccessible course components.
+- Record any login requirement.
+
+Support relevant free platforms, including:
+
+- NPTEL.
+- SWAYAM.
+- IIT and IISc academic portals.
+- MIT OpenCourseWare.
+- Harvard CS50.
+- Stanford academic resources.
+- Carnegie Mellon academic resources.
+- Berkeley academic resources.
+- freeCodeCamp.
+- Other reputable free educational platforms.
+
+## 21. Mandatory external notes verification
+
+For every external notes resource:
+
+- Open the actual resource.
+- Confirm its title and publisher.
+- Inspect its academic content.
+- Verify its syllabus relevance.
+- Confirm free access.
+- Check registration requirements.
+- Detect misleading redirects.
+- Detect generic landing pages.
+- Detect soft 404 pages.
+- Detect inaccessible or removed files.
+- Detect unsafe websites.
+- Record applicable copyright or licence information.
+
+For PDF resources:
+
+- Confirm the file is accessible.
+- Inspect its content type.
+- Validate the PDF signature where appropriate.
+- Confirm the PDF is not empty.
+- Confirm the document can be parsed or opened.
+- Confirm actual academic content is present.
+
+A `.pdf` filename alone is not proof of a valid academic PDF.
+
+Do not publish pirated textbooks or unauthorized copyrighted material.
+
+Use external links by default.
+
+Do not download and rehost third-party materials without an appropriate licence or explicit permission.
+
+## 22. Resource verification and publication states
+
+Maintain clear distinctions between availability, academic approval and publication status.
+
+Recommended availability states:
+
+```text
+unverified
+search_discovered
+page_verified
+api_verified
+playback_verified
+partially_available
+access_restricted
+temporarily_unavailable
+unavailable
+needs_review
+```
+
+Recommended publication states:
+
+```text
+draft
+pending_review
+approved
+published
+disabled
+rejected
+archived
+```
+
+Adapt these to the current database schema.
+
+An API-verified resource must not automatically be marked playback-verified.
+
+A published resource must have adequate availability and academic relevance evidence.
+
+Do not expose search-discovered or unverified new candidates as working student resources.
+
+Do not label every resource as fully verified simply because its provider page exists.
+
+## 23. Remediate existing broken resource findings
+
+Report A identifies seven existing unavailable URLs affecting 19 placements.
+
+Investigate all seven:
+
+1. Harvard CS50 Lecture 1 — C.
+2. NPTEL Operating Systems lecture playlist.
+3. NPTEL Computer Networks lecture playlist.
+4. Abdul Bari Data Structures and Algorithms playlist.
+5. Stanford Relational Databases and SQL course.
+6. Onur Mutlu Computer Architecture playlist.
+7. Gate Smashers Computer Organization and Architecture playlist.
+
+Use the exact URLs recorded in Report A.
+
+Report B additionally identifies problematic resources involving:
+
+- MCS-101.
+- MCS-102.
+- MCS-201.
+- MCS-322.
+- Dead playlists.
+- Unreachable or blocked notes.
+- Academic-level mismatches.
+- Paid edX resources.
+- Login-restricted Stanford resources.
+
+Inspect the actual current records and reconcile these findings.
+
+For every broken or mismatched resource:
+
+1. Reverify the current destination.
+2. Confirm the affected subject mapping.
+3. Determine whether the failure is temporary or permanent.
+4. Search for an appropriate replacement.
+5. Verify the replacement.
+6. Compare syllabus relevance.
+7. Preserve historical information.
+8. Prepare a reversible replacement or disabling operation.
+
+Do not permanently delete existing resource records automatically.
+
+Do not remove a working resource simply because an audit report suggests another resource.
+
+If an existing link is conclusively unavailable, prepare it for safe disabling or replacement through the approved maintenance workflow.
+
+## 24. Correct MCS-102 lecture mapping
+
+Both reports identify that the existing Discrete Mathematics playlist is not an adequate primary course for MCS-102.
+
+Verify the actual Foundation of Computer Science syllabus.
+
+Search for appropriate Theory of Computation resources covering:
+
+- Finite automata.
+- Regular languages.
+- Regular expressions.
+- Context-free grammars.
+- Pushdown automata.
+- Grammar normal forms.
+- Pumping lemmas.
+- Turing machines.
+- Computability.
+- Decidability.
+- Undecidability.
+- Other official syllabus topics.
+
+Evaluate the MIT and NPTEL candidates from Report A.
+
+Evaluate relevant Gate Smashers, Knowledge Gate and other resources from Report B.
+
+Include English and Hindi/Hinglish alternatives wherever verified and academically suitable.
+
+Do not assume the entire syllabus is covered by a single playlist.
+
+## 25. Continue research beyond both reports
+
+This is a mandatory requirement.
+
+Do not restrict implementation to the resources already discovered in the two reports.
+
+The combined reports contain incomplete subject and unit coverage.
+
+Use the complete current repository academic inventory to identify every applicable subject still lacking:
+
+- Video lectures.
+- External notes.
+- Complete course resources.
+- Unit-specific resources.
+- Practical resources.
+- Verified academic material.
+
+Continue research for all remaining subjects.
+
+Prioritize:
+
+1. Subjects with no resources whatsoever.
+2. Subjects with broken existing resources.
+3. Subjects with incorrect resource mappings.
+4. Subjects with incomplete unit coverage.
+5. Diploma CSE.
+6. B.Tech CSE.
+7. B.Tech CSE Artificial Intelligence.
+8. B.Tech CSE Cloud Computing.
+9. Remaining M.Tech subjects.
+10. PhD coursework gaps.
+11. Relevant lateral entry mappings.
+
+Do not skip upper-semester electives or specialized subjects.
+
+For project, internship, seminar or thesis subjects, identify appropriate guidance resources where relevant. Do not fabricate lecture syllabi for subjects that do not have one.
+
+## 26. Preferred educational sources
+
+Search widely across the internet.
+
+For video lectures, investigate:
+
+- Gate Smashers.
+- Knowledge Gate.
+- Neso Academy.
+- Jenny's Lectures CS IT.
+- Abdul Bari.
+- Easy Engineering Classes.
+- Education 4u.
+- NPTEL.
+- SWAYAM.
+- IIT educational channels.
+- IISc educational resources.
+- MIT OpenCourseWare.
+- Harvard CS50.
+- Stanford.
+- Carnegie Mellon.
+- Berkeley.
+- freeCodeCamp.
+- GeeksforGeeks.
+- Other credible educational channels.
+
+For external notes, investigate:
+
+- NPTEL lecture notes.
+- MIT OpenCourseWare notes.
+- IIT and IISc academic resources.
+- Stanford lecture notes.
+- IGNOU eGyanKosh.
+- OpenStax.
+- LibreTexts.
+- Open Textbook Library.
+- OSTEP.
+- Open Data Structures.
+- CMU academic materials.
+- Dive into Deep Learning.
+- Programiz.
+- GeeksforGeeks.
+- Official programming documentation.
+- University academic repositories.
+- Open-access textbooks.
+- Public academic PDFs.
+- Credible institutional websites.
+
+These sources are discovery priorities, not automatic approval lists.
+
+## 27. Language and academic depth requirements
+
+Where suitable resources exist, provide:
+
+- English alternatives.
+- Hindi alternatives.
+- Hindi-English mixed teaching.
+- Beginner-friendly explanations.
+- Advanced academic explanations.
+
+For Diploma CSE:
+
+Prioritize foundational explanations, demonstrations and accessible teaching.
+
+For B.Tech CSE:
+
+Prioritize complete university-level lectures, standard concepts and examination preparation.
+
+For M.Tech CSE:
+
+Prioritize advanced technical depth, university-level lectures, postgraduate materials and relevant supplementary explanations.
+
+For PhD CSE:
+
+Prioritize research methodology, research ethics, academic writing, literature reviews, research tools and advanced academic content.
+
+Do not map a beginner tutorial as the main complete course for an advanced postgraduate subject.
+
+## 28. Unit-wise syllabus coverage
+
+For every subject, attempt to find:
+
+- A suitable complete-subject video course.
+- An alternative complete course where beneficial.
+- Unit-specific lectures for uncovered topics.
+- Complete academic notes or textbook material.
+- Unit-specific notes.
+- Relevant practical resources where applicable.
+
+Maintain a topic-level coverage matrix.
+
+For each topic, record:
+
+- Video resource IDs.
+- Notes resource IDs.
+- Academic coverage evidence.
+- Remaining gaps.
+
+Calculate coverage percentages only when actual topic-level evidence supports them.
+
+Do not inflate coverage percentages based on similar titles.
+
+Do not claim that every subject is fully covered simply because a resource is assigned to it.
+
+## 29. Resource quality scoring
+
+Use a transparent scoring framework:
+
+| Criterion | Maximum |
+|---|---:|
+| Syllabus relevance and coverage | 35 |
+| Academic accuracy and credibility | 20 |
+| Availability and accessibility | 20 |
+| Explanation quality | 10 |
+| Academic depth | 10 |
+| Link stability | 5 |
+| Total | 100 |
+
+Availability is a mandatory publication requirement.
+
+Do not automatically inherit Gemini's reported scores of 84–97 or ChatGPT's scores.
+
+Recalculate or mark them provisional according to available evidence.
+
+A high score cannot override a confirmed broken link, irrelevant content or prohibited access restriction.
+
+---
+
+# PHASE 4 — SAFE DATABASE INTEGRATION AND RESOURCE SEEDING
+
+## 30. Inspect and improve resource storage architecture
+
+Investigate existing `ExternalResource`, `VideoLecture` and related models.
+
+Preserve `AcademicResource` and all uploaded academic documents.
+
+Determine whether the current architecture already supports:
+
+- Shared resources.
+- Subject-specific mappings.
+- Resource categories.
+- Unit mappings.
+- Verification status.
+- Last verification date.
+- Publication status.
+- Provider metadata.
+- Language.
+- Resource provenance.
+- Replacement history.
+
+Prefer extending existing models to introducing redundant parallel systems.
+
+If schema changes are necessary, make them additive, minimal and reversible.
+
+## 31. Fix existing resource seeding
+
+Gemini reports that:
+
+`scripts/seed-curated-cse-resources.js`
+
+contains approximately ten resource blocks covering around 18 subject codes.
+
+Validate this against the current repository.
+
+Improve the resource import mechanism to support the complete authoritative academic inventory.
+
+The importer must support:
+
+- Dry-run mode.
+- Schema validation.
+- URL normalization.
+- Duplicate detection.
+- Stable subject mapping.
+- Resource verification eligibility.
+- Transaction-safe updates.
+- Idempotent insertion.
+- Safe updates.
+- Explicit rejection reporting.
+- Import statistics.
+- Error recovery.
+
+Repeated imports must not create duplicate resources or duplicate subject-resource relationships.
+
+## 32. Prepare a normalized master dataset
+
+Store the combined and validated resource dataset in an appropriate repository location.
+
+Possible organizational structure:
+
+```text
+data/
+  academic-resources/
+    resource-registry.json
+    subject-resource-mappings.json
+    existing-resource-actions.json
+    unresolved-syllabus-gaps.json
+    rejected-resource-candidates.json
+```
+
+Follow the existing project conventions if a better structure already exists.
+
+Keep the complete audit data separate from client-facing bundles.
+
+Do not ship very large audit datasets to every browser session.
+
+## 33. Implement safe resource importing
+
+Before applying any database changes, generate a dry-run report containing:
+
+- Existing resource count.
+- Candidate resource count.
+- New eligible resources.
+- Existing duplicate resources.
+- Proposed new mappings.
+- Proposed mapping corrections.
+- Proposed metadata updates.
+- Proposed resource replacements.
+- Proposed disabled resources.
+- Rejected candidates.
+- Unverified candidates.
+- Missing subjects.
+- Potential conflicts.
+
+Never overwrite an existing approved resource merely because the audit data contains different metadata.
+
+Maintain source provenance.
+
+Use validated input formats.
+
+Do not execute arbitrary JavaScript generated inside either audit report.
+
+Do not directly run the Prisma seed patch embedded in Gemini's report without inspection.
+
+## 34. Protect production data
+
+Test imports against authorized development or staging data first.
+
+Confirm that:
+
+- Existing uploaded notes remain unchanged.
+- Existing question papers remain unchanged.
+- Existing practical documents remain unchanged.
+- Existing curator approvals remain unchanged.
+- Existing subject IDs remain unchanged.
+- Existing working resources remain accessible.
+- Import failures do not leave partial corrupt updates.
+
+If production database access is unavailable, complete the migration and import logic locally and prepare the exact safe execution procedure.
+
+Do not claim production changes were applied if they were not.
+
+---
+
+# PHASE 5 — STUDENT-FACING ACADEMIC RESOURCE UI IMPROVEMENTS
+
+## 35. Redesign the Video Lectures section
+
+Inspect the current video lecture component.
+
+Gemini reports that:
+
+`src/components/video/VideoLecturesSection.tsx`
+
+contains YouTube embedding logic using:
+
+`youtube-nocookie.com/embed/`
+
+My requirement is that Invertis Learn should provide direct external links instead of embedded third-party videos.
+
+If embedding still exists, replace unnecessary embedded functionality with external provider links.
+
+Requirements:
+
+- Open the original YouTube video, playlist or educational platform.
+- Use direct canonical resource links.
+- Avoid unnecessary video iframes.
+- Avoid loading third-party players on subject page load.
+- Do not download or rehost third-party videos.
+- Use appropriate external-link security attributes.
+- Preserve accessibility and keyboard support.
+
+Display useful metadata:
+
+- Resource title.
+- Channel or provider.
+- Platform.
+- Language.
+- Academic level.
+- Resource category.
+- Applicable units.
+- Course or playlist type.
+- Free-access information.
+- Last verified date, where appropriate.
+- External-link indicator.
+
+Organize resources into:
+
+- Recommended complete courses.
+- Alternative courses.
+- Unit-wise lectures.
+- Revision resources.
+
+Avoid overwhelming students with dozens of repetitive links.
+
+Show the strongest primary resources prominently and allow additional resources to be expanded.
+
+## 36. Improve the External Notes section
+
+Create a clean, consistent external academic resource interface.
+
+Display:
+
+- Resource title.
+- Author or publisher.
+- Resource format.
+- Relevant units.
+- Language.
+- Academic level.
+- Free-access status.
+- Last verified date where appropriate.
+- Link to the original resource.
+
+Group resources logically into:
+
+- Complete subject notes.
+- Unit-wise notes.
+- Open textbooks.
+- Official documentation.
+- Supplementary reading.
+
+External academic resources must remain separate from:
+
+- Faculty-uploaded notes.
+- Community-uploaded notes.
+- Group notes.
+- Pending student submissions.
+
+Do not move uploaded documents into the External Notes section.
+
+## 37. Subject page section order
+
+Keep the existing subject page organization unless a verified improvement is necessary.
+
+The Video Lectures and External Notes sections should appear toward the bottom of subject pages.
+
+Uploaded notes must remain in their intended community or group notes section.
+
+Practical sections must appear only where academically applicable.
+
+Remove irrelevant empty practical tabs or sections from theory-only subjects.
+
+Preserve question papers, syllabus units, official syllabus information and existing downloads.
+
+## 38. Resource filtering
+
+Where suitable, implement lightweight filtering by:
+
+- Resource type.
+- Syllabus unit.
+- Language.
+- Academic level.
+- Complete course versus individual lecture.
+
+Avoid unnecessarily complex filters when a subject has only a few resources.
+
+Filters must work on mobile and desktop.
+
+## 39. Honest empty states
+
+For subjects without eligible resources, display a clear message such as:
+
+“Verified academic resources are currently being curated for this subject.”
+
+Do not display:
+
+- Fake course cards.
+- Placeholder links.
+- Nonfunctional buttons.
+- Fabricated resources.
+- Unverified search links presented as lectures.
+
+Allow missing-resource subjects to be tracked in the curator dashboard.
+
+## 40. Broken resource reporting
+
+Implement a lightweight student-facing option:
+
+“Report an unavailable resource.”
+
+Allow students to report issues such as:
+
+- Video unavailable.
+- Playlist removed.
+- Incorrect subject content.
+- Notes link broken.
+- Payment required.
+- Login restriction.
+- Incorrect syllabus mapping.
+
+Use suitable validation, rate limiting and abuse prevention.
+
+Do not allow anonymous submissions to directly modify approved academic content.
+
+Send valid reports into an authorized curator review workflow.
+
+---
+
+# PHASE 6 — CURATOR RESOURCE MANAGEMENT AND AUTOMATED HEALTH MONITORING
+
+## 41. Extend the existing curator dashboard
+
+Add an Academic Resource Manager to the existing curator system.
+
+Do not create a separate competing administrative dashboard.
+
+Preserve existing curator authentication and access controls.
+
+The resource manager should support:
+
+- Viewing video resources.
+- Viewing external notes.
+- Viewing practical resource links.
+- Searching resources.
+- Filtering by programme.
+- Filtering by semester.
+- Filtering by subject.
+- Filtering by language.
+- Filtering by academic level.
+- Filtering by verification status.
+- Filtering by publication status.
+- Viewing unavailable resources.
+- Viewing duplicate candidates.
+- Viewing subjects without resources.
+- Viewing student-reported resource issues.
+
+## 42. Authorized curator actions
+
+Allow authorized curators to:
+
+- Add new resources.
+- Edit resource metadata.
+- Assign resources to subjects.
+- Assign resources to syllabus units.
+- Change resource priority.
+- Review new candidates.
+- Approve eligible resources.
+- Reject incorrect resources.
+- Disable unavailable resources.
+- Restore eligible disabled resources.
+- Replace broken resources.
+- Trigger a controlled verification request.
+- Inspect verification history.
+- Review student reports.
+
+Prefer reversible disabling and archiving over permanent deletion.
+
+All mutations must enforce server-side authorization.
+
+Do not rely solely on hidden frontend buttons for security.
+
+## 43. Bulk resource import
+
+Provide a safe curator-only bulk import feature if it can be integrated without unnecessary complexity.
+
+Support an appropriate validated JSON or CSV format.
+
+The import preview must show:
+
+- New resources.
+- Existing resources.
+- Duplicate URLs.
+- Invalid URLs.
+- Incorrect subject mappings.
+- Unsupported resource types.
+- Ineligible candidates.
+- Proposed changes.
+
+Require confirmation before applying changes.
+
+Prevent formula injection in exported CSV files where applicable.
+
+Never execute code supplied through imports.
+
+## 44. Curator dashboard statistics
+
+Provide useful statistics calculated from actual records:
+
+- Total published video resources.
+- Total published external notes.
+- Total practical resource links.
+- Verified resources.
+- Unverified candidates.
+- Resources requiring review.
+- Temporarily unavailable resources.
+- Confirmed unavailable resources.
+- Pending student reports.
+- Subjects without video resources.
+- Subjects without external notes.
+- Subjects without verified resources.
+- Last automated verification run.
+
+Do not hardcode dashboard counts.
+
+Calculate statistics efficiently.
+
+## 45. Automated resource health monitoring
+
+Implement a lightweight scheduled resource health monitoring system.
+
+The goal is to detect broken resources without slowing down the student-facing website.
+
+Consider:
+
+- GitHub Actions.
+- Vercel Cron, subject to current plan limitations.
+- An existing background job mechanism.
+- Another legitimate scheduled execution solution already supported by the project.
+
+Choose the simplest reliable option compatible with the existing free-tier infrastructure.
+
+Verify current provider quotas and limits from official documentation.
+
+Do not assume historical quota or pricing values remain accurate.
+
+## 46. YouTube Data API integration
+
+Where API credentials are available, implement an appropriate YouTube Data API verification client.
+
+Use official supported endpoints for:
+
+- Video metadata.
+- Video availability.
+- Playlist availability.
+- Playlist contents.
+- Public status.
+- Applicable region restrictions.
+
+Batch eligible requests wherever supported.
+
+Avoid unnecessary API calls.
+
+Do not use repeated search requests for routine resource health monitoring.
+
+Store API credentials securely on the server.
+
+Suggested environment variable, if consistent with project conventions:
+
+`YOUTUBE_API_KEY`
+
+Provide documentation for configuring the API.
+
+Do not hardcode example credentials.
+
+If no API key is configured:
+
+- Keep the website functional.
+- Disable only the API-dependent verification functions.
+- Provide a clear curator status.
+- Allow authorized manual verification.
+- Do not invent successful API results.
+
+## 47. External notes and PDF health monitoring
+
+Implement controlled checks for:
+
+- HTTP status codes.
+- Redirect chains.
+- Unexpected landing pages.
+- Soft 404 responses.
+- Content-type mismatches.
+- Invalid PDF content.
+- Empty files.
+- Persistent provider errors.
+- Request timeouts.
+
+Use appropriate HEAD requests and limited GET requests.
+
+Do not download every large external file during routine checks.
+
+Apply reasonable timeouts, concurrency limits, rate limits and retry policies.
+
+Use caching and avoid repeatedly checking recently verified resources unnecessarily.
+
+## 48. Prevent unsafe verification requests
+
+The external URL verification system introduces potential server-side request forgery risks.
+
+Implement strong protections, including:
+
+- Permit supported HTTP/HTTPS schemes only, preferably HTTPS.
+- Reject local files and unsupported protocols.
+- Reject localhost.
+- Reject loopback addresses.
+- Reject private network addresses.
+- Reject link-local addresses.
+- Reject cloud metadata endpoints.
+- Reject unsafe IPv6 destinations.
+- Validate DNS resolution safely.
+- Revalidate redirect destinations.
+- Protect against DNS rebinding.
+- Limit redirect depth.
+- Limit response size.
+- Limit request execution time.
+- Limit concurrency.
+- Prevent untrusted credentials in URLs.
+- Use provider allowlists where appropriate.
+
+Do not allow students or unauthorized callers to use the resource checker as a general-purpose proxy.
+
+Protect verification-triggering API endpoints with proper authorization and rate limiting.
+
+## 49. Multi-strike resource failure policy
+
+Do not permanently remove resources after one failed check.
+
+Recommended workflow:
+
+- First failure: record the failure and classify the error.
+- Subsequent failure: retry according to controlled backoff.
+- Repeated failures: flag the resource for curator review.
+- Three consecutive weekly failures: mark persistent issues for review, unless stronger evidence confirms unavailability earlier.
+
+Distinguish:
+
+- Temporary network errors.
+- Provider downtime.
+- HTTP 429 rate limits.
+- Temporary access restrictions.
+- Permanent removal.
+- Private videos.
+- Deleted playlists.
+- Confirmed HTTP 404 or 410 responses.
+
+A conclusively deleted video may be flagged immediately for replacement.
+
+Permanent removal or replacement must follow the authorized maintenance workflow.
+
+Do not automatically delete existing academic records.
+
+## 50. Verification history
+
+Where appropriate, maintain:
+
+- Last checked date.
+- Last successful verification date.
+- Verification method.
+- Current status.
+- Consecutive failure count.
+- Last failure reason.
+- Provider response classification.
+- Next scheduled check.
+- Manual review status.
+
+Avoid storing excessive sensitive response content.
+
+Do not create an unlimited database log growth problem.
+
+Apply appropriate history retention.
+
+## 51. Performance protection
+
+Resource health checks must never run synchronously whenever a student opens a subject page.
+
+Student pages should use stored resource metadata.
+
+Do not:
+
+- Fetch every external resource during page rendering.
+- Call YouTube APIs on every subject page visit.
+- Load dozens of external video players.
+- Download external PDFs on page load.
+- Use external provider response times as part of normal subject navigation.
+
+Use appropriate:
+
+- Server-side caching.
+- Existing framework caching mechanisms.
+- Batched database queries.
+- Database indexes where justified.
+- Lazy rendering of additional resources.
+- Pagination or progressive disclosure for large collections.
+
+Prevent N+1 database queries.
+
+Keep client-side JavaScript bundles small.
+
+If Neon PostgreSQL is still the database provider, consider cold-start behaviour and avoid unnecessary repeated database connections.
+
+Preserve existing GoatCounter analytics integration if configured.
+
+Resource verification must operate independently of visitor analytics.
+
+---
+
+# PHASE 7 — QUALITY ASSURANCE, SECURITY TESTING AND FINAL ENGINEERING REPORT
+
+## 52. Mandatory functional testing
+
+Test the entire academic resource lifecycle.
+
+### Academic navigation
+
+Verify:
+
+- Programme pages.
+- Semester pages.
+- Subject pages.
+- Diploma navigation.
+- B.Tech navigation.
+- Specialization navigation.
+- M.Tech navigation.
+- PhD navigation.
+- Lateral entry navigation.
+- Subject title consistency.
+- Subject code consistency.
+- Credit calculation.
+- Existing route compatibility.
+
+### Video resource functionality
+
+Verify:
+
+- Complete course links.
+- Individual lecture links.
+- Playlist links.
+- External platform links.
+- Resource filtering.
+- Metadata display.
+- Language labels.
+- Unit mappings.
+- No unintended embedded players.
+- Appropriate empty states.
+- Broken link reporting.
+
+### External notes functionality
+
+Verify:
+
+- External notes links.
+- Academic PDF links.
+- Textbook links.
+- Documentation links.
+- Resource grouping.
+- Free-access information.
+- Unit mappings.
+- Separation from uploaded notes.
+
+### Existing academic features
+
+Verify:
+
+- Question paper uploads.
+- Existing question paper downloads.
+- Notes uploads.
+- Existing notes downloads.
+- Practical document uploads.
+- Existing practical document downloads.
+- Curator approval.
+- Curator rejection.
+- Existing approved documents.
+- Existing pending submissions.
+- Search.
+- Visitor analytics, where configured.
+
+Use safe test records and authorized environments.
+
+Do not mutate real student submissions merely to prove that a test works.
+
+## 53. Resource verification test scenarios
+
+Test representative cases including:
+
+- Valid YouTube video.
+- Deleted YouTube video.
+- Private video.
+- Valid playlist.
+- Empty playlist.
+- Nonexistent playlist.
+- Partially available playlist.
+- Valid NPTEL course.
+- Invalid course destination.
+- Valid academic notes webpage.
+- Valid PDF.
+- HTML page masquerading as a PDF.
+- Empty PDF.
+- HTTP 404.
+- HTTP 410.
+- HTTP 429.
+- HTTP 500.
+- Request timeout.
+- Redirect loop.
+- Unexpected redirect.
+- Authentication-required content.
+- Paid educational content.
+- Unsafe URL.
+- Duplicate URL.
+- Incorrect subject mapping.
+- Missing API credentials.
+
+Use mocks or controlled test fixtures for unsafe network targets and failure simulations.
+
+Do not probe unrelated internal services.
+
+## 54. Curator testing
+
+Verify:
+
+- Authorized curator access.
+- Unauthorized access rejection.
+- Resource addition.
+- Resource editing.
+- Subject mappings.
+- Verification requests.
+- Resource approval.
+- Resource disabling.
+- Resource restoration.
+- Resource replacement.
+- Student report review.
+- Bulk import preview.
+- Duplicate prevention.
+- Import rollback or safe error recovery.
+
+Test all protected routes and API mutations.
+
+## 55. Security testing
+
+Inspect:
+
+- Authentication.
+- Server-side authorization.
+- Input validation.
+- URL validation.
+- SQL injection protections.
+- Cross-site scripting protections.
+- Unsafe external redirects.
+- Server-side request forgery protections.
+- CSRF protections where applicable.
+- Rate limiting.
+- Import validation.
+- Environment variable exposure.
+- API key exposure.
+- Public accessibility of protected records.
+- Dependency vulnerabilities.
+
+Do not perform destructive penetration testing against the live production website.
+
+## 56. Database integrity validation
+
+Compare pre-implementation and post-implementation data.
+
+Verify:
+
+- Existing academic document counts remain consistent.
+- Existing approved documents are preserved.
+- Existing pending submissions are preserved.
+- Subject identifiers remain stable.
+- No orphaned resource relationships.
+- No unintended programme deletion.
+- No unintended semester deletion.
+- No duplicate subject-resource mappings.
+- No destructive migration.
+- No unintended credit changes.
+- No invalid publication status.
+- No unverified newly discovered resource accidentally published.
+
+Run the importer more than once in a test environment to prove idempotency.
+
+The second identical import should not create duplicate records.
+
+## 57. Performance measurement
+
+Compare representative routes before and after changes.
+
+Measure where technically possible:
+
+- Time to first byte.
+- Route response time.
+- Client-side navigation time.
+- Largest Contentful Paint.
+- Interaction to Next Paint.
+- Cumulative Layout Shift.
+- JavaScript bundle size.
+- Database query count.
+- External network request count.
+- Resource manager loading time.
+
+Performance targets:
+
+- No unnecessary third-party video iframe requests during subject page load.
+- No synchronous external link validation during student navigation.
+- No material regression in existing route response times.
+- No unnecessary database query multiplication.
+- Target LCP of 2.5 seconds or less under reasonable test conditions where feasible.
+- Target INP of 200 milliseconds or less where measurable.
+- Target CLS of 0.1 or less.
+- Aim for substantial improvement where the existing website exhibits 10–15 second navigation delays.
+
+Treat these as engineering targets, not guaranteed results.
+
+Document the test environment, sample size and cold versus warm results.
+
+If any target cannot be met, provide evidence, the remaining bottleneck and recommended corrective action.
+
+## 58. Responsive design testing
+
+Test representative viewports:
+
+- 360px mobile.
+- 390px mobile.
+- 768px tablet.
+- 1024px laptop.
+- 1440px desktop.
+
+Check:
+
+- No horizontal overflow.
+- Readable resource titles.
+- Adequate touch targets.
+- Correct navigation.
+- Accessible filters.
+- Working external links.
+- Correct dark/light theme behaviour if supported.
+- Clear loading and empty states.
+- Responsive curator tables.
+
+## 59. Build and automated checks
+
+Run the applicable project commands using its actual package manager and project conventions.
+
+Examples, where supported:
+
+```bash
+npm run lint
+npm run typecheck
+npm run test
+npm run build
+npx prisma validate
+```
+
+Do not assume these scripts exist.
+
+Inspect `package.json` first.
+
+Fix regressions introduced by this implementation.
+
+Do not suppress TypeScript errors or disable lint rules merely to obtain a successful build.
+
+Do not remove tests that expose genuine implementation problems.
+
+Record pre-existing unrelated failures separately.
+
+---
+
+# 60. Mandatory acceptance criteria
+
+The implementation is successful only when the following conditions are satisfied or explicitly documented as blocked.
+
+### Academic integrity
+
+- Every current academic subject is included in the master inventory.
+- All eight Gemini academic discrepancies have been investigated.
+- Confirmed M.Tech subject title mismatches are corrected.
+- Confirmed elective credit calculation errors are corrected.
+- Official syllabus data is preserved.
+- Unresolved official syllabus conflicts are documented.
+- Subject IDs and existing academic relationships remain intact.
+
+### Resource integrity
+
+- Both audit datasets have been extracted and reconciled.
+- Candidate URLs are normalized.
+- Duplicate resources are detected.
+- All proposed published resources have sufficient verification evidence.
+- Search-result-only links are not published as verified resources.
+- Existing reported broken URLs have documented actions.
+- Incorrect resource mappings are corrected.
+- Newly discovered resources are mapped to actual academic subjects.
+- Missing subject and syllabus topic coverage is explicitly documented.
+- Academic quality is prioritized over resource quantity.
+
+### User interface
+
+- Video resources open on their original platforms.
+- Unnecessary video embeds are removed.
+- External notes remain separate from uploaded notes.
+- Video and external notes sections appear toward the bottom of subject pages.
+- Theory-only subjects do not display irrelevant practical sections.
+- Subject resource sections work on mobile and desktop.
+- Resource links have meaningful titles and metadata.
+- Empty states are honest and useful.
+
+### Curator management
+
+- Existing curator workflows remain functional.
+- Authorized curators can manage external resources.
+- Unauthorized users cannot modify resource records.
+- Reported broken links enter a review workflow.
+- Duplicate resource creation is prevented.
+- Verification history is available where implemented.
+- Bulk imports are safe and previewable where implemented.
+
+### Automated monitoring
+
+- Resource health checks operate independently of student page requests.
+- Missing API credentials do not break the website.
+- Temporary errors do not cause automatic deletion.
+- Security protections prevent unsafe URL verification requests.
+- Scheduled verification is documented and configured where the environment permits.
+
+### Data preservation
+
+- Zero unintended deletion of uploaded academic documents.
+- Zero unintended loss of approved question papers.
+- Zero unintended loss of uploaded notes.
+- Zero unintended loss of laboratory documents.
+- Zero unintended subject identifier changes.
+- Zero exposed secrets.
+- Zero unauthorized destructive database operations.
+
+### Engineering quality
+
+- Applicable build checks pass, excluding documented pre-existing blockers.
+- New tests pass.
+- New functionality is documented.
+- Performance does not materially regress.
+- Database changes are reversible or have a documented rollback procedure.
+- No fabricated implementation or testing claims.
+
+---
+
+# 61. Required implementation deliverables
+
+Create a consolidated implementation directory or equivalent organized documentation structure following the project's existing conventions.
+
+Suggested deliverables:
+
+```text
+docs/
+  audits/
+    combined-academic-audit-reconciliation.md
+    academic-discrepancy-resolution.md
+    resource-verification-report.md
+    unresolved-academic-gaps.md
+
+  implementation/
+    academic-resource-management-guide.md
+    resource-import-guide.md
+    resource-monitoring-setup.md
+    database-migration-and-rollback.md
+    final-engineering-report.html
+
+data/
+  academic-resources/
+    resource-registry.json
+    subject-resource-mappings.json
+    existing-resource-actions.json
+    rejected-resource-candidates.json
+    uncovered-syllabus-topics.json
+```
+
+Adapt paths to the actual project architecture.
+
+Avoid unnecessary duplication of existing documentation.
+
+Do not expose sensitive internal reports through publicly served website directories.
+
+## 62. Mandatory final engineering report
+
+Generate one comprehensive final HTML engineering report.
+
+Preferred filename:
+
+`invertis_learn_combined_academic_resource_implementation_final_report.html`
+
+The report must be professionally designed, self-contained, responsive and readable.
+
+Include:
+
+### Section 1 — Executive summary
+
+Summarize the actual work performed and overall implementation status.
+
+### Section 2 — Input report reconciliation
+
+Explain:
+
+- ChatGPT report findings.
+- Gemini report findings.
+- Overlapping findings.
+- Conflicting findings.
+- Confirmed findings.
+- Rejected findings.
+- Newly discovered findings.
+
+### Section 3 — Repository baseline
+
+Include:
+
+- Original project version.
+- Starting architecture.
+- Original build status.
+- Original resource counts.
+- Original academic data issues.
+- Original performance measurements.
+
+### Section 4 — Academic discrepancies
+
+For all eight reported discrepancies, provide:
+
+- Discrepancy ID.
+- Original finding.
+- Confirmation evidence.
+- Affected records.
+- Actual correction.
+- Files changed.
+- Remaining uncertainty.
+- Final status.
+
+### Section 5 — Programme-wise academic inventory
+
+Include:
+
+- Programme.
+- Semesters.
+- Subject mappings.
+- Unique subjects.
+- Subjects with video resources.
+- Subjects with external notes.
+- Subjects with both resource types.
+- Subjects requiring further research.
+- Subjects not requiring conventional lectures, with justification.
+
+### Section 6 — Resource reconciliation
+
+Include:
+
+- Original ChatGPT candidates.
+- Original Gemini candidates.
+- Duplicate candidates.
+- Existing resources.
+- New resources discovered independently.
+- Verified resources.
+- Rejected candidates.
+- Published resources.
+- Draft resources.
+- Pending review resources.
+
+### Section 7 — Broken resource remediation
+
+Include:
+
+- Original resource title.
+- Original URL.
+- Affected subjects.
+- Verification evidence.
+- Actual status.
+- Replacement URL.
+- Final action.
+
+### Section 8 — Complete resource registry
+
+Include searchable tables for:
+
+- Video resources.
+- External notes.
+- Practical resources.
+- Academic levels.
+- Teaching languages.
+- Verification statuses.
+- Subject mappings.
+- Covered syllabus units.
+- Provider names.
+
+### Section 9 — Syllabus coverage
+
+Include:
+
+- Topic-level coverage.
+- Unit-level coverage.
+- Subject-level coverage.
+- Remaining gaps.
+- Unverified syllabus records.
+- Unavailable official documents.
+
+### Section 10 — Curator dashboard implementation
+
+Document:
+
+- New features.
+- Screenshots where feasible.
+- Authorization rules.
+- Approval workflows.
+- Resource editing.
+- Resource replacement.
+- Student report handling.
+- Verification history.
+
+### Section 11 — Automated monitoring
+
+Document:
+
+- Selected monitoring architecture.
+- Scheduler configuration.
+- YouTube API requirements.
+- External notes checking.
+- Retry policies.
+- Failure handling.
+- API quotas and current free-tier considerations.
+- Missing configuration, if any.
+
+### Section 12 — Security improvements
+
+Include:
+
+- Authorization protections.
+- Input validation.
+- URL checker security.
+- Secret handling.
+- Rate limiting.
+- Remaining security concerns.
+
+### Section 13 — Database changes
+
+Include:
+
+- Schema changes.
+- Migration details.
+- Backup status.
+- Import results.
+- Idempotency test results.
+- Existing data preservation evidence.
+- Rollback procedures.
+
+### Section 14 — Performance comparison
+
+Include actual before-and-after measurements with test conditions.
+
+Do not fabricate missing measurements.
+
+### Section 15 — Test results
+
+Include:
+
+- Test name.
+- Expected result.
+- Actual result.
+- Pass, fail, blocked or not applicable status.
+- Supporting evidence.
+- Remaining defects.
+
+### Section 16 — Complete file change inventory
+
+For every materially changed file, record:
+
+- File path.
+- Reason for modification.
+- Summary of modifications.
+- Risk level.
+- Testing performed.
+
+### Section 17 — Deployment instructions
+
+Include:
+
+- Required environment variables.
+- Migration prerequisites.
+- Safe import commands.
+- Verification commands.
+- Build commands.
+- Scheduler setup.
+- Vercel deployment considerations.
+- Rollback steps.
+
+Do not include actual secret values.
+
+### Section 18 — Remaining work
+
+Clearly identify:
+
+- Missing official syllabus documents.
+- Subjects without adequate resources.
+- Resources requiring manual inspection.
+- Resources awaiting playback confirmation.
+- Missing API credentials.
+- Infrastructure limitations.
+- Remaining technical issues.
+- Any work not completed.
+
+### Section 19 — Final implementation readiness
+
+Classify readiness accurately:
+
+- Ready for local testing.
+- Ready for staging.
+- Ready for production review.
+- Production deployment completed.
+- Blocked.
+
+Only use statuses supported by actual evidence.
+
+---
+
+# 63. Mandatory final statistics
+
+Calculate these statistics from the actual implementation dataset:
+
+- Total academic programmes.
+- Total semesters.
+- Total subject page mappings.
+- Total unique subjects.
+- Total subjects inspected.
+- Total subjects with verified syllabus data.
+- Total subjects with incomplete syllabus data.
+- Total existing video resources.
+- Total existing external notes.
+- Total imported audit candidates.
+- Total independently discovered resources.
+- Total unique candidate URLs.
+- Total duplicate URLs.
+- Total duplicate mappings avoided.
+- Total verified video resources.
+- Total playback-verified videos.
+- Total API-verified videos.
+- Total page-verified resources.
+- Total verified external notes.
+- Total verified PDF resources.
+- Total practical resources.
+- Total Hindi/Hinglish resources.
+- Total English resources.
+- Total unavailable resources.
+- Total temporarily unavailable resources.
+- Total rejected candidates.
+- Total resources requiring manual review.
+- Total added resource records.
+- Total updated resource records.
+- Total disabled resource records.
+- Total preserved academic uploads.
+- Total subjects with video coverage.
+- Total subjects with notes coverage.
+- Total subjects with both.
+- Total subjects with neither.
+- Total fully covered syllabus topics.
+- Total partially covered syllabus topics.
+- Total uncovered syllabus topics.
+- Total academic discrepancies resolved.
+- Total tests passed.
+- Total tests failed.
+- Total tests blocked.
+- Total migration operations.
+- Overall implementation readiness.
+
+Never substitute estimates for actual counts.
+
+Distinguish resource records, unique URLs and subject-resource mappings.
+
+---
+
+# 64. Execution order
+
+Execute the following phases in order:
+
+### Phase 0
+
+Repository inspection, baseline measurements, safety checkpoint and database protection.
+
+### Phase 1
+
+Academic metadata corrections, official syllabus reconciliation, subject identification, credit calculation and practical eligibility.
+
+### Phase 2
+
+Extract both audit datasets, normalize resources, resolve duplicate URLs and build the master resource registry.
+
+### Phase 3
+
+Reverify existing and proposed resources, remediate broken links and continue research for all missing applicable academic subjects.
+
+### Phase 4
+
+Implement safe resource import, database integration, idempotent seeding and migration protection.
+
+### Phase 5
+
+Improve student-facing video lecture and external notes sections while preserving existing academic functionality.
+
+### Phase 6
+
+Implement curator resource management, broken link reporting and automated resource health monitoring.
+
+### Phase 7
+
+Perform functional, security, database integrity, responsive design and performance testing. Generate the final engineering report.
+
+Do not stop after Phase 0 with another general audit.
+
+Do not stop after writing an implementation plan.
+
+Proceed with actual code changes and testing.
+
+If a phase contains blocked operations, complete its safe and feasible portions, record the blockers and proceed with independent work.
+
+---
+
+# 65. Final operating instructions
+
+Use your direct access to the current local repository as the primary technical source of truth.
+
+Use ChatGPT's report as the broader live academic inventory and external resource baseline.
+
+Use Gemini's report as the repository-based engineering and additional resource discovery reference.
+
+Validate important findings before applying changes.
+
+Do not blindly import either report.
+
+Do not restrict research to the combined candidate registry.
+
+Do not introduce hollow YouTube links, empty playlists, broken PDFs or unrelated educational resources.
+
+Do not invent academic subjects, official syllabus topics or working resource claims.
+
+Prioritize genuinely useful academic resources over artificially high resource counts.
+
+Preserve every existing working feature and all important academic data.
+
+Keep the website lightweight and economical to operate.
+
+Do not unnecessarily add dependencies or rewrite stable functionality.
+
+Where an implementation decision is reversible and consistent with the existing project, proceed using sound engineering judgment.
+
+Where an operation risks production data, requires unavailable credentials, incurs costs or involves an irreversible change, stop that specific operation and report the exact blocker.
+
+Do not claim completion of work that could not be executed.
+
+Do not claim that API verification is equivalent to video playback.
+
+Do not claim that all 379 subject pages have complete resource coverage unless actual subject-level and topic-level evidence establishes it.
+
+The final outcome should be a more academically accurate, resource-rich, maintainable, secure and responsive Invertis Learn platform.
+
+Students should be able to visit a subject page, identify their official syllabus, access relevant working video lectures, open suitable external notes, find existing question papers and access legitimate practical materials without encountering unnecessary broken links.
+
+Curators should be able to maintain these resources without requiring repeated manual code modifications or website redeployment for ordinary academic content changes.
+
+Begin the complete implementation now, following all eight phases and producing the mandatory final engineering report.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-22T22:39:19+05:30.
+
+The user's current state is as follows:
+Active Document: g:\invertis learn\.env (LANGUAGE_UNSPECIFIED)
+Cursor is on line: 17
+Other open documents:
+- g:\invertis learn\.git\COMMIT_EDITMSG (LANGUAGE_UNSPECIFIED)
+- g:\invertis learn\eslint.config.mjs (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>

@@ -4,7 +4,7 @@ import { ShieldCheck, MapPin, ExternalLink, Wrench, BookOpen, Info, ArrowUpRight
 
 export function Footer() {
   return (
-    <footer className="mt-auto bg-brand-navy text-slate-300 border-t border-slate-800">
+    <footer className="mt-auto bg-brand-navy dark:bg-[#0B1222] text-slate-300 border-t border-slate-800 dark:border-slate-800/90">
       <nav aria-label="Resource discovery" className="site-container py-3.5 flex flex-wrap items-center justify-between text-xs text-slate-400 border-b border-slate-800/80 gap-2">
         <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
           <Link href="/search" className="hover:text-white transition flex items-center gap-1.5 font-medium text-slate-300">
@@ -34,7 +34,7 @@ export function Footer() {
                 alt="Invertis Learn Logo"
                 width={40}
                 height={40}
-                className="w-9 h-9 sm:w-10 sm:h-10 aspect-square object-contain shrink-0"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full ring-1 ring-white/15 aspect-square object-contain shrink-0"
               />
               <span className="font-heading text-lg font-bold tracking-tight text-white">
                 INVERTIS <span className="text-blue-400">LEARN</span>

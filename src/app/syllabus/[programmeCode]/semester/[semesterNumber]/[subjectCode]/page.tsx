@@ -336,24 +336,24 @@ export default async function SubjectDetailPage({ params: paramsPromise }: PageP
         />
       }
       progressionSlot={
-        <div className="card-standard p-6 bg-surface-ground text-slate-600">
-          <div className="flex items-center space-x-2 text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
-            <Sparkles className="h-4 w-4 text-brand-blue" />
+        <div className="card-standard p-6 bg-surface-ground text-slate-600 dark:text-slate-300">
+          <div className="flex items-center space-x-2 text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-2">
+            <Sparkles className="h-4 w-4 text-brand-blue dark:text-blue-400" />
             <span>Department Academic Progression</span>
           </div>
-          <p className="text-xs text-slate-500 leading-relaxed mb-4">
+          <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-4">
             In accordance with our platform roadmap, all core curriculum resources, question banks, lecture notes, lab guides, capstone project specifications, and career specialization tracks are actively verified and accessible without authentication.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-            <div className="bg-blue-50/70 p-3 rounded-lg border border-blue-200 text-slate-700">
-              <span className="font-semibold block text-brand-blue flex items-center">
-                <CheckCircle className="h-3.5 w-3.5 mr-1 text-brand-blue" /> Knowledge Centre & Archives
+            <div className="bg-blue-50/70 dark:bg-blue-950/50 p-3 rounded-lg border border-blue-200 dark:border-blue-800/70 text-slate-700 dark:text-slate-200">
+              <span className="font-semibold block text-brand-blue dark:text-blue-400 flex items-center">
+                <CheckCircle className="h-3.5 w-3.5 mr-1 text-brand-blue dark:text-blue-400" /> Knowledge Centre & Archives
               </span>
               <span>Active: IEEE synopses, capstone timelines, manuals & viva rubrics</span>
             </div>
-            <div className="bg-blue-50/70 p-3 rounded-lg border border-blue-200 text-slate-700">
-              <span className="font-semibold block text-brand-blue flex items-center">
-                <CheckCircle className="h-3.5 w-3.5 mr-1 text-brand-blue" /> Career Pathways & Specializations
+            <div className="bg-blue-50/70 dark:bg-blue-950/50 p-3 rounded-lg border border-blue-200 dark:border-blue-800/70 text-slate-700 dark:text-slate-200">
+              <span className="font-semibold block text-brand-blue dark:text-blue-400 flex items-center">
+                <CheckCircle className="h-3.5 w-3.5 mr-1 text-brand-blue dark:text-blue-400" /> Career Pathways & Specializations
               </span>
               <span>Active: 6 specialization tracks, industry certifications & skill roadmaps</span>
             </div>

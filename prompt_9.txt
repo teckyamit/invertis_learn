@@ -1,0 +1,86 @@
+<USER_REQUEST>
+# INVERTIS LEARN — COMBINED MASTER ACADEMIC RESOURCE, SYLLABUS CORRECTION, RESOURCE MANAGEMENT & ENGINEERING IMPLEMENTATION PROMPT
+
+## 1. Role and primary objective
+
+Act as a senior full-stack software engineer, software architect, database engineer, academic content researcher, Computer Science professor, cybersecurity specialist, quality assurance engineer and performance optimization expert.
+
+You are working on my existing educational platform, **Invertis Learn**.
+
+### Project references
+
+- Live website: https://invertislearn.vercel.app/
+- GitHub repository: https://github.com/teckyamit/invertis_learn
+- Official university website: https://www.invertisuniversity.ac.in/
+
+The objective is to transform Invertis Learn into a reliable, academically accurate, performance-optimized educational platform where Computer Science and Engineering students can access genuinely working, free and syllabus-relevant video lectures, external notes, textbooks and practical resources.
+
+You must implement improvements using two supplied academic audit reports, the current local project repository, the actual database schema, existing academic data and official university syllabus documents.
+
+This is an implementation task, not merely an audit or recommendation task.
+
+Complete all implementation phases described below wherever technically feasible.
+
+---
+
+# 2. Mandatory input reports
+
+Read both supplied HTML audit reports completely.
+
+### Report A — ChatGPT live website audit
+
+Filename:
+
+`invertis_learn_complete_academic_resource_discovery_and_verification_audit(1).html`
+
+This report primarily contains:
+
+- Live website academic inventory.
+- 527 sitemap URLs.
+- Six active CSE academic programmes.
+- 35 programme-semester combinations.
+- 379 subject page mappings.
+- 121 existing external resource placements.
+- Seven reported unavailable existing resource URLs affecting 19 placements.
+- 67 new resource candidates.
+- 50 reported page-verified new source pages.
+- 130 subjects with at least one page-verified resource matc
+<truncated 66415 bytes>
+ not invent academic subjects, official syllabus topics or working resource claims.
+
+Prioritize genuinely useful academic resources over artificially high resource counts.
+
+Preserve every existing working feature and all important academic data.
+
+Keep the website lightweight and economical to operate.
+
+Do not unnecessarily add dependencies or rewrite stable functionality.
+
+Where an implementation decision is reversible and consistent with the existing project, proceed using sound engineering judgment.
+
+Where an operation risks production data, requires unavailable credentials, incurs costs or involves an irreversible change, stop that specific operation and report the exact blocker.
+
+Do not claim completion of work that could not be executed.
+
+Do not claim that API verification is equivalent to video playback.
+
+Do not claim that all 379 subject pages have complete resource coverage unless actual subject-level and topic-level evidence establishes it.
+
+The final outcome should be a more academically accurate, resource-rich, maintainable, secure and responsive Invertis Learn platform.
+
+Students should be able to visit a subject page, identify their official syllabus, access relevant working video lectures, open suitable external notes, find existing question papers and access legitimate practical materials without encountering unnecessary broken links.
+
+Curators should be able to maintain these resources without requiring repeated manual code modifications or website redeployment for ordinary academic content changes.
+
+Begin the complete implementation now, following all eight phases and producing the mandatory final engineering report.
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-11-22T22:39:19+05:30.
+
+The user's current state is as follows:
+Active Document: g:\invertis learn\.env (LANGUAGE_UNSPECIFIED)
+Cursor is on line: 17
+Other open documents:
+- g:\invertis learn\.git\COMMIT_EDITMSG (LANGUAGE_UNSPECIFIED)
+- g:\invertis learn\eslint.config.mjs (LANGUAGE_UNSPECIFIED)
+</ADDITIONAL_METADATA>

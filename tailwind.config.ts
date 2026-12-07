@@ -1,6 +1,7 @@
 import type { Config } from "tailwindcss";
 
 const config: Config = {
+  darkMode: "class",
   content: [
     "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
@@ -13,7 +14,7 @@ const config: Config = {
           navy: "#101E3A",
           blue: "#2563EB",
           secondary: "#3B82F6",
-          light: "#EFF6FF",
+          light: "var(--brand-blue-light)",
           // Backward-compatible scale, aligned to official tokens
           50: "#f0f4fc",
           100: "#dbe4f8",
@@ -28,13 +29,22 @@ const config: Config = {
           950: "#0b1528",
         },
         surface: {
-          main: "#F7F9FC",
-          card: "#FFFFFF",
+          main: "var(--bg-main)",
+          ground: "var(--bg-main)",
+          card: "var(--bg-surface)",
+          secondary: "var(--bg-surface-secondary)",
+          elevated: "var(--bg-surface-elevated)",
         },
         typography: {
-          primary: "#111827",
-          secondary: "#475569",
-          muted: "#64748B",
+          primary: "var(--text-primary)",
+          secondary: "var(--text-secondary)",
+          muted: "var(--text-muted)",
+        },
+        token: {
+          border: "var(--border-subtle)",
+          "border-strong": "var(--border-strong)",
+          hover: "var(--hover-surface)",
+          active: "var(--active-surface)",
         },
         status: {
           success: "#059669",

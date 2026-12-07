@@ -8,29 +8,29 @@ export const metadata = {
 
 export default function DisclaimerPage() {
   return (
-    <div className="w-full min-h-screen py-8 sm:py-12 bg-slate-50/50">
+    <div className="w-full min-h-screen py-8 sm:py-12 bg-slate-50/50 dark:bg-slate-900/50">
       <div className="site-container max-w-4xl space-y-8">
-        <nav aria-label="Breadcrumbs" className="flex items-center space-x-2 text-xs text-slate-500">
-          <Link href="/" className="hover:text-blue-600 transition inline-flex items-center gap-1">
+        <nav aria-label="Breadcrumbs" className="flex items-center space-x-2 text-xs text-slate-500 dark:text-slate-400">
+          <Link href="/" className="hover:text-blue-600 dark:hover:text-blue-400 transition inline-flex items-center gap-1">
             <Home className="w-3.5 h-3.5" />
             <span>Home</span>
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-          <span className="font-semibold text-slate-800">Disclaimer</span>
+          <span className="font-semibold text-slate-800 dark:text-slate-100">Disclaimer</span>
         </nav>
 
-        <div className="bg-white border border-slate-200 rounded-2xl p-6 sm:p-10 shadow-sm space-y-6">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 bg-amber-50 text-amber-900 border border-amber-200 rounded-full text-xs font-bold uppercase tracking-wider">
-            <AlertCircle className="w-4 h-4 text-amber-700" />
+        <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 sm:p-10 shadow-sm space-y-6">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 bg-amber-50 dark:bg-amber-950/50 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-800/70 rounded-full text-xs font-bold uppercase tracking-wider">
+            <AlertCircle className="w-4 h-4 text-amber-700 dark:text-amber-300" />
             <span>Independent Companion Platform</span>
           </div>
 
-          <h1 className="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          <h1 className="font-heading text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
             Institutional Disclaimer
           </h1>
 
-          <div className="prose prose-slate max-w-none text-sm text-slate-700 space-y-6 leading-relaxed">
-            <div className="bg-amber-50/80 border border-amber-200 p-4 sm:p-5 rounded-xl text-xs sm:text-sm text-amber-950 space-y-2">
+          <div className="prose prose-slate max-w-none text-sm text-slate-700 dark:text-slate-200 space-y-6 leading-relaxed">
+            <div className="bg-amber-50/80 dark:bg-amber-950/45 border border-amber-200 dark:border-amber-800/70 p-4 sm:p-5 rounded-xl text-xs sm:text-sm text-amber-950 dark:text-amber-200 space-y-2">
               <strong className="font-bold block text-sm">Notice of Independent Non-Affiliation:</strong>
               <p>
                 <strong>Invertis Learn</strong> is an independent academic companion and student-driven study resource platform. It is <strong>not officially owned, maintained, or directly affiliated with Invertis University administration</strong>.
@@ -38,7 +38,7 @@ export default function DisclaimerPage() {
             </div>
 
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-slate-900">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
                 1. Authoritative University Records
               </h2>
               <p>
@@ -49,7 +49,7 @@ export default function DisclaimerPage() {
                   href="https://erp.invertisuniversity.ac.in/"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-amber-100 hover:bg-amber-200 text-amber-950 rounded-lg text-xs font-bold border border-amber-300 transition"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-amber-100 dark:bg-amber-900/50 hover:bg-amber-200 dark:hover:bg-amber-800/60 text-amber-950 dark:text-amber-200 rounded-lg text-xs font-bold border border-amber-300 dark:border-amber-700/80 transition"
                 >
                   <span>Access Official University ERP (erp.invertisuniversity.ac.in)</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -58,7 +58,7 @@ export default function DisclaimerPage() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-slate-900">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
                 2. Syllabus Document Verification
               </h2>
               <p>
@@ -67,7 +67,7 @@ export default function DisclaimerPage() {
             </section>
 
             <section className="space-y-3">
-              <h2 className="text-lg font-bold text-slate-900">
+              <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
                 3. External Learning Links
               </h2>
               <p>

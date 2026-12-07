@@ -1855,5 +1855,172 @@
     "coverageClassification": "COMPLETE COVERAGE",
     "uncoveredTopics": [],
     "recommendedChanges": "ADD Stanford CS230 Autumn 2025 playlist and Goodfellow/Bengio/Courville Deep Learning open web book."
+  },
+  {
+    "subjectCode": "BCS201",
+    "resourceIds": [
+      "CHATGPT-NOTE-001",
+      "CHATGPT-NOTE-002",
+      "CHATGPT-NOTE-003",
+      "CHATGPT-NOTE-004",
+      "CHATGPT-NOTE-005",
+      "CHATGPT-NOTE-006",
+      "CHATGPT-VID-007",
+      "CHATGPT-VID-008",
+      "CHATGPT-VID-009",
+      "CHATGPT-NOTE-DISC-003"
+    ],
+    "source": "ChatGPT"
+  },
+  {
+    "subjectCode": "BCSAI 103",
+    "resourceIds": [
+      "CHATGPT-NOTE-001",
+      "CHATGPT-NOTE-002",
+      "CHATGPT-NOTE-003",
+      "CHATGPT-NOTE-004",
+      "CHATGPT-NOTE-005",
+      "CHATGPT-NOTE-006",
+      "CHATGPT-VID-007",
+      "CHATGPT-VID-008",
+      "CHATGPT-VID-009",
+      "CHATGPT-NOTE-DISC-003"
+    ],
+    "source": "ChatGPT"
+  },
+  {
+    "subjectCode": "BCSAI 303",
+    "resourceIds": [
+      "CHATGPT-NOTE-010",
+      "CHATGPT-NOTE-011",
+      "CHATGPT-NOTE-012",
+      "CHATGPT-NOTE-013",
+      "CHATGPT-VID-014",
+      "CHATGPT-VID-015",
+      "CHATGPT-NOTE-DISC-001",
+      "CHATGPT-NOTE-DISC-004"
+    ],
+    "source": "ChatGPT"
+  },
+  {
+    "subjectCode": "BCS-402",
+    "resourceIds": [
+      "CHATGPT-NOTE-016",
+      "CHATGPT-NOTE-017",
+      "CHATGPT-NOTE-018",
+      "CHATGPT-VID-019",
+      "CHATGPT-VID-020",
+      "CHATGPT-VID-MIT-001",
+      "CHATGPT-VID-MIT-004"
+    ],
+    "source": "ChatGPT"
+  },
+  {
+    "subjectCode": "BCSAI 401",
+    "resourceIds": [
+      "CHATGPT-NOTE-016",
+      "CHATGPT-NOTE-017",
+      "CHATGPT-NOTE-018",
+      "CHATGPT-VID-019",
+      "CHATGPT-VID-020",
+      "CHATGPT-VID-MIT-001"
+    ],
+    "source": "ChatGPT"
+  },
+  {
+    "subjectCode": "BCSAI 204",
+    "resourceIds": [
+      "CHATGPT-NOTE-021",
+      "CHATGPT-NOTE-022",
+      "CHATGPT-NOTE-023",
+      "CHATGPT-VID-024",
+      "CHATGPT-VID-DISC-009"
+    ],
+    "source": "ChatGPT"
+  },
+  {
+    "subjectCode": "BCSAI 403",
+    "resourceIds": [
+      "CHATGPT-NOTE-025",
+      "CHATGPT-NOTE-026",
+      "CHATGPT-NOTE-027",
+      "CHATGPT-VID-028",
+      "CHATGPT-NOTE-DISC-005",
+      "CHATGPT-VID-DISC-008",
+      "CHATGPT-NOTE-DISC-017"
+    ],
+    "source": "ChatGPT"
+  },
+  {
+    "subjectCode": "BCSAI 301",
+    "resourceIds": [
+      "CHATGPT-NOTE-032",
+      "CHATGPT-NOTE-033",
+      "CHATGPT-NOTE-034",
+      "CHATGPT-VID-035",
+      "CHATGPT-NOTE-DISC-015"
+    ],
+    "source": "ChatGPT"
+  },
+  {
+    "subjectCode": "MCS-103",
+    "resourceIds": [
+      "CHATGPT-NOTE-032",
+      "CHATGPT-NOTE-033",
+      "CHATGPT-NOTE-034",
+      "CHATGPT-VID-035",
+      "CHATGPT-NOTE-DISC-015"
+    ],
+    "source": "ChatGPT"
+  },
+  {
+    "subjectCode": "BCSAI 405",
+    "resourceIds": [
+      "CHATGPT-NOTE-036",
+      "CHATGPT-NOTE-037",
+      "CHATGPT-VID-038",
+      "CHATGPT-VID-MIT-006"
+    ],
+    "source": "ChatGPT"
+  },
+  {
+    "subjectCode": "BCSAI 504",
+    "resourceIds": [
+      "CHATGPT-NOTE-039",
+      "CHATGPT-NOTE-040",
+      "CHATGPT-VID-041"
+    ],
+    "source": "ChatGPT"
+  },
+  {
+    "subjectCode": "MCS-214",
+    "resourceIds": [
+      "CHATGPT-NOTE-039",
+      "CHATGPT-NOTE-040",
+      "CHATGPT-VID-041"
+    ],
+    "source": "ChatGPT"
+  },
+  {
+    "subjectCode": "BCS-302",
+    "resourceIds": [
+      "CHATGPT-VID-MIT-005"
+    ],
+    "source": "ChatGPT"
+  },
+  {
+    "subjectCode": "BCS-503",
+    "resourceIds": [
+      "CHATGPT-NOTE-DISC-010",
+      "CHATGPT-NOTE-DISC-011"
+    ],
+    "source": "ChatGPT"
+  },
+  {
+    "subjectCode": "DCS502",
+    "resourceIds": [
+      "CHATGPT-NOTE-DISC-010"
+    ],
+    "source": "ChatGPT"
   }
 ]

@@ -1,0 +1,58 @@
+{
+  "reconciliationTimestamp": "2026-11-22T18:07:38.834Z",
+  "datasetsAudited": {
+    "reportA": "ChatGPT Live Website & Baseline Inventory Audit",
+    "reportB": "Gemini GitHub Repository & Codebase Audit"
+  },
+  "statistics": {
+    "chatGptCandidatesExtracted": 67,
+    "geminiCandidatesExtracted": 79,
+    "chatGptExistingPlacementsExtracted": 91,
+    "geminiExistingActionsExtracted": 28,
+    "exactDuplicateUrls": 3,
+    "exactDuplicates": [
+      {
+        "url": "https://nptel.ac.in/courses/106106131",
+        "chatGptId": "CHATGPT-NOTE-016",
+        "title": "Design and Analysis of Algorithms (NPTEL)"
+      },
+      {
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+        "chatGptId": "CHATGPT-NOTE-021",
+        "title": "Operating Systems: Three Easy Pieces (OSTEP)"
+      },
+      {
+        "url": "https://scikit-learn.org/stable/user_guide.html",
+        "chatGptId": "CHATGPT-NOTE-039",
+        "title": "Scikit-Learn Machine Learning Documentation & Guide"
+      }
+    ],
+    "normalizedDuplicateUrls": 3,
+    "normalizedDuplicates": [
+      {
+        "normalizedUrl": "https://nptel.ac.in/courses/106106131",
+        "chatGptId": "CHATGPT-NOTE-016",
+        "geminiId": "RES-NOTE-021",
+        "title": "Design and Analysis of Algorithms (NPTEL)"
+      },
+      {
+        "normalizedUrl": "https://pages.cs.wisc.edu/~remzi/OSTEP",
+        "chatGptId": "CHATGPT-NOTE-021",
+        "geminiId": "RES-NOTE-011",
+        "title": "Operating Systems: Three Easy Pieces (OSTEP)"
+      },
+      {
+        "normalizedUrl": "https://scikit-learn.org/stable/user_guide.html",
+        "chatGptId": "CHATGPT-NOTE-039",
+        "geminiId": "RES-NOTE-028",
+        "title": "Scikit-Learn Machine Learning Documentation & Guide"
+      }
+    ],
+    "rejectedResourcesCount": 5,
+    "unverifiedResourcesCount": 0,
+    "finalCombinedResourceRegistryCount": 139,
+    "totalCataloguedSubjects": 378,
+    "totalMappedSubjectsCount": 15,
+    "totalQueuedSubjectsCount": 363
+  }
+}

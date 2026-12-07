@@ -47,51 +47,51 @@ export function PhdToolsDirectory() {
   const getDifficultyBadge = (d: string) => {
     switch (d) {
       case "Beginner":
-        return "bg-emerald-50 text-emerald-700 border-emerald-200";
+        return "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/70";
       case "Intermediate":
-        return "bg-blue-50 text-brand-blue border-blue-200";
+        return "bg-blue-50 dark:bg-blue-950/60 text-brand-blue dark:text-blue-400 border-blue-200 dark:border-blue-800/70";
       case "Advanced":
-        return "bg-purple-50 text-purple-700 border-purple-200";
+        return "bg-purple-50 dark:bg-purple-950/55 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800/70";
       default:
-        return "bg-slate-50 text-slate-700 border-slate-200";
+        return "bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700";
     }
   };
 
   const getAccessBadge = (a: string) => {
     switch (a) {
       case "Open-Source":
-        return "bg-green-100 text-green-800 border-green-200";
+        return "bg-green-100 dark:bg-green-950/60 text-green-800 dark:text-green-300 border-green-200 dark:border-green-800/70";
       case "Free":
-        return "bg-teal-100 text-teal-800 border-teal-200";
+        return "bg-teal-100 dark:bg-teal-900/50 text-teal-800 dark:text-teal-300 border-teal-200 dark:border-teal-800/70";
       case "Freemium":
-        return "bg-amber-100 text-amber-800 border-amber-200";
+        return "bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/70";
       case "Institutional":
-        return "bg-indigo-100 text-indigo-800 border-indigo-200";
+        return "bg-indigo-100 dark:bg-indigo-900/50 text-indigo-800 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800/70";
       default:
-        return "bg-slate-100 text-slate-800 border-slate-200";
+        return "bg-slate-100 dark:bg-slate-700/70 text-slate-800 dark:text-slate-100 border-slate-200 dark:border-slate-700";
     }
   };
 
   return (
     <div className="space-y-6">
       {/* Directory Introduction */}
-      <div className="bg-white border border-slate-200 rounded-xl p-6 shadow-2xs">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5 pb-5 border-b border-slate-100">
+      <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-6 shadow-2xs">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5 pb-5 border-b border-slate-100 dark:border-slate-700/80">
           <div>
-            <span className="text-xs font-bold text-brand-blue uppercase tracking-wider">Research Infrastructure</span>
-            <h2 className="font-heading text-xl sm:text-2xl font-bold text-brand-navy mt-1">
+            <span className="text-xs font-bold text-brand-blue dark:text-blue-400 uppercase tracking-wider">Research Infrastructure</span>
+            <h2 className="font-heading text-xl sm:text-2xl font-bold text-brand-navy dark:text-slate-100 mt-1">
               Ph.D. Research Toolkit Directory
             </h2>
-            <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-2xl">
+            <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 max-w-2xl">
               Curated collection of industry-standard tools, libraries, and frameworks across 10 core doctoral domains. 
               Equipped with setup procedures, verified use cases, and official documentation.
             </p>
           </div>
 
           <div className="text-right">
-            <span className="text-xs font-semibold text-slate-500">Showing</span>
-            <div className="font-heading text-2xl font-extrabold text-brand-navy">
-              {filteredTools.length} <span className="text-xs font-normal text-slate-500">/ {RESEARCH_TOOLS.length} Tools</span>
+            <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">Showing</span>
+            <div className="font-heading text-2xl font-extrabold text-brand-navy dark:text-slate-100">
+              {filteredTools.length} <span className="text-xs font-normal text-slate-500 dark:text-slate-400">/ {RESEARCH_TOOLS.length} Tools</span>
             </div>
           </div>
         </div>
@@ -106,13 +106,13 @@ export function PhdToolsDirectory() {
               placeholder="Search tools by name, research purpose, or keywords (e.g., PyTorch, Zotero, LaTeX, BibTeX)..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue transition"
+              className="w-full pl-10 pr-4 py-2.5 text-xs sm:text-sm bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue dark:focus:border-blue-400 transition"
             />
           </div>
 
           {/* Filter Pills */}
           <div className="flex flex-wrap items-center gap-2 pt-1">
-            <div className="flex items-center gap-1.5 text-xs font-bold text-slate-600 mr-1">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 mr-1">
               <Filter className="w-3.5 h-3.5" />
               <span>Category:</span>
             </div>
@@ -123,8 +123,8 @@ export function PhdToolsDirectory() {
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-2.5 py-1 text-xs rounded-md font-medium transition cursor-pointer ${
                   selectedCategory === cat
-                    ? "bg-brand-navy text-white font-bold"
-                    : "bg-slate-100 hover:bg-slate-200 text-slate-700"
+                    ? "bg-brand-navy dark:bg-blue-600 text-white font-bold"
+                    : "bg-slate-100 dark:bg-slate-700/70 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200"
                 }`}
               >
                 {cat === "ALL" ? "All Categories" : cat}
@@ -133,13 +133,13 @@ export function PhdToolsDirectory() {
           </div>
 
           {/* Secondary Filters */}
-          <div className="flex flex-wrap items-center gap-4 pt-2 text-xs text-slate-600">
+          <div className="flex flex-wrap items-center gap-4 pt-2 text-xs text-slate-600 dark:text-slate-300">
             <div className="flex items-center gap-2">
               <span className="font-bold">License / Access:</span>
               <select
                 value={selectedAccess}
                 onChange={(e) => setSelectedAccess(e.target.value)}
-                className="bg-white border border-slate-200 rounded-md px-2.5 py-1 text-xs font-medium text-slate-700 focus:outline-none focus:border-brand-blue"
+                className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:border-brand-blue dark:focus:border-blue-400"
               >
                 {accessTypes.map((acc) => (
                   <option key={acc} value={acc}>{acc === "ALL" ? "All Access Types" : acc}</option>
@@ -152,7 +152,7 @@ export function PhdToolsDirectory() {
               <select
                 value={selectedDifficulty}
                 onChange={(e) => setSelectedDifficulty(e.target.value)}
-                className="bg-white border border-slate-200 rounded-md px-2.5 py-1 text-xs font-medium text-slate-700 focus:outline-none focus:border-brand-blue"
+                className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none focus:border-brand-blue dark:focus:border-blue-400"
               >
                 {difficultyLevels.map((diff) => (
                   <option key={diff} value={diff}>{diff === "ALL" ? "All Levels" : diff}</option>
@@ -169,7 +169,7 @@ export function PhdToolsDirectory() {
                   setSelectedAccess("ALL");
                   setSelectedDifficulty("ALL");
                 }}
-                className="text-brand-blue hover:underline text-xs font-bold"
+                className="text-brand-blue dark:text-blue-400 hover:underline text-xs font-bold"
               >
                 Reset Filters
               </button>
@@ -180,10 +180,10 @@ export function PhdToolsDirectory() {
 
       {/* Tools Grid */}
       {filteredTools.length === 0 ? (
-        <div className="bg-white border border-slate-200 rounded-xl p-10 text-center space-y-2">
+        <div className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-10 text-center space-y-2">
           <Wrench className="w-8 h-8 text-slate-400 mx-auto" />
-          <h3 className="font-heading font-bold text-slate-700 text-base">No Research Tools Matched</h3>
-          <p className="text-xs text-slate-500 max-w-sm mx-auto">
+          <h3 className="font-heading font-bold text-slate-700 dark:text-slate-200 text-base">No Research Tools Matched</h3>
+          <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
             Try adjusting your search query or selecting a different category filter.
           </p>
         </div>
@@ -192,14 +192,14 @@ export function PhdToolsDirectory() {
           {filteredTools.map((tool) => (
             <div
               key={tool.id}
-              className="bg-white border border-slate-200 rounded-xl p-5 shadow-2xs hover:shadow-sm hover:border-slate-300 transition flex flex-col justify-between"
+              className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl p-5 shadow-2xs hover:shadow-sm hover:border-slate-300 dark:hover:border-slate-600 transition flex flex-col justify-between"
             >
               <div>
                 {/* Header Row */}
                 <div className="flex items-start justify-between gap-3 mb-2.5">
                   <div>
                     <div className="flex flex-wrap items-center gap-1.5 mb-1">
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
                         {tool.category}
                       </span>
                       <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border ${getAccessBadge(tool.accessType)}`}>
@@ -210,7 +210,7 @@ export function PhdToolsDirectory() {
                       </span>
                     </div>
 
-                    <h3 className="font-heading text-base font-bold text-brand-navy">
+                    <h3 className="font-heading text-base font-bold text-brand-navy dark:text-slate-100">
                       {tool.name}
                     </h3>
                   </div>
@@ -219,7 +219,7 @@ export function PhdToolsDirectory() {
                     href={tool.website}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-1.5 text-slate-400 hover:text-brand-blue hover:bg-blue-50 rounded-lg transition"
+                    className="p-1.5 text-slate-400 hover:text-brand-blue dark:hover:text-blue-400 hover:bg-blue-50 dark:hover:bg-blue-950/60 rounded-lg transition"
                     title={`Visit ${tool.name} official site`}
                   >
                     <ExternalLink className="w-4 h-4" />
@@ -227,25 +227,25 @@ export function PhdToolsDirectory() {
                 </div>
 
                 {/* Purpose */}
-                <p className="text-xs text-slate-600 leading-relaxed mb-3">
+                <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed mb-3">
                   {tool.purpose}
                 </p>
 
                 {/* Setup / Install */}
-                <div className="p-2.5 bg-slate-50 rounded-lg border border-slate-200/80 mb-3 font-mono text-[11px] text-slate-700 flex items-start gap-2">
-                  <Terminal className="w-3.5 h-3.5 text-slate-500 shrink-0 mt-0.5" />
+                <div className="p-2.5 bg-slate-50 dark:bg-slate-900 rounded-lg border border-slate-200/80 dark:border-slate-700/80 mb-3 font-mono text-[11px] text-slate-700 dark:text-slate-200 flex items-start gap-2">
+                  <Terminal className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 shrink-0 mt-0.5" />
                   <span className="break-all">{tool.installGuide}</span>
                 </div>
 
                 {/* Research Use Cases */}
                 <div className="space-y-1.5 mb-4">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 block">
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 block">
                     Doctoral Research Use Cases
                   </span>
                   <ul className="space-y-1">
                     {tool.useCases.map((uc, uIdx) => (
-                      <li key={uIdx} className="text-xs text-slate-600 flex items-start gap-1.5">
-                        <CheckCircle className="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5" />
+                      <li key={uIdx} className="text-xs text-slate-600 dark:text-slate-300 flex items-start gap-1.5">
+                        <CheckCircle className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                         <span>{uc}</span>
                       </li>
                     ))}
@@ -254,8 +254,8 @@ export function PhdToolsDirectory() {
               </div>
 
               {/* Learning / Docs Links */}
-              <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-                <span className="font-medium text-slate-500">Official Resources:</span>
+              <div className="pt-3 border-t border-slate-100 dark:border-slate-700/80 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                <span className="font-medium text-slate-500 dark:text-slate-400">Official Resources:</span>
                 <div className="flex flex-wrap items-center gap-2">
                   {tool.learningResources.map((lr, lIdx) => (
                     <a
@@ -263,7 +263,7 @@ export function PhdToolsDirectory() {
                       href={lr.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-brand-blue hover:underline font-semibold"
+                      className="inline-flex items-center gap-1 text-brand-blue dark:text-blue-400 hover:underline font-semibold"
                     >
                       <span>{lr.title}</span>
                       <ExternalLink className="w-3 h-3" />

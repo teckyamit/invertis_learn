@@ -165,26 +165,26 @@ export function getClassificationBadge(classification: SubjectClassification): {
     case "THEORY_ONLY":
       return {
         label: "Theory",
-        badgeClass: "bg-blue-50 text-blue-700 border-blue-200",
+        badgeClass: "bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border-blue-200 dark:border-blue-800/70",
         isPractical: false
       };
     case "PRACTICAL_ONLY":
       return {
         label: "Practical / Laboratory",
-        badgeClass: "bg-emerald-50 text-emerald-700 border-emerald-200",
+        badgeClass: "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800/70",
         isPractical: true
       };
     case "THEORY_WITH_PRACTICAL":
       return {
         label: "Theory + Lab Integrated",
-        badgeClass: "bg-indigo-50 text-indigo-700 border-indigo-200",
+        badgeClass: "bg-indigo-50 dark:bg-indigo-950/55 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800/70",
         isPractical: true
       };
     case "PENDING_VERIFICATION":
     default:
       return {
         label: "Under Verification",
-        badgeClass: "bg-amber-50 text-amber-700 border-amber-200",
+        badgeClass: "bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800/70",
         isPractical: false
       };
   }

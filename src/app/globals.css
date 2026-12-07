@@ -4,6 +4,8 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: light;
+
   /* Official Invertis Learn Color Palette */
   --brand-navy: #101E3A;
   --brand-blue: #2563EB;
@@ -12,22 +14,102 @@
 
   --bg-main: #F7F9FC;
   --bg-surface: #FFFFFF;
+  --bg-surface-secondary: #F8FAFC;
+  --bg-surface-elevated: #F1F5F9;
+  --bg-input: #FFFFFF;
+  --bg-modal: #FFFFFF;
+  --bg-navbar: rgba(255, 255, 255, 0.95);
 
   --text-primary: #111827;
   --text-secondary: #475569;
   --text-muted: #64748B;
+  --text-brand-heading: #101E3A;
 
   --border-subtle: #E2E8F0;
+  --border-strong: #CBD5E1;
+  --hover-surface: #F1F5F9;
+  --active-surface: #EFF6FF;
+  --focus-ring: #2563EB;
+
+  --scrollbar-track: #F1F5F9;
+  --scrollbar-thumb: #CBD5E1;
+  --scrollbar-thumb-hover: #94A3B8;
+
+  --shadow-card: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-hero: 0 1px 3px 0 rgba(0, 0, 0, 0.06);
 
   --status-success: #059669;
   --status-warning: #D97706;
   --status-danger: #DC2626;
 
-  /* Font Variables (fallback to Google Webfonts / system stack) */
   /* Font variables are supplied by next/font on the root element. */
-
   /* Fluid Layout Standards */
   --container-max-width: 1600px;
+}
+
+html.dark {
+  color-scheme: dark;
+
+  --brand-blue: #3B82F6;
+  --brand-blue-secondary: #60A5FA;
+  --brand-blue-light: rgba(59, 130, 246, 0.16);
+
+  --bg-main: #0F172A;
+  --bg-surface: #1E293B;
+  --bg-surface-secondary: #162032;
+  --bg-surface-elevated: #273449;
+  --bg-input: #0F172A;
+  --bg-modal: #1E293B;
+  --bg-navbar: rgba(15, 23, 42, 0.94);
+
+  --text-primary: #F1F5F9;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+  --text-brand-heading: #F8FAFC;
+
+  --border-subtle: #334155;
+  --border-strong: #475569;
+  --hover-surface: #273449;
+  --active-surface: rgba(59, 130, 246, 0.18);
+  --focus-ring: #60A5FA;
+
+  --scrollbar-track: #0F172A;
+  --scrollbar-thumb: #334155;
+  --scrollbar-thumb-hover: #475569;
+
+  --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(148, 163, 184, 0.06);
+  --shadow-hero: 0 4px 12px -2px rgba(0, 0, 0, 0.45);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+  }
+
+  html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="submit"]):not([type="button"]):not([type="reset"]),
+  html.dark textarea,
+  html.dark select {
+    color-scheme: dark;
+  }
+
+  html.dark dialog {
+    background-color: var(--bg-modal);
+    color: var(--text-primary);
+  }
+
+  html.dark dialog::backdrop {
+    background-color: rgba(2, 6, 23, 0.78);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
 }
 
 body {
@@ -83,17 +165,17 @@ body {
 
   /* Standard Card Styles */
   .card-standard {
-    background-color: #FFFFFF;
-    border: 1px solid #E2E8F0;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
     border-radius: 0.75rem; /* 12px */
-    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    box-shadow: var(--shadow-card);
   }
 
   .card-hero {
-    background-color: #FFFFFF;
-    border: 1px solid #E2E8F0;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
     border-radius: 1rem; /* 16px */
-    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.06);
+    box-shadow: var(--shadow-hero);
   }
 }
 
@@ -104,21 +186,21 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background: var(--scrollbar-track);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: var(--scrollbar-thumb);
   border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: var(--scrollbar-thumb-hover);
 }
 
 /* Accessible keyboard navigation focus rings (WCAG AA Compliance) */
 :focus-visible {
-  outline: 2px solid #2563EB;
+  outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
 }
 

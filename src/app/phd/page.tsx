@@ -22,14 +22,14 @@ export const metadata = {
 
 export default function PhdPage() {
   return (
-    <div className="min-h-screen bg-slate-50/60 pb-16">
+    <div className="min-h-screen bg-slate-50/60 dark:bg-slate-900/60 pb-16">
       {/* Breadcrumbs Navigation */}
-      <div className="bg-white border-b border-slate-200">
+      <div className="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5">
-          <nav className="flex items-center space-x-2 text-xs text-slate-500 overflow-x-auto no-scrollbar whitespace-nowrap">
+          <nav className="flex items-center space-x-2 text-xs text-slate-500 dark:text-slate-400 overflow-x-auto no-scrollbar whitespace-nowrap">
             <Link 
               href="/" 
-              className="inline-flex items-center gap-1 hover:text-brand-blue transition font-medium"
+              className="inline-flex items-center gap-1 hover:text-brand-blue dark:hover:text-blue-400 transition font-medium"
             >
               <Home className="w-3.5 h-3.5" />
               <span>Home</span>
@@ -37,12 +37,12 @@ export default function PhdPage() {
             <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
             <Link 
               href="/engineering" 
-              className="hover:text-brand-blue transition font-medium"
+              className="hover:text-brand-blue dark:hover:text-blue-400 transition font-medium"
             >
               Engineering Catalog
             </Link>
             <ChevronRight className="w-3.5 h-3.5 text-slate-400 shrink-0" />
-            <span className="font-semibold text-brand-navy">
+            <span className="font-semibold text-brand-navy dark:text-slate-100">
               Ph.D. in Computer Science & Engineering
             </span>
           </nav>

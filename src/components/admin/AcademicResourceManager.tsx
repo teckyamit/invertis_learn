@@ -159,46 +159,46 @@ export function AcademicResourceManager() {
     <div className="space-y-6">
       {/* Overview Metric Banner */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-2xs">
-          <span className="block text-xs font-semibold text-slate-500 uppercase">Tracked Resources</span>
-          <span className="font-heading text-2xl font-bold text-slate-900">{totalCount}</span>
+        <div className="p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-2xs">
+          <span className="block text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase">Tracked Resources</span>
+          <span className="font-heading text-2xl font-bold text-slate-900 dark:text-slate-100">{totalCount}</span>
         </div>
-        <div className="p-4 bg-emerald-50/70 rounded-xl border border-emerald-200 shadow-2xs">
-          <span className="block text-xs font-semibold text-emerald-800 uppercase flex items-center">
+        <div className="p-4 bg-emerald-50/70 dark:bg-emerald-950/45 rounded-xl border border-emerald-200 dark:border-emerald-800/70 shadow-2xs">
+          <span className="block text-xs font-semibold text-emerald-800 dark:text-emerald-300 uppercase flex items-center">
             <CheckCircle2 className="h-3.5 w-3.5 mr-1" /> Page Verified
           </span>
-          <span className="font-heading text-2xl font-bold text-emerald-950">{verifiedCount}</span>
+          <span className="font-heading text-2xl font-bold text-emerald-950 dark:text-emerald-200">{verifiedCount}</span>
         </div>
-        <div className="p-4 bg-rose-50/70 rounded-xl border border-rose-200 shadow-2xs">
-          <span className="block text-xs font-semibold text-rose-800 uppercase flex items-center">
+        <div className="p-4 bg-rose-50/70 dark:bg-rose-950/45 rounded-xl border border-rose-200 dark:border-rose-800/70 shadow-2xs">
+          <span className="block text-xs font-semibold text-rose-800 dark:text-rose-300 uppercase flex items-center">
             <XCircle className="h-3.5 w-3.5 mr-1" /> Unavailable
           </span>
-          <span className="font-heading text-2xl font-bold text-rose-950">{unavailableCount}</span>
+          <span className="font-heading text-2xl font-bold text-rose-950 dark:text-rose-200">{unavailableCount}</span>
         </div>
-        <div className="p-4 bg-amber-50/70 rounded-xl border border-amber-200 shadow-2xs">
-          <span className="block text-xs font-semibold text-amber-800 uppercase flex items-center">
+        <div className="p-4 bg-amber-50/70 dark:bg-amber-950/45 rounded-xl border border-amber-200 dark:border-amber-800/70 shadow-2xs">
+          <span className="block text-xs font-semibold text-amber-800 dark:text-amber-300 uppercase flex items-center">
             <AlertTriangle className="h-3.5 w-3.5 mr-1" /> Access Restricted
           </span>
-          <span className="font-heading text-2xl font-bold text-amber-950">{restrictedCount}</span>
+          <span className="font-heading text-2xl font-bold text-amber-950 dark:text-amber-200">{restrictedCount}</span>
         </div>
       </div>
 
       {/* Notifications */}
       {error && (
-        <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl text-xs text-rose-800 flex items-center justify-between">
+        <div className="p-3 bg-rose-50 dark:bg-rose-950/55 border border-rose-200 dark:border-rose-800/70 rounded-xl text-xs text-rose-800 dark:text-rose-300 flex items-center justify-between">
           <span>{error}</span>
           <button onClick={() => setError("")}><X className="h-4 w-4" /></button>
         </div>
       )}
       {success && (
-        <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 flex items-center justify-between">
+        <div className="p-3 bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 rounded-xl text-xs text-emerald-800 dark:text-emerald-300 flex items-center justify-between">
           <span>{success}</span>
           <button onClick={() => setSuccess("")}><X className="h-4 w-4" /></button>
         </div>
       )}
 
       {/* Filter Toolbar */}
-      <div className="p-4 bg-white rounded-xl border border-slate-200 shadow-2xs space-y-3">
+      <div className="p-4 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-2xs space-y-3">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           {/* Search */}
           <div className="relative flex-1 max-w-sm">
@@ -208,13 +208,13 @@ export function AcademicResourceManager() {
               placeholder="Search resource title, platform, URL, or ID..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:bg-white focus:ring-1 focus:ring-emerald-500"
+              className="w-full pl-8 pr-3 py-1.5 text-xs bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:bg-white dark:focus:bg-slate-800 focus:ring-1 focus:ring-emerald-500"
             />
           </div>
 
           <button
             onClick={() => fetchResources()}
-            className="px-3.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg transition flex items-center gap-1.5 shrink-0"
+            className="px-3.5 py-1.5 bg-slate-100 dark:bg-slate-700/70 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-xs font-bold rounded-lg transition flex items-center gap-1.5 shrink-0"
           >
             <RefreshCw className={`h-3.5 w-3.5 ${loading ? "animate-spin" : ""}`} />
             <span>Refresh</span>
@@ -222,7 +222,7 @@ export function AcademicResourceManager() {
         </div>
 
         {/* Filter Pills */}
-        <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100 text-xs">
+        <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-100 dark:border-slate-700/80 text-xs">
           <div className="flex items-center space-x-1">
             <span className="text-slate-400 font-semibold text-[11px]">Prog:</span>
             {["ALL", "PHD-009", "MTECH-CSE", "BTECH-CSE", "DIP-CSE"].map((p) => (
@@ -230,7 +230,7 @@ export function AcademicResourceManager() {
                 key={p}
                 onClick={() => setProgrammeFilter(p)}
                 className={`px-2 py-0.5 rounded text-[11px] font-semibold transition ${
-                  programmeFilter === p ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  programmeFilter === p ? "bg-slate-900 dark:bg-blue-600 text-white" : "bg-slate-100 dark:bg-slate-700/70 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600"
                 }`}
               >
                 {p}
@@ -245,7 +245,7 @@ export function AcademicResourceManager() {
                 key={t}
                 onClick={() => setTypeFilter(t)}
                 className={`px-2 py-0.5 rounded text-[11px] font-semibold capitalize transition ${
-                  typeFilter === t ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  typeFilter === t ? "bg-slate-900 dark:bg-blue-600 text-white" : "bg-slate-100 dark:bg-slate-700/70 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600"
                 }`}
               >
                 {t}
@@ -260,7 +260,7 @@ export function AcademicResourceManager() {
                 key={s}
                 onClick={() => setStatusFilter(s)}
                 className={`px-2 py-0.5 rounded text-[11px] font-semibold transition ${
-                  statusFilter === s ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                  statusFilter === s ? "bg-slate-900 dark:bg-blue-600 text-white" : "bg-slate-100 dark:bg-slate-700/70 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600"
                 }`}
               >
                 {s.replace("_", " ")}
@@ -271,15 +271,15 @@ export function AcademicResourceManager() {
       </div>
 
       {/* Resource Table / List */}
-      <div className="bg-white rounded-xl border border-slate-200 shadow-2xs overflow-hidden">
+      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 shadow-2xs overflow-hidden">
         {loading ? (
-          <div className="p-8 text-center text-xs text-slate-500">Loading academic resources...</div>
+          <div className="p-8 text-center text-xs text-slate-500 dark:text-slate-400">Loading academic resources...</div>
         ) : resources.length === 0 ? (
-          <div className="p-8 text-center text-xs text-slate-500">No resources match your filter criteria.</div>
+          <div className="p-8 text-center text-xs text-slate-500 dark:text-slate-400">No resources match your filter criteria.</div>
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase tracking-wider text-[10px]">
+              <thead className="bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400 uppercase tracking-wider text-[10px]">
                 <tr>
                   <th className="py-3 px-4">Resource & Provider</th>
                   <th className="py-3 px-4">Type</th>
@@ -288,26 +288,26 @@ export function AcademicResourceManager() {
                   <th className="py-3 px-4 text-right">Curator Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-700/80">
                 {resources.map((item) => {
                   const isVerified = item.verificationStatus === "page_verified" || item.verificationStatus === "fully_verified";
                   const isUnavailable = item.verificationStatus === "unavailable";
                   const isProbing = probingId === item.resourceId;
 
                   return (
-                    <tr key={item.resourceId} className="hover:bg-slate-50/70 transition">
+                    <tr key={item.resourceId} className="hover:bg-slate-50/70 dark:hover:bg-slate-700/70 transition">
                       <td className="py-3 px-4 max-w-sm">
-                        <div className="font-bold text-slate-900 leading-snug">{item.title}</div>
-                        <div className="flex items-center space-x-2 text-[11px] text-slate-500 mt-1">
-                          <span className="font-mono text-blue-700 bg-blue-50 px-1 rounded">{item.resourceId}</span>
+                        <div className="font-bold text-slate-900 dark:text-slate-100 leading-snug">{item.title}</div>
+                        <div className="flex items-center space-x-2 text-[11px] text-slate-500 dark:text-slate-400 mt-1">
+                          <span className="font-mono text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 px-1 rounded">{item.resourceId}</span>
                           <span>•</span>
-                          <span className="font-semibold text-slate-700">{item.provider}</span>
+                          <span className="font-semibold text-slate-700 dark:text-slate-200">{item.provider}</span>
                           <span>•</span>
                           <a
                             href={item.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-emerald-700 hover:underline flex items-center"
+                            className="text-emerald-700 dark:text-emerald-300 hover:underline flex items-center"
                           >
                             <span>Link</span>
                             <ExternalLink className="h-3 w-3 ml-0.5" />
@@ -316,7 +316,7 @@ export function AcademicResourceManager() {
                       </td>
 
                       <td className="py-3 px-4">
-                        <span className="px-2 py-0.5 rounded font-mono text-[10px] uppercase font-bold bg-slate-100 text-slate-700">
+                        <span className="px-2 py-0.5 rounded font-mono text-[10px] uppercase font-bold bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200">
                           {item.type}
                         </span>
                         <div className="text-[11px] text-slate-400 capitalize mt-0.5">{item.academicLevel}</div>
@@ -325,7 +325,7 @@ export function AcademicResourceManager() {
                       <td className="py-3 px-4">
                         <div className="flex flex-wrap gap-1 max-w-xs">
                           {item.subjects?.map((s) => (
-                            <span key={s} className="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 font-mono text-[10px] font-semibold">
+                            <span key={s} className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200 font-mono text-[10px] font-semibold">
                               {s}
                             </span>
                           ))}
@@ -336,16 +336,16 @@ export function AcademicResourceManager() {
                         <span
                           className={`inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold ${
                             isVerified
-                              ? "bg-emerald-50 text-emerald-800 border border-emerald-200"
+                              ? "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70"
                               : isUnavailable
-                              ? "bg-rose-50 text-rose-800 border border-rose-200"
-                              : "bg-amber-50 text-amber-800 border border-amber-200"
+                              ? "bg-rose-50 dark:bg-rose-950/55 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70"
+                              : "bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70"
                           }`}
                         >
                           {item.verificationStatus}
                         </span>
-                        <div className="text-[11px] text-slate-500 font-medium mt-1">
-                          Score: <strong className="text-slate-800">{item.qualityScore}</strong>/100
+                        <div className="text-[11px] text-slate-500 dark:text-slate-400 font-medium mt-1">
+                          Score: <strong className="text-slate-800 dark:text-slate-100">{item.qualityScore}</strong>/100
                         </div>
                       </td>
 
@@ -356,9 +356,9 @@ export function AcademicResourceManager() {
                             onClick={() => handleProbe(item.resourceId)}
                             disabled={isProbing}
                             title="Perform live outbound URL health check"
-                            className="p-1.5 text-slate-500 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition"
+                            className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-blue-700 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-950/60 rounded-lg transition"
                           >
-                            <RefreshCw className={`h-3.5 w-3.5 ${isProbing ? "animate-spin text-blue-600" : ""}`} />
+                            <RefreshCw className={`h-3.5 w-3.5 ${isProbing ? "animate-spin text-blue-600 dark:text-blue-400" : ""}`} />
                           </button>
 
                           <button
@@ -368,7 +368,7 @@ export function AcademicResourceManager() {
                               setNewUrl(item.url);
                             }}
                             title="Replace resource URL"
-                            className="p-1.5 text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 rounded-lg transition"
+                            className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-emerald-700 dark:hover:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 rounded-lg transition"
                           >
                             <Edit3 className="h-3.5 w-3.5" />
                           </button>
@@ -379,8 +379,8 @@ export function AcademicResourceManager() {
                             title={item.implementationEligible ? "Disable resource" : "Enable resource"}
                             className={`px-2 py-1 rounded text-[10px] font-bold transition ${
                               item.implementationEligible
-                                ? "bg-emerald-100 text-emerald-800 hover:bg-emerald-200"
-                                : "bg-slate-200 text-slate-600 hover:bg-slate-300"
+                                ? "bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 hover:bg-emerald-200 dark:hover:bg-emerald-800/60"
+                                : "bg-slate-200 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-300 dark:hover:bg-slate-600"
                             }`}
                           >
                             {item.implementationEligible ? "Active" : "Disabled"}
@@ -399,23 +399,23 @@ export function AcademicResourceManager() {
       {/* Edit URL Modal */}
       {editingResource && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
-          <div className="bg-white rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl border border-slate-200">
-            <div className="flex items-center justify-between pb-2 border-b border-slate-100">
-              <h3 className="font-heading font-bold text-sm text-slate-900">
+          <div className="bg-white dark:bg-slate-800 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl border border-slate-200 dark:border-slate-700">
+            <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-700/80">
+              <h3 className="font-heading font-bold text-sm text-slate-900 dark:text-slate-100">
                 Replace Resource URL · {editingResource.resourceId}
               </h3>
-              <button onClick={() => setEditingResource(null)} className="text-slate-400 hover:text-slate-600">
+              <button onClick={() => setEditingResource(null)} className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300">
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            <p className="text-xs text-slate-600 leading-relaxed">
+            <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               Updating URL for <strong>{editingResource.title}</strong> ({editingResource.provider}).
             </p>
 
             <form onSubmit={handleSaveUrl} className="space-y-4">
               <div>
-                <label className="block text-xs font-bold text-slate-700 mb-1">
+                <label className="block text-xs font-bold text-slate-700 dark:text-slate-200 mb-1">
                   New Verified Destination URL
                 </label>
                 <input
@@ -423,7 +423,7 @@ export function AcademicResourceManager() {
                   required
                   value={newUrl}
                   onChange={(e) => setNewUrl(e.target.value)}
-                  className="w-full text-xs p-2.5 bg-slate-50 border border-slate-200 rounded-xl focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  className="w-full text-xs p-2.5 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                 />
               </div>
 
@@ -431,7 +431,7 @@ export function AcademicResourceManager() {
                 <button
                   type="button"
                   onClick={() => setEditingResource(null)}
-                  className="px-3.5 py-2 text-xs font-bold text-slate-600 hover:bg-slate-100 rounded-xl transition"
+                  className="px-3.5 py-2 text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl transition"
                 >
                   Cancel
                 </button>

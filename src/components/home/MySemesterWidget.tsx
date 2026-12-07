@@ -117,9 +117,9 @@ export function MySemesterWidget() {
           <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap shrink-0">
             <Link
               href={syllabusHref}
-              className="inline-flex items-center space-x-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 transition shadow-sm"
+              className="inline-flex items-center space-x-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-amber-400 hover:bg-amber-300 text-slate-950 dark:text-slate-50 transition shadow-sm"
             >
-              <BookOpen className="w-3.5 h-3.5 text-slate-900" />
+              <BookOpen className="w-3.5 h-3.5 text-slate-900 dark:text-slate-100" />
               <span>Open Semester Syllabi</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
@@ -147,21 +147,21 @@ export function MySemesterWidget() {
 
   // Setup / Edit Form
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4">
+    <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-5 sm:p-6 shadow-sm space-y-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-2">
-          <div className="p-2 bg-blue-50 text-blue-700 rounded-xl">
-            <Bookmark className="w-4 h-4 text-blue-600" />
+          <div className="p-2 bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 rounded-xl">
+            <Bookmark className="w-4 h-4 text-blue-600 dark:text-blue-400" />
           </div>
           <div>
-            <h3 className="text-sm font-bold text-slate-900">Personalize Your Academic Shortcut</h3>
-            <p className="text-xs text-slate-500">Pick your course and semester for quick 1-click access. Stored locally, zero login required.</p>
+            <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">Personalize Your Academic Shortcut</h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400">Pick your course and semester for quick 1-click access. Stored locally, zero login required.</p>
           </div>
         </div>
         {saved && (
           <button
             onClick={() => setIsEditing(false)}
-            className="text-slate-400 hover:text-slate-600 p-1"
+            className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 p-1"
           >
             <X className="w-4 h-4" />
           </button>
@@ -170,7 +170,7 @@ export function MySemesterWidget() {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-1">Programme</label>
+          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Programme</label>
           <select
             value={selectedProgCode}
             onChange={(e) => {
@@ -178,7 +178,7 @@ export function MySemesterWidget() {
               const next = PROGRAMME_CHOICES.find(p => p.code === e.target.value);
               if (next && !next.supportsLateral) setEntryMode("regular");
             }}
-            className="w-full border border-slate-200 rounded-xl p-2.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-xs bg-slate-50 dark:bg-slate-900 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             {PROGRAMME_CHOICES.map(p => (
               <option key={p.code} value={p.code}>{p.name}</option>
@@ -188,11 +188,11 @@ export function MySemesterWidget() {
 
         {currentProg.supportsLateral && (
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">Admission Mode</label>
+            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Admission Mode</label>
             <select
               value={entryMode}
               onChange={(e) => setEntryMode(e.target.value as "regular" | "lateral")}
-              className="w-full border border-slate-200 rounded-xl p-2.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+              className="w-full border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-xs bg-slate-50 dark:bg-slate-900 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               <option value="regular">Regular Scheme (Sem 1 to {currentProg.maxSem})</option>
               <option value="lateral">
@@ -203,11 +203,11 @@ export function MySemesterWidget() {
         )}
 
         <div>
-          <label className="block text-xs font-semibold text-slate-700 mb-1">Current Semester</label>
+          <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">Current Semester</label>
           <select
             value={selectedSem}
             onChange={(e) => setSelectedSem(Number(e.target.value))}
-            className="w-full border border-slate-200 rounded-xl p-2.5 text-xs bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500"
+            className="w-full border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-xs bg-slate-50 dark:bg-slate-900 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
           >
             {Array.from({ length: maxSem - minSem + 1 }, (_, i) => minSem + i).map(s => (
               <option key={s} value={s}>Semester {s}</option>
@@ -216,11 +216,11 @@ export function MySemesterWidget() {
         </div>
       </div>
 
-      <div className="flex items-center justify-between pt-2 border-t border-slate-100">
+      <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-700/80">
         {saved ? (
           <button
             onClick={handleClear}
-            className="text-xs text-rose-600 hover:text-rose-800 font-semibold cursor-pointer"
+            className="text-xs text-rose-600 dark:text-rose-400 hover:text-rose-800 dark:hover:text-rose-200 font-semibold cursor-pointer"
           >
             Remove Shortcut
           </button>
@@ -230,7 +230,7 @@ export function MySemesterWidget() {
           {saved && (
             <button
               onClick={() => setIsEditing(false)}
-              className="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 hover:bg-slate-100"
+              className="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"
             >
               Cancel
             </button>

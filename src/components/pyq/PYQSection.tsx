@@ -60,16 +60,16 @@ export function PYQSection({
   return (
     <div className="space-y-6">
       {/* Section Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-slate-100">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-700/80">
         <div className="flex items-center space-x-2.5">
-          <div className="p-2 bg-blue-50 text-blue-700 rounded-lg">
+          <div className="p-2 bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 rounded-lg">
             <FileQuestion className="h-5 w-5" />
           </div>
           <div>
-            <h2 className="text-lg font-bold text-slate-900">
+            <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">
               Previous-Year Question Papers (PYQs)
             </h2>
-            <p className="text-xs text-slate-500">
+            <p className="text-xs text-slate-500 dark:text-slate-400">
               Archived papers and clearly labelled practice materials
             </p>
           </div>
@@ -86,10 +86,10 @@ export function PYQSection({
 
       {/* Filter Bar (if papers exist) */}
       {pyqs.length > 0 && (
-        <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-3 text-xs">
+        <div className="bg-slate-50 dark:bg-slate-900 p-3.5 rounded-xl border border-slate-200 dark:border-slate-700 flex flex-wrap items-center justify-between gap-3 text-xs">
           {/* Year Filter */}
           <div className="flex items-center space-x-2 min-w-0 max-w-full">
-            <span className="font-semibold text-slate-500 uppercase tracking-wider flex items-center">
+            <span className="font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center">
               <Calendar className="h-3.5 w-3.5 mr-1" />
               Session:
             </span>
@@ -101,7 +101,7 @@ export function PYQSection({
                   className={`px-2.5 py-1 rounded-md font-semibold transition ${
                     selectedYear === yr
                       ? "bg-blue-700 text-white shadow-sm"
-                      : "bg-white text-slate-600 hover:bg-slate-200 border border-slate-200"
+                      : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600 border border-slate-200 dark:border-slate-700"
                   }`}
                 >
                   {yr === "ALL" ? `All (${pyqs.length})` : yr}
@@ -112,14 +112,14 @@ export function PYQSection({
 
           {/* Exam Type Filter */}
           <div className="flex items-center space-x-2">
-            <span className="font-semibold text-slate-500 uppercase tracking-wider flex items-center">
+            <span className="font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider flex items-center">
               <Filter className="h-3.5 w-3.5 mr-1" />
               Type:
             </span>
             <select
               value={selectedType}
               onChange={(e) => setSelectedType(e.target.value)}
-              className="bg-white border border-slate-200 rounded-md px-2 py-1 text-xs font-medium text-slate-700 focus:outline-none"
+              className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md px-2 py-1 text-xs font-medium text-slate-700 dark:text-slate-200 focus:outline-none"
             >
               <option value="ALL">All Types</option>
               <option value="END_SEMESTER">End-Semester Exams</option>
@@ -142,16 +142,16 @@ export function PYQSection({
           ))}
         </div>
       ) : (
-        <div className="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center">
-          <div className="mx-auto w-12 h-12 bg-blue-50 text-blue-600 rounded-full flex items-center justify-center mb-3">
+        <div className="bg-white dark:bg-slate-800 rounded-2xl border border-dashed border-slate-300 dark:border-slate-600 p-8 text-center">
+          <div className="mx-auto w-12 h-12 bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 rounded-full flex items-center justify-center mb-3">
             <FileQuestion className="h-6 w-6" />
           </div>
-          <h4 className="text-base font-bold text-slate-800 mb-1">
+          <h4 className="text-base font-bold text-slate-800 dark:text-slate-100 mb-1">
             {pyqs.length === 0
               ? `No Question Papers Uploaded for ${subjectCode} Yet`
               : "No papers match your selected filter"}
           </h4>
-          <p className="text-xs text-slate-500 max-w-md mx-auto mb-5 leading-relaxed">
+          <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto mb-5 leading-relaxed">
             {pyqs.length === 0
               ? "Official previous-year end-semester and mid-semester papers for this subject can be archived here. Faculty members and department admins can upload verified papers."
               : "Try switching sessions or exam types to view all archived papers."}
@@ -170,7 +170,7 @@ export function PYQSection({
                 <button
                   type="button"
                   onClick={() => setRequestModalOpen(true)}
-                  className="inline-flex items-center px-4 py-2 text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 border border-blue-200 rounded-xl transition cursor-pointer"
+                  className="inline-flex items-center px-4 py-2 text-xs font-semibold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 border border-blue-200 dark:border-blue-800/70 rounded-xl transition cursor-pointer"
                 >
                   <HelpCircle className="h-3.5 w-3.5 mr-1.5" />
                   Request Past Papers
@@ -183,7 +183,7 @@ export function PYQSection({
                   setSelectedYear("ALL");
                   setSelectedType("ALL");
                 }}
-                className="inline-flex items-center px-4 py-2 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer"
+                className="inline-flex items-center px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-700/70 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition cursor-pointer"
               >
                 Reset Filters
               </button>
@@ -217,9 +217,9 @@ export function PYQSection({
       {/* In-Browser PDF Preview Modal */}
       {previewPyq && (
         <Modal label="Question paper preview" onClose={() => setPreviewPyq(null)}>
-          <div className="bg-white rounded-2xl max-w-4xl w-full h-[85vh] border border-slate-200 shadow-2xl flex flex-col overflow-hidden">
+          <div className="bg-white dark:bg-slate-800 rounded-2xl max-w-4xl w-full h-[85vh] border border-slate-200 dark:border-slate-700 shadow-2xl flex flex-col overflow-hidden">
             {/* Header */}
-            <div className="bg-slate-900 text-white px-5 py-3.5 flex items-center justify-between">
+            <div className="bg-slate-900 dark:bg-blue-600 text-white px-5 py-3.5 flex items-center justify-between">
               <div className="truncate">
                 <h4 className="text-sm font-semibold truncate text-white">{previewPyq.title}</h4>
                 <p className="text-xs text-slate-400">
@@ -253,14 +253,14 @@ export function PYQSection({
             </div>
 
             {/* Embedded PDF Viewer */}
-            <div className="flex-1 bg-slate-100">
+            <div className="flex-1 bg-slate-100 dark:bg-slate-700/70">
               <object
                 data={`/uploads/pyq/${previewPyq.storedFileName}#toolbar=1`}
                 type="application/pdf"
                 className="w-full h-full"
               >
                 <div className="flex flex-col items-center justify-center h-full p-8 text-center">
-                  <p className="text-sm text-slate-600 mb-4">
+                  <p className="text-sm text-slate-600 dark:text-slate-300 mb-4">
                     PDF preview not supported in this browser.
                   </p>
                   <a

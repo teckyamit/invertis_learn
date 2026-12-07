@@ -102,30 +102,30 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const pageUrl = (n: number) => `/search?${new URLSearchParams({ q, programme, semester: value("semester"), page: String(n) })}`;
 
   return (
-    <div className="w-full min-h-screen py-8 sm:py-12 bg-slate-50/50">
+    <div className="w-full min-h-screen py-8 sm:py-12 bg-slate-50/50 dark:bg-slate-900/50">
       <div className="site-container space-y-6 sm:space-y-8">
         {/* Navigation Breadcrumbs */}
-        <nav aria-label="Breadcrumbs" className="flex items-center space-x-2 text-xs text-slate-500">
-          <Link href="/" className="hover:text-blue-600 transition inline-flex items-center gap-1">
+        <nav aria-label="Breadcrumbs" className="flex items-center space-x-2 text-xs text-slate-500 dark:text-slate-400">
+          <Link href="/" className="hover:text-blue-600 dark:hover:text-blue-400 transition inline-flex items-center gap-1">
             <Home className="w-3.5 h-3.5" />
             <span>Home</span>
           </Link>
           <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-          <span className="font-semibold text-slate-800">Search Subjects</span>
+          <span className="font-semibold text-slate-800 dark:text-slate-100">Search Subjects</span>
         </nav>
 
         {/* Search Header */}
-        <div className="card-hero bg-white border border-slate-200 p-6 md:p-8 rounded-2xl shadow-sm space-y-2">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 bg-blue-50 text-blue-700 border border-blue-200 rounded-full text-xs font-bold uppercase tracking-wider">
-            <Search className="w-3.5 h-3.5 text-blue-600" />
+        <div className="card-hero bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-6 md:p-8 rounded-2xl shadow-sm space-y-2">
+          <div className="inline-flex items-center space-x-2 px-3 py-1 bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/70 rounded-full text-xs font-bold uppercase tracking-wider">
+            <Search className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
             <span>Academic Resource Discovery</span>
           </div>
-          <h1 className="font-heading text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
+          <h1 className="font-heading text-2xl sm:text-3xl font-bold text-slate-900 dark:text-slate-100 tracking-tight">
             Find Academic Subjects &amp; Syllabi
           </h1>
-          <p className="text-xs sm:text-sm text-slate-600 max-w-3xl leading-relaxed">
+          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-3xl leading-relaxed">
             Search 370+ active subjects across diploma, undergraduate, lateral entry, postgraduate, and doctoral curricula. 
-            Supports natural search by subject title or code (e.g. <span className="font-mono text-slate-800">BCS-301</span>, <span className="font-mono text-slate-800">MCS102</span>, or <span className="font-mono text-slate-800">Data Structures</span>).
+            Supports natural search by subject title or code (e.g. <span className="font-mono text-slate-800 dark:text-slate-100">BCS-301</span>, <span className="font-mono text-slate-800 dark:text-slate-100">MCS102</span>, or <span className="font-mono text-slate-800 dark:text-slate-100">Data Structures</span>).
           </p>
         </div>
 
@@ -148,25 +148,25 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
                 <Link 
                   key={s.id} 
                   href={`/syllabus/${encodeURIComponent(progCode)}/semester/${semNum}/${encodeURIComponent(s.code)}`} 
-                  className="bg-white rounded-2xl border border-slate-200 p-5 hover:border-blue-500 hover:shadow-md transition-all group flex flex-col justify-between"
+                  className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-5 hover:border-blue-500 dark:hover:border-blue-400 hover:shadow-md transition-all group flex flex-col justify-between"
                 >
                   <div className="space-y-2">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-xs font-bold px-2.5 py-0.5 bg-slate-900 text-white rounded-md tracking-wider">
+                      <span className="font-mono text-xs font-bold px-2.5 py-0.5 bg-slate-900 dark:bg-blue-600 text-white rounded-md tracking-wider">
                         {s.code}
                       </span>
-                      <span className="text-[11px] font-semibold text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">
+                      <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-700/70 px-2 py-0.5 rounded-full">
                         {s.subjectType}
                       </span>
                     </div>
-                    <h2 className="font-heading font-bold text-slate-900 group-hover:text-blue-600 transition text-sm sm:text-base leading-snug">
+                    <h2 className="font-heading font-bold text-slate-900 dark:text-slate-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition text-sm sm:text-base leading-snug">
                       {s.name}
                     </h2>
                   </div>
 
-                  <div className="pt-3 mt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                  <div className="pt-3 mt-3 border-t border-slate-100 dark:border-slate-700/80 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                     <span>{progCode} • Sem {semNum}</span>
-                    <span className="font-semibold text-blue-600 group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5">
+                    <span className="font-semibold text-blue-600 dark:text-blue-400 group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5">
                       Explore <ChevronRight className="w-3.5 h-3.5" />
                     </span>
                   </div>
@@ -175,15 +175,15 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
             })}
           </div>
         ) : (
-          <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center space-y-3">
+          <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-12 text-center space-y-3">
             <BookOpen className="w-10 h-10 text-slate-300 mx-auto" />
-            <h3 className="text-base font-bold text-slate-800">No matching subjects found</h3>
-            <p className="text-xs text-slate-500 max-w-md mx-auto">
+            <h3 className="text-base font-bold text-slate-800 dark:text-slate-100">No matching subjects found</h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-md mx-auto">
               Try a different spelling, alternate subject code, or clear the programme and semester filters to expand your search.
             </p>
             <Link
               href="/search"
-              className="inline-flex items-center px-4 py-2 text-xs font-bold text-blue-700 bg-blue-50 border border-blue-200 rounded-lg hover:bg-blue-100 transition mt-2"
+              className="inline-flex items-center px-4 py-2 text-xs font-bold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800/70 rounded-lg hover:bg-blue-100 dark:hover:bg-blue-900/60 transition mt-2"
             >
               Reset All Filters
             </Link>
@@ -192,19 +192,19 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
 
         {/* Pagination Navigation */}
         {total > 24 && (
-          <nav aria-label="Search results pagination" className="flex items-center justify-between pt-4 border-t border-slate-200 text-xs">
+          <nav aria-label="Search results pagination" className="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-700 text-xs">
             {page > 1 ? (
-              <Link href={pageUrl(page - 1)} className="px-4 py-2 font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition">
+              <Link href={pageUrl(page - 1)} className="px-4 py-2 font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/70 transition">
                 ← Previous Page
               </Link>
             ) : <div />}
 
-            <span className="font-medium text-slate-600">
-              Page <strong className="text-slate-900">{page}</strong> of <strong className="text-slate-900">{Math.ceil(total / 24)}</strong>
+            <span className="font-medium text-slate-600 dark:text-slate-300">
+              Page <strong className="text-slate-900 dark:text-slate-100">{page}</strong> of <strong className="text-slate-900 dark:text-slate-100">{Math.ceil(total / 24)}</strong>
             </span>
 
             {page * 24 < total ? (
-              <Link href={pageUrl(page + 1)} className="px-4 py-2 font-semibold text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition">
+              <Link href={pageUrl(page + 1)} className="px-4 py-2 font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/70 transition">
                 Next Page →
               </Link>
             ) : <div />}

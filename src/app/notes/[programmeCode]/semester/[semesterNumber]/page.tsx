@@ -84,7 +84,7 @@ export default async function NotesSemesterSubjectsPage({ params: paramsPromise,
         {/* Back Link */}
         <Link
           href={`/notes/${encodeURIComponent(programme.code)}`}
-          className="inline-flex items-center text-xs font-semibold text-slate-500 hover:text-brand-blue transition"
+          className="inline-flex items-center text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-brand-blue dark:hover:text-blue-400 transition"
         >
           <ChevronLeft className="h-4 w-4 mr-1" />
           Back to {programme.code} Semesters
@@ -94,15 +94,15 @@ export default async function NotesSemesterSubjectsPage({ params: paramsPromise,
         <div className="card-hero p-6 md:p-8">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-              <div className="flex items-center space-x-2 text-xs font-bold text-brand-blue uppercase tracking-wider mb-2">
+              <div className="flex items-center space-x-2 text-xs font-bold text-brand-blue dark:text-blue-400 uppercase tracking-wider mb-2">
                 <span>{programme.name}</span>
                 <span>•</span>
                 <span>{semester.title}</span>
               </div>
-              <h1 className="font-heading text-2xl sm:text-3xl font-extrabold text-brand-navy tracking-tight">
+              <h1 className="font-heading text-2xl sm:text-3xl font-extrabold text-brand-navy dark:text-slate-100 tracking-tight">
                 {semester.title} Faculty Notes & Study Materials
               </h1>
-              <p className="text-sm text-slate-600 mt-1">
+              <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
                 Select a subject to access unit-wise lecture notes, PPT presentations, and revision summaries.
               </p>
             </div>
@@ -117,31 +117,31 @@ export default async function NotesSemesterSubjectsPage({ params: paramsPromise,
             return (
               <div
                 key={sub.id}
-                className="card-standard p-5 flex flex-col justify-between group hover:border-blue-400 transition"
+                className="card-standard p-5 flex flex-col justify-between group hover:border-blue-400 dark:hover:border-blue-500 transition"
               >
                 <div className="space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-bold px-2.5 py-1 bg-brand-navy text-white rounded-md tracking-wider">
+                    <span className="font-mono text-xs font-bold px-2.5 py-1 bg-brand-navy dark:bg-blue-600 text-white rounded-md tracking-wider">
                       {sub.code}
                     </span>
-                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-brand-blue border border-blue-200">
+                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-brand-blue dark:text-blue-400 border border-blue-200 dark:border-blue-800/70">
                       {sub.credits} Credits
                     </span>
                   </div>
 
                   <div>
-                    <h3 className="font-heading text-base font-bold text-brand-navy group-hover:text-brand-blue transition leading-snug">
+                    <h3 className="font-heading text-base font-bold text-brand-navy dark:text-slate-100 group-hover:text-brand-blue dark:group-hover:text-blue-400 transition leading-snug">
                       {sub.name}
                     </h3>
-                    <p className="text-xs text-slate-500 mt-1">
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                       {sub.subjectType} Course • L-T-P: {sub.lectureHours}-{sub.tutorialHours}-{sub.practicalHours}
                     </p>
                   </div>
                 </div>
 
-                <div className="pt-4 mt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+                <div className="pt-4 mt-4 border-t border-slate-100 dark:border-slate-700/80 flex items-center justify-between text-xs">
                   {notesCount > 0 ? (
-                    <span className="font-semibold text-brand-blue bg-blue-50 px-2 py-0.5 rounded text-[11px]">
+                    <span className="font-semibold text-brand-blue dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 px-2 py-0.5 rounded text-[11px]">
                       {notesCount} Notes Available
                     </span>
                   ) : (
@@ -150,7 +150,7 @@ export default async function NotesSemesterSubjectsPage({ params: paramsPromise,
 
                   <Link
                     href={`/syllabus/${encodeURIComponent(programme.code)}/semester/${semester.semesterNumber}/${encodeURIComponent(sub.code)}`}
-                    className="inline-flex items-center text-xs font-semibold text-brand-blue group-hover:text-blue-700"
+                    className="inline-flex items-center text-xs font-semibold text-brand-blue dark:text-blue-400 group-hover:text-blue-700 dark:group-hover:text-blue-300"
                   >
                     <span>View Notes</span>
                     <ArrowRight className="h-3.5 w-3.5 ml-1 transition group-hover:translate-x-0.5" />

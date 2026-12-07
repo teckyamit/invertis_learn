@@ -1,74 +1,59 @@
 [
   {
-    "programmeId": "PHD-009",
-    "programmeName": "Ph.D. in Computer Science & Engineering",
+    "subjectCode": "MCS-102",
+    "subjectName": "Foundation of Computer Science",
+    "programme": "MTECH-CSE",
     "semester": 1,
-    "subjectCode": "PhD-032",
-    "subjectName": "Advance Research Studies in Computer Engineering",
-    "coverageClassification": "HIGH COVERAGE",
-    "uncoveredTopics": [
-      "Dedicated free MATLAB academic starter manual (MathWorks Onramp requires free registration)"
+    "uncoveredUnits": [
+      "Unit 3: Pushdown Automata & Context-Free Grammars",
+      "Unit 4: Turing Machines & Undecidability"
     ],
-    "recommendedChanges": "Add all 7 verified resources; keep NS-2 manual under Practical/Tools; add official textbook list from Ph.D. PDF."
+    "recommendedSearchQueries": [
+      "Gate Smashers Theory of Computation playlist Turing Machine",
+      "Neso Academy TOC Pushdown Automata",
+      "Knowledge Gate Theory of Computation Context Free Grammars"
+    ]
   },
   {
-    "programmeId": "PHD-009",
-    "programmeName": "Ph.D. in Computer Science & Engineering",
+    "subjectCode": "MCS-105",
+    "subjectName": "Cloud Computing",
+    "programme": "MTECH-CSE",
     "semester": 1,
-    "subjectCode": "PhDCS 103",
-    "subjectName": "Software Project Management",
-    "coverageClassification": "HIGH COVERAGE",
-    "uncoveredTopics": [
-      "MS-Project hands-on software walkthroughs (proprietary Microsoft tool)"
+    "uncoveredUnits": [
+      "Unit 4: Cloud Security & Federated Identity",
+      "Unit 5: Serverless Architecture & Edge Computing"
     ],
-    "recommendedChanges": "Add NPTEL 106105218 full course portal and IIT KGP/Roorkee videos; restore 8 official reference books."
+    "recommendedSearchQueries": [
+      "Knowledge Gate Cloud Computing Security",
+      "NPTEL Cloud Computing Cloud Security Architecture"
+    ]
   },
   {
-    "programmeId": "PHD-009",
-    "programmeName": "Ph.D. in Computer Science & Engineering",
-    "semester": 1,
-    "subjectCode": "PhDCS 104",
-    "subjectName": "Networking Protocols",
-    "coverageClassification": "HIGH COVERAGE",
-    "uncoveredTopics": [
-      "Legacy TCP/IP over ATM / ATMARP cell transport (historically obsolete; limited modern free lectures)"
-    ],
-    "recommendedChanges": "Add NPTEL Advanced Networks, Socket Programming lecture, and Beej's Guide; restore 5 reference books."
-  },
-  {
-    "programmeId": "PHD-009",
-    "programmeName": "Ph.D. in Computer Science & Engineering",
-    "semester": 1,
-    "subjectCode": "PhDCS 105",
-    "subjectName": "Real Time Systems",
-    "coverageClassification": "HIGH COVERAGE",
-    "uncoveredTopics": [
-      "Dedicated video lecture on two-level integrated scheduling for flexible constraints"
-    ],
-    "recommendedChanges": "Add IIT Kharagpur RTOS videos and CMU/Yale PDFs; fix 'Peremption' -> 'Preemption' typo."
-  },
-  {
-    "programmeId": "BTECH-CSE",
-    "programmeName": "B.Tech in Computer Science & Engineering",
-    "semester": 3,
     "subjectCode": "BCS-303",
     "subjectName": "Digital Electronics",
-    "coverageClassification": "HIGH COVERAGE",
-    "uncoveredTopics": [
-      "Dedicated open-access Digital Electronics PDF textbook (Morris Mano is commercial)"
+    "programme": "BTECH-CSE",
+    "semester": 3,
+    "uncoveredUnits": [
+      "Unit 4: Sequential Logic & State Machines",
+      "Unit 5: Logic Families & Memory Organization"
     ],
-    "recommendedChanges": "ADD Neso Academy Digital Electronics playlist; reuse across BCSI302 and DIP-CSE DCS301."
+    "recommendedSearchQueries": [
+      "Neso Academy Digital Electronics Sequential Circuits",
+      "Gate Smashers Digital Logic State Diagrams"
+    ]
   },
   {
-    "programmeId": "BTECH-CSE",
-    "programmeName": "B.Tech in Computer Science & Engineering",
+    "subjectCode": "BCSAI 405",
+    "subjectName": "AI and Intelligent Agents",
+    "programme": "BTECH-CSE-AI",
     "semester": 4,
-    "subjectCode": "BCS-401",
-    "subjectName": "Computer Organization & Architecture",
-    "coverageClassification": "HIGH COVERAGE",
-    "uncoveredTopics": [
-      "Open-access undergraduate COA textbook PDF"
+    "uncoveredUnits": [
+      "Unit 4: Adversarial Search & Game Playing",
+      "Unit 5: Knowledge Representation & Ontologies"
     ],
-    "recommendedChanges": "ADD Neso Academy COA playlist; reuse for DIP-CSE DCS403."
+    "recommendedSearchQueries": [
+      "Knowledge Gate Artificial Intelligence Minimax Alpha Beta Pruning",
+      "Gate Smashers AI First Order Logic"
+    ]
   }
 ]

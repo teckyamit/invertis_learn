@@ -155,10 +155,10 @@ export function ProgrammeDirectory({ initialProgrammes, departments }: Programme
     return (
       <div
         key={prog.id}
-        className={`bg-white rounded-xl border transition flex flex-col justify-between overflow-hidden shadow-sm ${
+        className={`bg-white dark:bg-slate-800 rounded-xl border transition flex flex-col justify-between overflow-hidden shadow-sm ${
           isEng
-            ? "border-slate-200 hover:border-blue-300 hover:shadow-md"
-            : "border-slate-200/80 bg-slate-50/40"
+            ? "border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-600 hover:shadow-md"
+            : "border-slate-200/80 dark:border-slate-700/80 bg-slate-50/40 dark:bg-slate-900/40"
         }`}
       >
         <div className="p-5">
@@ -167,19 +167,19 @@ export function ProgrammeDirectory({ initialProgrammes, departments }: Programme
             <span
               className={`text-[10px] font-extrabold uppercase px-2 py-0.5 rounded tracking-wider ${
                 prog.category === "UNDERGRADUATE"
-                  ? "bg-blue-50 text-blue-700 border border-blue-200"
+                  ? "bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/70"
                   : prog.category === "POSTGRADUATE"
-                  ? "bg-indigo-50 text-indigo-700 border border-indigo-200"
+                  ? "bg-indigo-50 dark:bg-indigo-950/55 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/70"
                   : prog.category === "DIPLOMA"
-                  ? "bg-amber-50 text-amber-700 border border-amber-200"
-                  : "bg-purple-50 text-purple-700 border border-purple-200"
+                  ? "bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70"
+                  : "bg-purple-50 dark:bg-purple-950/55 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/70"
               }`}
             >
               {prog.category}
             </span>
 
             {supportsLateral && (
-              <span className="text-[10px] font-bold bg-purple-50 text-purple-700 border border-purple-200 px-2 py-0.5 rounded">
+              <span className="text-[10px] font-bold bg-purple-50 dark:bg-purple-950/55 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/70 px-2 py-0.5 rounded">
                 Lateral Entry Available
               </span>
             )}
@@ -187,26 +187,26 @@ export function ProgrammeDirectory({ initialProgrammes, departments }: Programme
             {/* Availability Badge */}
             {isEng ? (
               prog.hasOfficialSyllabus ? (
-                <span className="text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded flex items-center space-x-1">
-                  <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                <span className="text-[10px] font-bold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 px-2 py-0.5 rounded flex items-center space-x-1">
+                  <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-emerald-400" />
                   <span>Syllabus Active</span>
                 </span>
               ) : (
-                <span className="text-[10px] font-medium bg-blue-50 text-blue-700 border border-blue-200 px-2 py-0.5 rounded">
+                <span className="text-[10px] font-medium bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/70 px-2 py-0.5 rounded">
                   Engineering Branch
                 </span>
               )
             ) : (
-              <span className="text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200 px-2 py-0.5 rounded flex items-center space-x-1">
-                <Clock className="w-3 h-3 text-amber-600" />
+              <span className="text-[10px] font-bold bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70 px-2 py-0.5 rounded flex items-center space-x-1">
+                <Clock className="w-3 h-3 text-amber-600 dark:text-amber-400" />
                 <span>Coming Soon</span>
               </span>
             )}
           </div>
 
           {/* Code and Duration */}
-          <div className="flex items-center space-x-2 text-xs text-slate-500 mb-2">
-            <span className="font-mono font-bold text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded">
+          <div className="flex items-center space-x-2 text-xs text-slate-500 dark:text-slate-400 mb-2">
+            <span className="font-mono font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-700/70 px-1.5 py-0.5 rounded">
               {prog.code}
             </span>
             <span>•</span>
@@ -221,18 +221,18 @@ export function ProgrammeDirectory({ initialProgrammes, departments }: Programme
           </div>
 
           {/* Programme Name */}
-          <h3 className="text-base font-bold text-slate-900 leading-snug mb-2">
+          <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 leading-snug mb-2">
             {isEng ? (
               <Link
                 href={prog.hasOfficialSyllabus ? `/syllabus/${prog.code}` : `/programmes/${prog.code}`}
-                className="hover:text-blue-600 transition"
+                className="hover:text-blue-600 dark:hover:text-blue-400 transition"
               >
                 {prog.name}
               </Link>
             ) : (
               <button
                 onClick={() => setComingSoonModalProgramme(prog)}
-                className="text-left font-bold hover:text-amber-800 transition"
+                className="text-left font-bold hover:text-amber-800 dark:hover:text-amber-200 transition"
               >
                 {prog.name}
               </button>
@@ -240,17 +240,17 @@ export function ProgrammeDirectory({ initialProgrammes, departments }: Programme
           </h3>
 
           {/* Department */}
-          <div className="flex items-center space-x-1.5 text-xs text-slate-600 mb-3">
+          <div className="flex items-center space-x-1.5 text-xs text-slate-600 dark:text-slate-300 mb-3">
             <Building2 className="w-3.5 h-3.5 text-slate-400 flex-shrink-0" />
             <span className="truncate">{prog.department.name}</span>
           </div>
 
           {/* Dual Curriculum Stats */}
           {regularSubjectCount > 0 && (
-            <div className="bg-blue-50/70 border border-blue-100 rounded-lg p-2.5 text-xs text-blue-900 space-y-1 mb-3">
+            <div className="bg-blue-50/70 dark:bg-blue-950/50 border border-blue-100 dark:border-blue-900/70 rounded-lg p-2.5 text-xs text-blue-900 dark:text-blue-200 space-y-1 mb-3">
               <div className="font-semibold flex items-center justify-between">
                 <span>Curriculum Active:</span>
-                <span className="font-mono font-bold text-blue-700">
+                <span className="font-mono font-bold text-blue-700 dark:text-blue-300">
                   {supportsLateral && lateralSubjectCount > 0
                     ? `Regular: ${regularSubjectCount} • Lateral: ${lateralSubjectCount}`
                     : `${regularSubjectCount} Verified Subjects`}
@@ -262,12 +262,12 @@ export function ProgrammeDirectory({ initialProgrammes, departments }: Programme
           {/* Focus Specializations */}
           {specsList.length > 0 && (
             <div className="mb-3">
-              <div className="text-[11px] font-semibold text-slate-500 mb-1">Focus Tracks:</div>
+              <div className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mb-1">Focus Tracks:</div>
               <div className="flex flex-wrap gap-1">
                 {specsList.slice(0, 3).map((spec, idx) => (
                   <span
                     key={idx}
-                    className="text-[10px] bg-slate-50 text-slate-700 border border-slate-200 px-2 py-0.5 rounded"
+                    className="text-[10px] bg-slate-50 dark:bg-slate-900 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 px-2 py-0.5 rounded"
                   >
                     {spec}
                   </span>
@@ -283,7 +283,7 @@ export function ProgrammeDirectory({ initialProgrammes, departments }: Programme
         </div>
 
         {/* Card Footer Actions */}
-        <div className="px-5 py-3 bg-slate-50 border-t border-slate-100 flex items-center justify-between gap-2">
+        <div className="px-5 py-3 bg-slate-50 dark:bg-slate-900 border-t border-slate-100 dark:border-slate-700/80 flex items-center justify-between gap-2">
           {isEng ? (
             prog.hasOfficialSyllabus ? (
               <>
@@ -296,7 +296,7 @@ export function ProgrammeDirectory({ initialProgrammes, departments }: Programme
                 </Link>
                 <Link
                   href={`/programmes/${prog.code}`}
-                  className="text-xs font-semibold text-slate-600 hover:text-blue-600"
+                  className="text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400"
                 >
                   Details
                 </Link>
@@ -305,7 +305,7 @@ export function ProgrammeDirectory({ initialProgrammes, departments }: Programme
               <>
                 <Link
                   href={`/programmes/${prog.code}`}
-                  className="text-xs font-semibold text-slate-700 hover:text-blue-600 flex items-center space-x-1"
+                  className="text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 flex items-center space-x-1"
                 >
                   <span>View Branch Details</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -319,9 +319,9 @@ export function ProgrammeDirectory({ initialProgrammes, departments }: Programme
             <>
               <button
                 onClick={() => setComingSoonModalProgramme(prog)}
-                className="inline-flex items-center space-x-1 text-xs font-semibold text-amber-800 hover:text-amber-900 bg-amber-50 hover:bg-amber-100 px-2.5 py-1.5 rounded-lg border border-amber-200 transition"
+                className="inline-flex items-center space-x-1 text-xs font-semibold text-amber-800 dark:text-amber-300 hover:text-amber-900 dark:hover:text-amber-200 bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 dark:hover:bg-amber-900/60 px-2.5 py-1.5 rounded-lg border border-amber-200 dark:border-amber-800/70 transition"
               >
-                <Clock className="w-3.5 h-3.5 text-amber-600" />
+                <Clock className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                 <span>Coming Soon Info</span>
               </button>
               {prog.officialSourceUrl && (
@@ -329,7 +329,7 @@ export function ProgrammeDirectory({ initialProgrammes, departments }: Programme
                   href={prog.officialSourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-[11px] text-slate-500 hover:text-blue-600 inline-flex items-center space-x-0.5"
+                  className="text-[11px] text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 inline-flex items-center space-x-0.5"
                 >
                   <span>University Portal</span>
                   <ExternalLink className="w-3 h-3 ml-0.5" />
@@ -341,11 +341,11 @@ export function ProgrammeDirectory({ initialProgrammes, departments }: Programme
 
         {/* Quick Lateral Entry Link if supported */}
         {supportsLateral && (
-          <div className="px-5 py-2.5 bg-purple-50/50 border-t border-purple-100 flex items-center justify-between text-[11px]">
-            <span className="text-purple-900 font-medium">Looking for Lateral Entry?</span>
+          <div className="px-5 py-2.5 bg-purple-50/50 dark:bg-purple-950/35 border-t border-purple-100 dark:border-purple-900/70 flex items-center justify-between text-[11px]">
+            <span className="text-purple-900 dark:text-purple-200 font-medium">Looking for Lateral Entry?</span>
             <Link
               href={prog.hasOfficialSyllabus ? `/syllabus/${prog.code}?entry=lateral` : `/programmes/${prog.code}?entry=lateral`}
-              className="font-bold text-purple-700 hover:text-purple-900 hover:underline flex items-center gap-0.5"
+              className="font-bold text-purple-700 dark:text-purple-300 hover:text-purple-900 dark:hover:text-purple-200 hover:underline flex items-center gap-0.5"
             >
               <span>Lateral Entry (Sem {getLateralSemesterRangeRoman(prog.code)})</span>
               <ArrowRight className="w-3 h-3" />
@@ -359,7 +359,7 @@ export function ProgrammeDirectory({ initialProgrammes, departments }: Programme
   return (
     <div className="space-y-6">
       {/* Filter and Search Bar */}
-      <div className="bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+      <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4 sm:p-5 shadow-sm space-y-4">
         {/* Search Input & Engineering Toggle */}
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
           <div className="relative flex-1">
@@ -369,7 +369,7 @@ export function ProgrammeDirectory({ initialProgrammes, departments }: Programme
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search programmes across all faculties (e.g., Computer Science, Law, MBA, B.Pharm)..."
-              className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              className="w-full pl-9 pr-3 py-2 text-xs rounded-lg border border-slate-300 dark:border-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
             />
           </div>
 
@@ -379,7 +379,7 @@ export function ProgrammeDirectory({ initialProgrammes, departments }: Programme
               className={`px-3 py-2 rounded-lg text-xs font-bold transition flex items-center space-x-1.5 shrink-0 ${
                 onlyEngineering
                   ? "bg-blue-600 text-white shadow-sm"
-                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  : "bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600"
               }`}
             >
               <Wrench className="w-3.5 h-3.5" />
@@ -390,9 +390,9 @@ export function ProgrammeDirectory({ initialProgrammes, departments }: Programme
         </div>
 
         {/* Category Filter Pills & Department Selector */}
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-3 border-t border-slate-100">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-3 border-t border-slate-100 dark:border-slate-700/80">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mr-1">
+            <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider mr-1">
               Level:
             </span>
             {(["ALL", "DIPLOMA", "UNDERGRADUATE", "POSTGRADUATE", "DOCTORAL"] as const).map((cat) => (
@@ -401,8 +401,8 @@ export function ProgrammeDirectory({ initialProgrammes, departments }: Programme
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-2.5 py-1 rounded text-xs font-semibold transition ${
                   selectedCategory === cat
-                    ? "bg-brand-900 text-white"
-                    : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                    ? "bg-brand-900 dark:bg-blue-600 text-white"
+                    : "bg-slate-100 dark:bg-slate-700/70 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600"
                 }`}
               >
                 {cat === "ALL" 
@@ -421,14 +421,14 @@ export function ProgrammeDirectory({ initialProgrammes, departments }: Programme
 
           {/* Department Dropdown */}
           <div className="flex flex-col sm:flex-row sm:items-center gap-1.5 sm:space-x-2 w-full sm:w-auto">
-            <label htmlFor="dept-select" className="text-xs font-semibold text-slate-600 shrink-0">
+            <label htmlFor="dept-select" className="text-xs font-semibold text-slate-600 dark:text-slate-300 shrink-0">
               Department:
             </label>
             <select
               id="dept-select"
               value={selectedDeptCode}
               onChange={(e) => setSelectedDeptCode(e.target.value)}
-              className="text-xs rounded-lg border border-slate-300 py-1.5 px-2 bg-white text-slate-700 focus:outline-none focus:ring-1 focus:ring-blue-500 w-full sm:w-auto sm:max-w-[240px]"
+              className="text-xs rounded-lg border border-slate-300 dark:border-slate-600 py-1.5 px-2 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 focus:outline-none focus:ring-1 focus:ring-blue-500 w-full sm:w-auto sm:max-w-[240px]"
             >
               <option value="ALL">All Departments (9)</option>
               {departments.map((d) => (
@@ -442,10 +442,10 @@ export function ProgrammeDirectory({ initialProgrammes, departments }: Programme
       </div>
 
       {/* Results Header */}
-      <div className="flex items-center justify-between text-xs text-slate-500 px-1">
+      <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1">
         <div>
-          Showing <span className="font-bold text-slate-800">{filteredProgrammes.length}</span> of{" "}
-          <span className="font-bold text-slate-800">{initialProgrammes.length}</span> university programmes
+          Showing <span className="font-bold text-slate-800 dark:text-slate-100">{filteredProgrammes.length}</span> of{" "}
+          <span className="font-bold text-slate-800 dark:text-slate-100">{initialProgrammes.length}</span> university programmes
         </div>
         {(searchQuery || selectedCategory !== "ALL" || selectedDeptCode !== "ALL" || onlyEngineering) && (
           <button
@@ -455,7 +455,7 @@ export function ProgrammeDirectory({ initialProgrammes, departments }: Programme
               setSelectedDeptCode("ALL");
               setOnlyEngineering(false);
             }}
-            className="text-blue-600 hover:text-blue-800 font-semibold"
+            className="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-200 font-semibold"
           >
             Reset all filters
           </button>
@@ -464,10 +464,10 @@ export function ProgrammeDirectory({ initialProgrammes, departments }: Programme
 
       {/* Programme Listing Sections (Separated into 4 Academic Levels) */}
       {filteredProgrammes.length === 0 ? (
-        <div className="bg-white rounded-xl border border-slate-200 p-12 text-center">
+        <div className="bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-12 text-center">
           <GraduationCap className="w-10 h-10 text-slate-300 mx-auto mb-2" />
-          <h3 className="text-sm font-bold text-slate-700">No matching programmes found</h3>
-          <p className="text-xs text-slate-500 mt-1">Try clearing your filters or adjusting your search query.</p>
+          <h3 className="text-sm font-bold text-slate-700 dark:text-slate-200">No matching programmes found</h3>
+          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Try clearing your filters or adjusting your search query.</p>
         </div>
       ) : selectedCategory === "ALL" && !searchQuery.trim() ? (
         <div className="space-y-10">
@@ -475,18 +475,18 @@ export function ProgrammeDirectory({ initialProgrammes, departments }: Programme
             if (section.programmes.length === 0) return null;
             return (
               <section key={section.level} className="space-y-4">
-                <div className={`p-4 sm:p-5 rounded-xl bg-white border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${section.meta.headerBorderClass}`}>
+                <div className={`p-4 sm:p-5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${section.meta.headerBorderClass}`}>
                   <div>
                     <div className="flex items-center space-x-2.5">
-                      <span className="text-xs font-mono font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded">
+                      <span className="text-xs font-mono font-bold text-slate-400 bg-slate-100 dark:bg-slate-700/70 px-2 py-0.5 rounded">
                         0{section.meta.priority}
                       </span>
-                      <h2 className="text-lg font-bold text-slate-900">{section.meta.title}</h2>
+                      <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">{section.meta.title}</h2>
                       <span className={`text-[10px] font-bold px-2.5 py-0.5 rounded-full border ${section.meta.badgeClass}`}>
                         {section.programmes.length} {section.programmes.length === 1 ? "Program" : "Programs"}
                       </span>
                     </div>
-                    <p className="text-xs text-slate-500 mt-1 sm:ml-9">{section.meta.description}</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 sm:ml-9">{section.meta.description}</p>
                   </div>
                 </div>
 
@@ -506,59 +506,59 @@ export function ProgrammeDirectory({ initialProgrammes, departments }: Programme
       {/* "Coming Soon" Information Modal for Non-Engineering Programmes */}
       {comingSoonModalProgramme && (
         <Modal label="Programme information" onClose={() => setComingSoonModalProgramme(null)}>
-          <div className="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 sm:p-7 shadow-2xl border border-slate-200 space-y-5 relative">
+          <div className="bg-white dark:bg-slate-800 rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-5 sm:p-7 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-5 relative">
             <button
               onClick={() => setComingSoonModalProgramme(null)}
-              className="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition"
+              className="absolute top-4 right-4 p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition"
               aria-label="Close modal"
             >
               <X className="w-5 h-5" />
             </button>
 
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-200">
+              <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 flex items-center justify-center border border-amber-200 dark:border-amber-800/70">
                 <Clock className="w-5 h-5" />
               </div>
               <div>
-                <span className="text-[10px] font-bold text-amber-800 bg-amber-100 px-2 py-0.5 rounded uppercase">
+                <span className="text-[10px] font-bold text-amber-800 dark:text-amber-300 bg-amber-100 dark:bg-amber-900/50 px-2 py-0.5 rounded uppercase">
                   Coming Soon • Next Academic Phase
                 </span>
-                <h3 className="text-base font-bold text-slate-900 mt-0.5">
+                <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 mt-0.5">
                   {comingSoonModalProgramme.name}
                 </h3>
               </div>
             </div>
 
-            <div className="bg-slate-50 rounded-xl p-4 border border-slate-200 text-xs text-slate-600 space-y-2">
+            <div className="bg-slate-50 dark:bg-slate-900 rounded-xl p-4 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="font-semibold text-slate-700">Course Code:</span>
-                <span className="font-mono font-bold text-slate-900">{comingSoonModalProgramme.code}</span>
+                <span className="font-semibold text-slate-700 dark:text-slate-200">Course Code:</span>
+                <span className="font-mono font-bold text-slate-900 dark:text-slate-100">{comingSoonModalProgramme.code}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="font-semibold text-slate-700">Department:</span>
-                <span className="text-slate-900">{comingSoonModalProgramme.department.name}</span>
+                <span className="font-semibold text-slate-700 dark:text-slate-200">Department:</span>
+                <span className="text-slate-900 dark:text-slate-100">{comingSoonModalProgramme.department.name}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="font-semibold text-slate-700">Programme Duration:</span>
-                <span className="text-slate-900">{comingSoonModalProgramme.durationYears} Years</span>
+                <span className="font-semibold text-slate-700 dark:text-slate-200">Programme Duration:</span>
+                <span className="text-slate-900 dark:text-slate-100">{comingSoonModalProgramme.durationYears} Years</span>
               </div>
               {comingSoonModalProgramme.eligibility && (
-                <div className="pt-2 border-t border-slate-200">
-                  <span className="font-semibold text-slate-700">Eligibility:</span>{" "}
+                <div className="pt-2 border-t border-slate-200 dark:border-slate-700">
+                  <span className="font-semibold text-slate-700 dark:text-slate-200">Eligibility:</span>{" "}
                   <span>{comingSoonModalProgramme.eligibility}</span>
                 </div>
               )}
             </div>
 
-            <div className="bg-blue-50/70 rounded-xl p-4 border border-blue-100 text-xs text-blue-900 space-y-1.5">
+            <div className="bg-blue-50/70 dark:bg-blue-950/50 rounded-xl p-4 border border-blue-100 dark:border-blue-900/70 text-xs text-blue-900 dark:text-blue-200 space-y-1.5">
               <div className="font-bold flex items-center space-x-1.5">
-                <Info className="w-4 h-4 text-blue-600 shrink-0" />
+                <Info className="w-4 h-4 text-blue-600 dark:text-blue-400 shrink-0" />
                 <span>Current Release Scope Notice</span>
               </div>
               <p className="leading-relaxed">
                 For the current release, all <strong>Engineering programmes (B.Tech, M.Tech, and Diploma)</strong> are fully active with isolated syllabi, past exam papers, lecture notes, and lab manuals.
               </p>
-              <p className="leading-relaxed text-blue-800">
+              <p className="leading-relaxed text-blue-800 dark:text-blue-300">
                 Course schemes for {comingSoonModalProgramme.department.name} are currently undergoing official syllabus ingestion to preserve strict academic accuracy without empty pages.
               </p>
             </div>
@@ -578,7 +578,7 @@ export function ProgrammeDirectory({ initialProgrammes, departments }: Programme
                   href={comingSoonModalProgramme.officialSourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full sm:w-auto inline-flex items-center justify-center space-x-1 px-4 py-2 text-xs font-semibold text-slate-700 hover:text-slate-900 border border-slate-300 rounded-lg hover:bg-slate-50 transition"
+                  className="w-full sm:w-auto inline-flex items-center justify-center space-x-1 px-4 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:text-slate-900 dark:hover:text-white border border-slate-300 dark:border-slate-600 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700/70 transition"
                 >
                   <span>Official University Page</span>
                   <ExternalLink className="w-3 h-3 ml-0.5" />

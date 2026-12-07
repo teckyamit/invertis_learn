@@ -63,7 +63,7 @@ export function PhdHubClient({ initialTab = "overview" }: { initialTab?: PhdTabI
       <PhdHubHeader />
 
       {/* Main Tab Bar Container with accessible horizontal scroll */}
-      <div className="sticky top-16 z-30 bg-slate-50/95 backdrop-blur-md py-2.5 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 border-y border-slate-200/80 shadow-2xs relative">
+      <div className="sticky top-16 z-30 bg-slate-50/95 dark:bg-slate-900/95 backdrop-blur-md py-2.5 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8 border-y border-slate-200/80 dark:border-slate-700/80 shadow-2xs relative">
         {/* Desktop / Mobile Scrollable Tabs with clear affordance */}
         <div 
           role="tablist" 
@@ -87,11 +87,11 @@ export function PhdHubClient({ initialTab = "overview" }: { initialTab?: PhdTabI
                 }}
                 className={`flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap cursor-pointer shrink-0 min-h-[36px] ${
                   isActive
-                    ? "bg-brand-navy text-white shadow-sm ring-1 ring-brand-navy/20"
-                    : "bg-white hover:bg-slate-100 text-slate-700 border border-slate-200/90"
+                    ? "bg-brand-navy dark:bg-blue-600 text-white shadow-sm ring-1 ring-brand-navy/20"
+                    : "bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border border-slate-200/90 dark:border-slate-700/90"
                 }`}
               >
-                <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? "text-amber-400" : "text-slate-500"}`} />
+                <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? "text-amber-400" : "text-slate-500 dark:text-slate-400"}`} />
                 <span className="hidden md:inline">{tab.label}</span>
                 <span className="md:hidden">{tab.shortLabel}</span>
               </button>

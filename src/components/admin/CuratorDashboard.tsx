@@ -467,7 +467,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
   const getCategoryBadge = (res: Resource) => {
     if (res.category.code === "PYQ") {
       return (
-        <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200 flex items-center space-x-1">
+        <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/70 flex items-center space-x-1">
           <FileQuestion className="h-3 w-3" />
           <span>Question Paper</span>
         </span>
@@ -475,7 +475,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
     }
     if (res.category.code === "NOTES") {
       return (
-        <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center space-x-1">
+        <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 flex items-center space-x-1">
           <BookOpen className="h-3 w-3" />
           <span>Study Notes</span>
         </span>
@@ -484,7 +484,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
     if (res.category.code === "LAB_MANUAL") {
       if (res.resourceType === "VIVA_QUESTIONS") {
         return (
-          <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-purple-50 text-purple-700 border border-purple-200 flex items-center space-x-1">
+          <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-purple-50 dark:bg-purple-950/55 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/70 flex items-center space-x-1">
             <HelpCircle className="h-3 w-3" />
             <span>Viva Questions</span>
           </span>
@@ -492,7 +492,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
       }
       if (res.resourceType === "PRACTICAL_FILE") {
         return (
-          <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 flex items-center space-x-1">
+          <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-50 dark:bg-indigo-950/55 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/70 flex items-center space-x-1">
             <FlaskConical className="h-3 w-3" />
             <span>Practical File</span>
           </span>
@@ -500,41 +500,41 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
       }
       if (res.resourceType === "LAB_NOTES") {
         return (
-          <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-teal-50 text-teal-700 border border-teal-200 flex items-center space-x-1">
+          <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-teal-50 dark:bg-teal-950/50 text-teal-700 dark:text-teal-300 border border-teal-200 dark:border-teal-800/70 flex items-center space-x-1">
             <FileText className="h-3 w-3" />
             <span>Lab Notes</span>
           </span>
         );
       }
       return (
-        <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 flex items-center space-x-1">
+        <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-indigo-50 dark:bg-indigo-950/55 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/70 flex items-center space-x-1">
           <FlaskConical className="h-3 w-3" />
           <span>Lab Manual</span>
         </span>
       );
     }
     return (
-      <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 text-slate-700 border border-slate-200">
+      <span className="px-2 py-0.5 rounded-md text-[11px] font-bold bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700">
         {res.category.code}
       </span>
     );
   };
 
-  const field = "w-full border border-slate-300 rounded-xl p-2.5 mt-1 text-slate-900 bg-white text-xs focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-100 transition";
+  const field = "w-full border border-slate-300 dark:border-slate-600 rounded-xl p-2.5 mt-1 text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-800 text-xs focus:border-blue-600 dark:focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-100 dark:focus:ring-blue-900/50 transition";
 
   return (
     <div className="site-container py-8 sm:py-12 space-y-6">
       {/* Top Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-slate-200">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-700">
         <div>
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-50 text-blue-800 text-xs font-semibold uppercase tracking-wider mb-2 border border-blue-200">
-            <ShieldCheck className="h-3.5 w-3.5 text-blue-600" />
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 text-xs font-semibold uppercase tracking-wider mb-2 border border-blue-200 dark:border-blue-800/70">
+            <ShieldCheck className="h-3.5 w-3.5 text-blue-600 dark:text-blue-400" />
             <span>Academic Curator Portal</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-bold font-heading text-slate-900">
+          <h1 className="text-2xl sm:text-3xl font-bold font-heading text-slate-900 dark:text-slate-100">
             Unified Resource Moderation Dashboard
           </h1>
-          <p className="text-sm text-slate-600 mt-1">
+          <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
             Review, verify, edit, and publish student & faculty contributions across Question Papers, Study Notes, and Practical Materials.
           </p>
         </div>
@@ -544,7 +544,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
             <button
               onClick={() => activePortalTab === "moderation" ? void load() : activePortalTab === "requests" ? void loadRequests() : undefined}
               disabled={busy || requestsLoading}
-              className="inline-flex items-center space-x-1.5 px-3 py-2 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-300 rounded-xl shadow-xs transition cursor-pointer"
+              className="inline-flex items-center space-x-1.5 px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700/70 border border-slate-300 dark:border-slate-600 rounded-xl shadow-xs transition cursor-pointer"
             >
               <RefreshCw className={`h-3.5 w-3.5 ${busy || requestsLoading ? "animate-spin" : ""}`} />
               <span>Refresh</span>
@@ -557,7 +557,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
                   setResources([]);
                 }
               }}
-              className="inline-flex items-center space-x-1.5 px-3.5 py-2 text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl transition"
+              className="inline-flex items-center space-x-1.5 px-3.5 py-2 text-xs font-semibold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/55 hover:bg-rose-100 dark:hover:bg-rose-900/60 border border-rose-200 dark:border-rose-800/70 rounded-xl transition"
             >
               <LogOut className="h-3.5 w-3.5" />
               <span>Sign out</span>
@@ -568,38 +568,38 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
 
       {/* Notifications */}
       {message && (
-        <div role="status" className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs flex items-start space-x-2.5">
-          <CheckCircle2 className="h-5 w-5 text-emerald-600 shrink-0 mt-0.5" />
+        <div role="status" className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 text-emerald-900 dark:text-emerald-200 text-xs flex items-start space-x-2.5">
+          <CheckCircle2 className="h-5 w-5 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
           <span className="font-medium">{message}</span>
         </div>
       )}
       {errorMessage && (
-        <div role="alert" className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-xs flex items-start space-x-2.5">
-          <AlertTriangle className="h-5 w-5 text-rose-600 shrink-0 mt-0.5" />
+        <div role="alert" className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/55 border border-rose-200 dark:border-rose-800/70 text-rose-900 dark:text-rose-200 text-xs flex items-start space-x-2.5">
+          <AlertTriangle className="h-5 w-5 text-rose-600 dark:text-rose-400 shrink-0 mt-0.5" />
           <span className="font-medium">{errorMessage}</span>
         </div>
       )}
 
       {/* Sign-in Form */}
       {!signedIn ? (
-        <div className="max-w-md mx-auto my-12 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
+        <div className="max-w-md mx-auto my-12 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
           <div className="text-center space-y-1.5">
-            <div className="mx-auto w-12 h-12 bg-blue-50 text-blue-700 rounded-xl flex items-center justify-center mb-2">
+            <div className="mx-auto w-12 h-12 bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 rounded-xl flex items-center justify-center mb-2">
               <ShieldCheck className="h-6 w-6" />
             </div>
-            <h2 className="text-xl font-bold text-slate-900">Curator Authentication</h2>
-            <p className="text-xs text-slate-500">Enter your secure curator key to review and publish submissions.</p>
+            <h2 className="text-xl font-bold text-slate-900 dark:text-slate-100">Curator Authentication</h2>
+            <p className="text-xs text-slate-500 dark:text-slate-400">Enter your secure curator key to review and publish submissions.</p>
           </div>
 
           {!configured && (
-            <div role="status" className="p-3 bg-amber-50 border border-amber-200 rounded-xl text-xs text-amber-900">
+            <div role="status" className="p-3 bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 rounded-xl text-xs text-amber-900 dark:text-amber-200">
               Curator access is disabled until the operator configures a secure access key.
             </div>
           )}
 
           <form onSubmit={login} className="space-y-4">
             <div>
-              <label htmlFor={accessKeyInputId} className="block text-xs font-semibold text-slate-700">
+              <label htmlFor={accessKeyInputId} className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
                 Curator access key
               </label>
               <input
@@ -616,7 +616,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
             <button
               type="submit"
               disabled={busy || !configured}
-              className="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl shadow-xs transition disabled:opacity-50 text-xs"
+              className="w-full bg-slate-900 dark:bg-blue-600 hover:bg-slate-800 dark:hover:bg-blue-500 text-white font-bold py-2.5 rounded-xl shadow-xs transition disabled:opacity-50 text-xs"
             >
               {busy ? "Signing in…" : "Sign in to Curator Dashboard"}
             </button>
@@ -626,20 +626,20 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
         /* Curator Dashboard Main View */
         <div className="space-y-6">
           {/* Master Portal View Tabs */}
-          <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 pb-3">
+          <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 dark:border-slate-700 pb-3">
             <button
               type="button"
               onClick={() => setActivePortalTab("moderation")}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center space-x-2 cursor-pointer ${
                 activePortalTab === "moderation"
-                  ? "bg-slate-900 text-white shadow-xs"
-                  : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
+                  ? "bg-slate-900 dark:bg-blue-600 text-white shadow-xs"
+                  : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700"
               }`}
             >
               <FileCheck className="h-4 w-4" />
               <span>Resource Submissions Moderation</span>
               {counts.pending > 0 && (
-                <span className="px-2 py-0.5 rounded-full text-[10px] bg-amber-400 text-slate-900 font-extrabold">
+                <span className="px-2 py-0.5 rounded-full text-[10px] bg-amber-400 text-slate-900 dark:text-slate-100 font-extrabold">
                   {counts.pending}
                 </span>
               )}
@@ -653,8 +653,8 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
               }}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center space-x-2 cursor-pointer ${
                 activePortalTab === "requests"
-                  ? "bg-slate-900 text-white shadow-xs"
-                  : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
+                  ? "bg-slate-900 dark:bg-blue-600 text-white shadow-xs"
+                  : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700"
               }`}
             >
               <HelpCircle className="h-4 w-4 text-blue-500" />
@@ -671,8 +671,8 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
               onClick={() => setActivePortalTab("academic_resources")}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center space-x-2 cursor-pointer ${
                 activePortalTab === "academic_resources"
-                  ? "bg-slate-900 text-white shadow-xs"
-                  : "bg-white text-slate-600 hover:bg-slate-100 border border-slate-200"
+                  ? "bg-slate-900 dark:bg-blue-600 text-white shadow-xs"
+                  : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700"
               }`}
             >
               <Globe className="h-4 w-4 text-emerald-500" />
@@ -686,7 +686,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
           {activePortalTab === "moderation" ? (
             <>
               {/* Controls Bar: Status Filters, Category Filters & Search */}
-              <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-xs space-y-4">
+              <div className="bg-white dark:bg-slate-800 p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xs space-y-4">
             {/* Row 1: Status Tabs + Search */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex items-center space-x-1.5 overflow-x-auto pb-1 md:pb-0">
@@ -694,13 +694,13 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
                   onClick={() => { setFilter("pending"); setPage(1); }}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center space-x-1.5 ${
                     filter === "pending"
-                      ? "bg-amber-100 text-amber-900 border border-amber-200"
-                      : "text-slate-600 hover:bg-slate-100"
+                      ? "bg-amber-100 dark:bg-amber-900/50 text-amber-900 dark:text-amber-200 border border-amber-200 dark:border-amber-800/70"
+                      : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"
                   }`}
                 >
                   <span>Pending Review</span>
                   {counts.pending > 0 && (
-                    <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-200 text-amber-900 font-extrabold">
+                    <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-amber-200 dark:bg-amber-900/60 text-amber-900 dark:text-amber-200 font-extrabold">
                       {counts.pending}
                     </span>
                   )}
@@ -710,13 +710,13 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
                   onClick={() => { setFilter("approved"); setPage(1); }}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center space-x-1.5 ${
                     filter === "approved"
-                      ? "bg-emerald-100 text-emerald-900 border border-emerald-200"
-                      : "text-slate-600 hover:bg-slate-100"
+                      ? "bg-emerald-100 dark:bg-emerald-900/50 text-emerald-900 dark:text-emerald-200 border border-emerald-200 dark:border-emerald-800/70"
+                      : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"
                   }`}
                 >
                   <span>Approved & Published</span>
                   {counts.approved > 0 && (
-                    <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-emerald-200 text-emerald-900 font-extrabold">
+                    <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-emerald-200 dark:bg-emerald-900/60 text-emerald-900 dark:text-emerald-200 font-extrabold">
                       {counts.approved}
                     </span>
                   )}
@@ -726,13 +726,13 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
                   onClick={() => { setFilter("rejected"); setPage(1); }}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition flex items-center space-x-1.5 ${
                     filter === "rejected"
-                      ? "bg-rose-100 text-rose-900 border border-rose-200"
-                      : "text-slate-600 hover:bg-slate-100"
+                      ? "bg-rose-100 dark:bg-rose-900/50 text-rose-900 dark:text-rose-200 border border-rose-200 dark:border-rose-800/70"
+                      : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"
                   }`}
                 >
                   <span>Rejected</span>
                   {counts.rejected > 0 && (
-                    <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-rose-200 text-rose-900 font-extrabold">
+                    <span className="px-1.5 py-0.2 rounded-full text-[10px] bg-rose-200 dark:bg-rose-900/60 text-rose-900 dark:text-rose-200 font-extrabold">
                       {counts.rejected}
                     </span>
                   )}
@@ -742,8 +742,8 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
                   onClick={() => { setFilter("all"); setPage(1); }}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
                     filter === "all"
-                      ? "bg-slate-900 text-white"
-                      : "text-slate-600 hover:bg-slate-100"
+                      ? "bg-slate-900 dark:bg-blue-600 text-white"
+                      : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"
                   }`}
                 >
                   All ({counts.total})
@@ -758,14 +758,14 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
                   placeholder="Search code, title, contributor, file..."
                   value={searchQuery}
                   onChange={(e) => { setSearchQuery(e.target.value); setPage(1); }}
-                  className="w-full pl-9 pr-3.5 py-2 text-xs border border-slate-200 rounded-xl bg-slate-50 focus:bg-white focus:outline-none focus:border-blue-500 transition"
+                  className="w-full pl-9 pr-3.5 py-2 text-xs border border-slate-200 dark:border-slate-700 rounded-xl bg-slate-50 dark:bg-slate-900 focus:bg-white dark:focus:bg-slate-800 focus:outline-none focus:border-blue-500 transition"
                 />
               </div>
             </div>
 
             {/* Row 2: Category Filters */}
-            <div className="pt-3 border-t border-slate-100 flex flex-wrap items-center gap-1.5 text-xs">
-              <span className="font-semibold text-slate-500 uppercase tracking-wider mr-1 text-[11px] flex items-center">
+            <div className="pt-3 border-t border-slate-100 dark:border-slate-700/80 flex flex-wrap items-center gap-1.5 text-xs">
+              <span className="font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mr-1 text-[11px] flex items-center">
                 <Filter className="h-3 w-3 mr-1" /> Category:
               </span>
 
@@ -784,12 +784,12 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
                   className={`px-3 py-1 rounded-lg font-semibold transition flex items-center space-x-1.5 ${
                     categoryFilter === c.key
                       ? "bg-slate-800 text-white shadow-xs"
-                      : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                      : "bg-slate-100 dark:bg-slate-700/70 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-600"
                   }`}
                 >
                   <span>{c.label}</span>
                   <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono ${
-                    categoryFilter === c.key ? "bg-slate-700 text-white" : "bg-slate-200 text-slate-700"
+                    categoryFilter === c.key ? "bg-slate-700 text-white" : "bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200"
                   }`}>
                     {c.count}
                   </span>
@@ -799,7 +799,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
           </div>
 
           {/* Results Summary */}
-          <div className="flex items-center justify-between text-xs text-slate-500 px-1">
+          <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 px-1">
             <span>Showing {resources.length} of {total} resources</span>
             <span>Page {page}</span>
           </div>
@@ -815,7 +815,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
                 return (
                   <article
                     key={resource.id}
-                    className="bg-white border border-slate-200 hover:border-slate-300 rounded-2xl p-5 shadow-xs transition space-y-4"
+                    className="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 rounded-2xl p-5 shadow-xs transition space-y-4"
                   >
                     <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
                       {/* Left: Metadata */}
@@ -823,21 +823,21 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
                         <div className="flex flex-wrap items-center gap-2">
                           {/* Status Badge */}
                           {resource.isPublished ? (
-                            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70">
                               Published
                             </span>
                           ) : resource.provenanceStatus === "REJECTED" ? (
-                            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-800 border border-rose-200">
+                            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 dark:bg-rose-900/50 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70">
                               Rejected
                             </span>
                           ) : (
-                            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 text-amber-800 border border-amber-200">
+                            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70">
                               Pending Review
                             </span>
                           )}
 
                           {/* Classification Badge */}
-                          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">
+                          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200">
                             {provenanceLabel(resource.provenanceStatus)}
                           </span>
 
@@ -847,28 +847,28 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
                           {/* Theory subject practical anomaly warning badge */}
                           {resource.category.code === "LAB_MANUAL" && resource.isPracticalEligible === false && (
                             <span
-                              className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300 flex items-center space-x-1"
+                              className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 dark:bg-amber-900/50 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-700/80 flex items-center space-x-1"
                               title="This subject is theory-only with no practical syllabus. Please review and reclassify as Study Notes or reject."
                             >
-                              <AlertCircle className="h-3 w-3 text-amber-700" />
+                              <AlertCircle className="h-3 w-3 text-amber-700 dark:text-amber-300" />
                               <span>Theory Course: Review Eligibility</span>
                             </span>
                           )}
 
                           {resource.resourceType && (
-                            <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-100 text-slate-600">
+                            <span className="px-2 py-0.5 rounded text-[10px] font-mono bg-slate-100 dark:bg-slate-700/70 text-slate-600 dark:text-slate-300">
                               {resource.resourceType.replace(/_/g, " ")}
                             </span>
                           )}
 
                           {resource.unitNumber && (
-                            <span className="text-xs text-slate-600 font-semibold bg-slate-50 px-2 py-0.5 rounded border border-slate-200">
+                            <span className="text-xs text-slate-600 dark:text-slate-300 font-semibold bg-slate-50 dark:bg-slate-900 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700">
                               Unit/Exp {resource.unitNumber}
                             </span>
                           )}
 
                           {resource.academicYear && (
-                            <span className="text-xs text-slate-500 font-medium">
+                            <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">
                               Session: {resource.academicYear}
                             </span>
                           )}
@@ -876,17 +876,17 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
 
                         {/* Title & File Name */}
                         <div>
-                          <h2 className="text-base font-bold text-slate-900">
+                          <h2 className="text-base font-bold text-slate-900 dark:text-slate-100">
                             {resource.title}
                           </h2>
-                          <p className="text-xs text-slate-500 font-mono mt-0.5 truncate">
+                          <p className="text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5 truncate">
                             File: {resource.originalFileName} ({formatFileSize(resource.fileSizeBytes)})
                           </p>
                         </div>
 
                         {/* Academic Hierarchy */}
-                        <div className="flex flex-wrap items-center gap-y-1 gap-x-3 text-xs text-slate-600">
-                          <span className="font-semibold text-slate-800">
+                        <div className="flex flex-wrap items-center gap-y-1 gap-x-3 text-xs text-slate-600 dark:text-slate-300">
+                          <span className="font-semibold text-slate-800 dark:text-slate-100">
                             {resource.subject.code} · {resource.subject.name}
                           </span>
                           {progCode && (
@@ -911,7 +911,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
 
                         {/* Source Reference if given */}
                         {resource.sourceReference && (
-                          <p className="text-xs text-slate-500 italic">
+                          <p className="text-xs text-slate-500 dark:text-slate-400 italic">
                             Attribution / Source: {resource.sourceReference}
                           </p>
                         )}
@@ -928,8 +928,8 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
                         </div>
 
                         {resource.reviewNote && (
-                          <div className="p-2.5 bg-slate-50 rounded-lg text-xs text-slate-700 border border-slate-100">
-                            <span className="font-semibold text-slate-800">Curator Note:</span> {resource.reviewNote}
+                          <div className="p-2.5 bg-slate-50 dark:bg-slate-900 rounded-lg text-xs text-slate-700 dark:text-slate-200 border border-slate-100 dark:border-slate-700/80">
+                            <span className="font-semibold text-slate-800 dark:text-slate-100">Curator Note:</span> {resource.reviewNote}
                           </div>
                         )}
                       </div>
@@ -941,7 +941,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
                           href={getDownloadUrl(resource) + "&view=inline"}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-3 py-1.5 text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-xl transition inline-flex items-center space-x-1"
+                          className="px-3 py-1.5 text-xs font-semibold text-blue-700 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/60 hover:bg-blue-100 dark:hover:bg-blue-900/60 rounded-xl transition inline-flex items-center space-x-1"
                         >
                           <Eye className="h-3.5 w-3.5" />
                           <span>View PDF</span>
@@ -951,7 +951,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
                         <a
                           href={getDownloadUrl(resource)}
                           download
-                          className="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition inline-flex items-center space-x-1"
+                          className="px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-700/70 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition inline-flex items-center space-x-1"
                         >
                           <Download className="h-3.5 w-3.5" />
                           <span>Download</span>
@@ -974,7 +974,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
                           <button
                             onClick={() => handleUnpublish(resource)}
                             disabled={busy}
-                            className="px-3 py-1.5 text-xs font-semibold text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-xl transition inline-flex items-center space-x-1"
+                            className="px-3 py-1.5 text-xs font-semibold text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/50 hover:bg-amber-100 dark:hover:bg-amber-900/60 border border-amber-200 dark:border-amber-800/70 rounded-xl transition inline-flex items-center space-x-1"
                           >
                             <EyeOff className="h-3.5 w-3.5" />
                             <span>Unpublish</span>
@@ -984,7 +984,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
                         {/* Full Review Modal Trigger */}
                         <button
                           onClick={() => { setSelected(resource); setMessage(""); setErrorMessage(""); }}
-                          className="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition inline-flex items-center space-x-1"
+                          className="px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-700/70 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition inline-flex items-center space-x-1"
                         >
                           <Edit3 className="h-3.5 w-3.5" />
                           <span>Moderate</span>
@@ -994,7 +994,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
                         {resource.provenanceStatus !== "REJECTED" && (
                           <button
                             onClick={() => { setRejectingResource(resource); setRejectionReason(""); }}
-                            className="px-3 py-1.5 text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl transition inline-flex items-center space-x-1"
+                            className="px-3 py-1.5 text-xs font-semibold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/55 hover:bg-rose-100 dark:hover:bg-rose-900/60 border border-rose-200 dark:border-rose-800/70 rounded-xl transition inline-flex items-center space-x-1"
                           >
                             <XCircle className="h-3.5 w-3.5" />
                             <span>Reject</span>
@@ -1004,7 +1004,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
                         {/* Edit Metadata */}
                         <button
                           onClick={() => setEditingResource(resource)}
-                          className="text-[11px] font-semibold text-slate-500 hover:text-slate-800 underline"
+                          className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-100 underline"
                         >
                           Edit Metadata
                         </button>
@@ -1012,7 +1012,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
                         {/* Delete Permanent */}
                         <button
                           onClick={() => handleDelete(resource.id)}
-                          className="p-1 text-slate-300 hover:text-rose-600 rounded transition"
+                          className="p-1 text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 rounded transition"
                           title="Delete permanently"
                         >
                           <Trash2 className="h-3.5 w-3.5" />
@@ -1024,10 +1024,10 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
               })}
             </div>
           ) : (
-            <div className="text-center py-12 bg-white rounded-2xl border border-slate-200 space-y-3">
+            <div className="text-center py-12 bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 space-y-3">
               <FolderArchive className="mx-auto h-12 w-12 text-slate-300" />
-              <p className="text-sm font-semibold text-slate-700">No resources found</p>
-              <p className="text-xs text-slate-500">
+              <p className="text-sm font-semibold text-slate-700 dark:text-slate-200">No resources found</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 {filter === "pending"
                   ? "All submissions in this category have been moderated! Check published or rejected tabs."
                   : "No resources matched your current category or search criteria."}
@@ -1037,19 +1037,19 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
 
           {/* Pagination */}
           {total > 25 && (
-            <div className="flex items-center justify-between pt-4 border-t border-slate-200 text-xs">
+            <div className="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-700 text-xs">
               <button
                 disabled={page <= 1}
                 onClick={() => setPage(p => Math.max(1, p - 1))}
-                className="px-4 py-2 font-semibold text-slate-700 bg-white border border-slate-300 rounded-xl disabled:opacity-40 transition"
+                className="px-4 py-2 font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl disabled:opacity-40 transition"
               >
                 Previous
               </button>
-              <span className="text-slate-500">Page {page} of {Math.ceil(total / 25)}</span>
+              <span className="text-slate-500 dark:text-slate-400">Page {page} of {Math.ceil(total / 25)}</span>
               <button
                 disabled={page * 25 >= total}
                 onClick={() => setPage(p => p + 1)}
-                className="px-4 py-2 font-semibold text-slate-700 bg-white border border-slate-300 rounded-xl disabled:opacity-40 transition"
+                className="px-4 py-2 font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-xl disabled:opacity-40 transition"
               >
                 Next
               </button>
@@ -1063,45 +1063,45 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
         <div className="space-y-6">
           {/* Summary Stat Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-              <span className="text-xs font-semibold text-slate-500 flex items-center mb-1">
-                <HelpCircle className="h-4 w-4 text-blue-600 mr-1.5" />
+            <div className="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xs">
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center mb-1">
+                <HelpCircle className="h-4 w-4 text-blue-600 dark:text-blue-400 mr-1.5" />
                 Material Requests
               </span>
               <div className="flex items-baseline space-x-2">
-                <span className="text-2xl font-bold text-slate-900">{studentRequests.length}</span>
-                <span className="text-xs text-amber-700 font-semibold">
+                <span className="text-2xl font-bold text-slate-900 dark:text-slate-100">{studentRequests.length}</span>
+                <span className="text-xs text-amber-700 dark:text-amber-300 font-semibold">
                   ({studentRequests.filter(r => r.status !== "RESOLVED").length} pending)
                 </span>
               </div>
               <p className="text-[11px] text-slate-400 mt-1">Student demand for missing PYQs & notes</p>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-              <span className="text-xs font-semibold text-slate-500 flex items-center mb-1">
-                <Flag className="h-4 w-4 text-rose-600 mr-1.5" />
+            <div className="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xs">
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center mb-1">
+                <Flag className="h-4 w-4 text-rose-600 dark:text-rose-400 mr-1.5" />
                 Accuracy Reports
               </span>
               <div className="flex items-baseline space-x-2">
-                <span className="text-2xl font-bold text-slate-900">{contentReports.length}</span>
-                <span className="text-xs text-rose-700 font-semibold">
+                <span className="text-2xl font-bold text-slate-900 dark:text-slate-100">{contentReports.length}</span>
+                <span className="text-xs text-rose-700 dark:text-rose-300 font-semibold">
                   ({contentReports.filter(r => r.status !== "RESOLVED").length} pending)
                 </span>
               </div>
               <p className="text-[11px] text-slate-400 mt-1">Syllabus discrepancy & broken resource alerts</p>
             </div>
 
-            <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs">
-              <span className="text-xs font-semibold text-slate-500 flex items-center mb-1">
-                <TrendingUp className="h-4 w-4 text-emerald-600 mr-1.5" />
+            <div className="bg-white dark:bg-slate-800 p-5 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xs">
+              <span className="text-xs font-semibold text-slate-500 dark:text-slate-400 flex items-center mb-1">
+                <TrendingUp className="h-4 w-4 text-emerald-600 dark:text-emerald-400 mr-1.5" />
                 Top Subject Demand
               </span>
               <div className="flex items-baseline space-x-2">
-                <span className="text-xl font-bold text-slate-900 truncate">
+                <span className="text-xl font-bold text-slate-900 dark:text-slate-100 truncate">
                   {rankedDemand[0]?.code || "No requests"}
                 </span>
                 {rankedDemand[0] && (
-                  <span className="text-xs text-emerald-700 font-semibold">
+                  <span className="text-xs text-emerald-700 dark:text-emerald-300 font-semibold">
                     ({rankedDemand[0].count} requests)
                   </span>
                 )}
@@ -1111,7 +1111,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
           </div>
 
           {/* Sub-navigation Tabs */}
-          <div className="bg-white p-3 rounded-2xl border border-slate-200 shadow-xs flex flex-wrap items-center justify-between gap-3">
+          <div className="bg-white dark:bg-slate-800 p-3 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xs flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center space-x-2">
               <button
                 type="button"
@@ -1119,7 +1119,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                   requestsSubTab === "demand"
                     ? "bg-blue-600 text-white shadow-xs"
-                    : "text-slate-600 hover:bg-slate-100"
+                    : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"
                 }`}
               >
                 Ranked Subject Demand ({rankedDemand.length})
@@ -1130,7 +1130,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                   requestsSubTab === "requests"
                     ? "bg-blue-600 text-white shadow-xs"
-                    : "text-slate-600 hover:bg-slate-100"
+                    : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"
                 }`}
               >
                 Student Requests ({studentRequests.length})
@@ -1141,7 +1141,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
                 className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
                   requestsSubTab === "reports"
                     ? "bg-rose-600 text-white shadow-xs"
-                    : "text-slate-600 hover:bg-slate-100"
+                    : "text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700"
                 }`}
               >
                 Discrepancy Reports ({contentReports.length})
@@ -1151,44 +1151,44 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
 
           {/* Subtab Content 1: Ranked Subject Demand */}
           {requestsSubTab === "demand" && (
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-              <div className="p-4 sm:p-5 border-b border-slate-100 bg-slate-50/50">
-                <h3 className="text-sm font-bold text-slate-900">Ranked Academic Demand by Subject</h3>
-                <p className="text-xs text-slate-500">Prioritize sourcing exam papers and notes for these high-demand courses.</p>
+            <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xs overflow-hidden">
+              <div className="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-700/80 bg-slate-50/50 dark:bg-slate-900/50">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">Ranked Academic Demand by Subject</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">Prioritize sourcing exam papers and notes for these high-demand courses.</p>
               </div>
 
               {rankedDemand.length === 0 ? (
-                <div className="p-8 text-center text-xs text-slate-500">
+                <div className="p-8 text-center text-xs text-slate-500 dark:text-slate-400">
                   No student resource requests recorded yet.
                 </div>
               ) : (
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-slate-100 dark:divide-slate-700/80">
                   {rankedDemand.map((item, idx) => (
-                    <div key={item.code} className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/60 transition">
+                    <div key={item.code} className="p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/60 dark:hover:bg-slate-700/60 transition">
                       <div className="flex items-center space-x-3 min-w-0">
                         <span className={`w-8 h-8 rounded-xl font-mono text-xs font-bold flex items-center justify-center shrink-0 ${
                           idx === 0
-                            ? "bg-amber-100 text-amber-900 border border-amber-300"
+                            ? "bg-amber-100 dark:bg-amber-900/50 text-amber-900 dark:text-amber-200 border border-amber-300 dark:border-amber-700/80"
                             : idx === 1
-                            ? "bg-slate-200 text-slate-800"
+                            ? "bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100"
                             : idx === 2
-                            ? "bg-amber-50 text-amber-800"
-                            : "bg-slate-100 text-slate-600"
+                            ? "bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300"
+                            : "bg-slate-100 dark:bg-slate-700/70 text-slate-600 dark:text-slate-300"
                         }`}>
                           #{idx + 1}
                         </span>
                         <div className="min-w-0">
                           <div className="flex items-center space-x-2">
-                            <span className="font-mono text-xs font-bold text-slate-900 bg-slate-100 px-2 py-0.5 rounded">
+                            <span className="font-mono text-xs font-bold text-slate-900 dark:text-slate-100 bg-slate-100 dark:bg-slate-700/70 px-2 py-0.5 rounded">
                               {item.code}
                             </span>
-                            <h4 className="text-xs sm:text-sm font-bold text-slate-800 truncate">
+                            <h4 className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-100 truncate">
                               {item.name}
                             </h4>
                           </div>
                           <div className="flex flex-wrap items-center gap-1.5 mt-1.5">
                             {Object.entries(item.categories as Record<string, number>).map(([cat, count]) => (
-                              <span key={cat} className="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 text-slate-600 border border-slate-200">
+                              <span key={cat} className="text-[10px] font-semibold px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-700/70 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                                 {count} {cat}
                               </span>
                             ))}
@@ -1197,14 +1197,14 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
                       </div>
 
                       <div className="flex items-center space-x-3 shrink-0">
-                        <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 text-blue-800 border border-blue-200">
+                        <span className="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800/70">
                           {item.count} {item.count === 1 ? "Request" : "Requests"}
                         </span>
                         <a
                           href={`/search?q=${encodeURIComponent(item.code)}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="px-3 py-1.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition inline-flex items-center"
+                          className="px-3 py-1.5 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-700/70 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition inline-flex items-center"
                         >
                           <span>View Subject</span>
                           <ExternalLink className="h-3 w-3 ml-1" />
@@ -1219,44 +1219,44 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
 
           {/* Subtab Content 2: Student Requests Log */}
           {requestsSubTab === "requests" && (
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-              <div className="p-4 sm:p-5 border-b border-slate-100 bg-slate-50/50">
-                <h3 className="text-sm font-bold text-slate-900">Student Material Request Log</h3>
-                <p className="text-xs text-slate-500">Track and mark off student inquiries as study resources are uploaded.</p>
+            <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xs overflow-hidden">
+              <div className="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-700/80 bg-slate-50/50 dark:bg-slate-900/50">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">Student Material Request Log</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">Track and mark off student inquiries as study resources are uploaded.</p>
               </div>
 
               {studentRequests.length === 0 ? (
-                <div className="p-8 text-center text-xs text-slate-500">
+                <div className="p-8 text-center text-xs text-slate-500 dark:text-slate-400">
                   No material requests logged yet.
                 </div>
               ) : (
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-slate-100 dark:divide-slate-700/80">
                   {studentRequests.map((req) => (
-                    <div key={req.id} className="p-4 sm:p-5 flex flex-col md:flex-row md:items-start justify-between gap-4 hover:bg-slate-50/60 transition">
+                    <div key={req.id} className="p-4 sm:p-5 flex flex-col md:flex-row md:items-start justify-between gap-4 hover:bg-slate-50/60 dark:hover:bg-slate-700/60 transition">
                       <div className="space-y-1.5 min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-mono text-xs font-bold text-slate-900 bg-slate-100 px-2 py-0.5 rounded">
+                          <span className="font-mono text-xs font-bold text-slate-900 dark:text-slate-100 bg-slate-100 dark:bg-slate-700/70 px-2 py-0.5 rounded">
                             {req.subjectCode}
                           </span>
-                          <span className="text-xs font-bold text-slate-800">{req.subjectName}</span>
-                          <span className="text-[11px] px-2 py-0.5 rounded font-semibold bg-blue-50 text-blue-700 border border-blue-200">
+                          <span className="text-xs font-bold text-slate-800 dark:text-slate-100">{req.subjectName}</span>
+                          <span className="text-[11px] px-2 py-0.5 rounded font-semibold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/70">
                             {req.category}
                           </span>
                           {req.academicYear && (
-                            <span className="text-[11px] px-2 py-0.5 rounded font-semibold bg-slate-100 text-slate-600">
+                            <span className="text-[11px] px-2 py-0.5 rounded font-semibold bg-slate-100 dark:bg-slate-700/70 text-slate-600 dark:text-slate-300">
                               Session {req.academicYear}
                             </span>
                           )}
                           <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                             req.status === "RESOLVED"
-                              ? "bg-emerald-100 text-emerald-800"
-                              : "bg-amber-100 text-amber-800"
+                              ? "bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300"
+                              : "bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300"
                           }`}>
                             {req.status === "RESOLVED" ? "RESOLVED" : "PENDING"}
                           </span>
                         </div>
                         {req.description && (
-                          <p className="text-xs text-slate-700 bg-slate-50 p-2.5 rounded-xl border border-slate-100 leading-relaxed">
+                          <p className="text-xs text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-900 p-2.5 rounded-xl border border-slate-100 dark:border-slate-700/80 leading-relaxed">
                             &quot;{req.description}&quot;
                           </p>
                         )}
@@ -1271,7 +1271,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
                             type="button"
                             onClick={() => void handleResolveRequest(req.id, "RESOLVED")}
                             disabled={busy}
-                            className="inline-flex items-center space-x-1 px-3 py-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl transition cursor-pointer"
+                            className="inline-flex items-center space-x-1 px-3 py-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-800/70 rounded-xl transition cursor-pointer"
                           >
                             <Check className="h-3.5 w-3.5" />
                             <span>Mark Resolved</span>
@@ -1281,7 +1281,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
                             type="button"
                             onClick={() => void handleResolveRequest(req.id, "PENDING")}
                             disabled={busy}
-                            className="inline-flex items-center space-x-1 px-3 py-1.5 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer"
+                            className="inline-flex items-center space-x-1 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/70 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition cursor-pointer"
                           >
                             <span>Reopen</span>
                           </button>
@@ -1296,37 +1296,37 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
 
           {/* Subtab Content 3: Content Discrepancy Reports */}
           {requestsSubTab === "reports" && (
-            <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-              <div className="p-4 sm:p-5 border-b border-slate-100 bg-slate-50/50">
-                <h3 className="text-sm font-bold text-slate-900">Academic Content Discrepancy Reports</h3>
-                <p className="text-xs text-slate-500">Student and faculty submissions reporting incorrect modules or corrupted documents.</p>
+            <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-xs overflow-hidden">
+              <div className="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-700/80 bg-slate-50/50 dark:bg-slate-900/50">
+                <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">Academic Content Discrepancy Reports</h3>
+                <p className="text-xs text-slate-500 dark:text-slate-400">Student and faculty submissions reporting incorrect modules or corrupted documents.</p>
               </div>
 
               {contentReports.length === 0 ? (
-                <div className="p-8 text-center text-xs text-slate-500">
+                <div className="p-8 text-center text-xs text-slate-500 dark:text-slate-400">
                   No discrepancy reports logged. All catalog content is in good standing!
                 </div>
               ) : (
-                <div className="divide-y divide-slate-100">
+                <div className="divide-y divide-slate-100 dark:divide-slate-700/80">
                   {contentReports.map((rep) => (
-                    <div key={rep.id} className="p-4 sm:p-5 flex flex-col md:flex-row md:items-start justify-between gap-4 hover:bg-slate-50/60 transition">
+                    <div key={rep.id} className="p-4 sm:p-5 flex flex-col md:flex-row md:items-start justify-between gap-4 hover:bg-slate-50/60 dark:hover:bg-slate-700/60 transition">
                       <div className="space-y-1.5 min-w-0 flex-1">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="font-mono text-xs font-bold text-slate-900 bg-slate-100 px-2 py-0.5 rounded">
+                          <span className="font-mono text-xs font-bold text-slate-900 dark:text-slate-100 bg-slate-100 dark:bg-slate-700/70 px-2 py-0.5 rounded">
                             {rep.subjectCode}
                           </span>
-                          <span className="text-[11px] px-2 py-0.5 rounded font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+                          <span className="text-[11px] px-2 py-0.5 rounded font-semibold bg-rose-50 dark:bg-rose-950/55 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/70">
                             {rep.issueType?.replace(/_/g, " ") || "CONTENT REPORT"}
                           </span>
                           <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                             rep.status === "RESOLVED"
-                              ? "bg-emerald-100 text-emerald-800"
-                              : "bg-rose-100 text-rose-800"
+                              ? "bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300"
+                              : "bg-rose-100 dark:bg-rose-900/50 text-rose-800 dark:text-rose-300"
                           }`}>
                             {rep.status === "RESOLVED" ? "RESOLVED" : "PENDING ACTION"}
                           </span>
                         </div>
-                        <p className="text-xs text-slate-800 bg-rose-50/40 p-2.5 rounded-xl border border-rose-100 leading-relaxed">
+                        <p className="text-xs text-slate-800 dark:text-slate-100 bg-rose-50/40 dark:bg-rose-950/35 p-2.5 rounded-xl border border-rose-100 dark:border-rose-900/70 leading-relaxed">
                           &quot;{rep.description}&quot;
                         </p>
                         <span className="text-[10px] text-slate-400 block">
@@ -1340,7 +1340,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
                             type="button"
                             onClick={() => void handleResolveRequest(rep.id, "RESOLVED")}
                             disabled={busy}
-                            className="inline-flex items-center space-x-1 px-3 py-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-xl transition cursor-pointer"
+                            className="inline-flex items-center space-x-1 px-3 py-1.5 text-xs font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 border border-emerald-200 dark:border-emerald-800/70 rounded-xl transition cursor-pointer"
                           >
                             <Check className="h-3.5 w-3.5" />
                             <span>Mark Resolved</span>
@@ -1350,7 +1350,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
                             type="button"
                             onClick={() => void handleResolveRequest(rep.id, "PENDING")}
                             disabled={busy}
-                            className="inline-flex items-center space-x-1 px-3 py-1.5 text-xs font-semibold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer"
+                            className="inline-flex items-center space-x-1 px-3 py-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-700/70 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-xl transition cursor-pointer"
                           >
                             <span>Reopen</span>
                           </button>
@@ -1372,37 +1372,37 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
         <Modal label="Review resource" onClose={() => { if (!busy) setSelected(null); }}>
           <form
             onSubmit={(e) => handleReviewSubmit(e)}
-            className="bg-white rounded-2xl p-6 sm:p-7 max-w-xl w-full max-h-[90vh] overflow-y-auto space-y-4 shadow-2xl border border-slate-200"
+            className="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-7 max-w-xl w-full max-h-[90vh] overflow-y-auto space-y-4 shadow-2xl border border-slate-200 dark:border-slate-700"
           >
-            <div className="flex items-start justify-between border-b border-slate-100 pb-3">
+            <div className="flex items-start justify-between border-b border-slate-100 dark:border-slate-700/80 pb-3">
               <div>
-                <span className="text-[10px] font-bold text-blue-700 uppercase tracking-wider bg-blue-50 px-2 py-0.5 rounded">
+                <span className="text-[10px] font-bold text-blue-700 dark:text-blue-300 uppercase tracking-wider bg-blue-50 dark:bg-blue-950/60 px-2 py-0.5 rounded">
                   Curator Decision
                 </span>
-                <h2 className="text-lg font-bold text-slate-900 mt-1">{selected.title}</h2>
-                <p className="text-xs text-slate-500 font-mono truncate">{selected.originalFileName}</p>
+                <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 mt-1">{selected.title}</h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400 font-mono truncate">{selected.originalFileName}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setSelected(null)}
                 disabled={busy}
-                className="text-slate-400 hover:text-slate-600 p-1 rounded"
+                className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-300 p-1 rounded"
               >
                 ✕
               </button>
             </div>
 
             {/* Document Details & Live Link */}
-            <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 flex items-center justify-between text-xs">
+            <div className="p-3 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-700 flex items-center justify-between text-xs">
               <div>
-                <span className="font-semibold text-slate-800">{selected.subject.code} · {selected.subject.name}</span>
-                <p className="text-slate-500">{formatFileSize(selected.fileSizeBytes)} · {selected.category.code}</p>
+                <span className="font-semibold text-slate-800 dark:text-slate-100">{selected.subject.code} · {selected.subject.name}</span>
+                <p className="text-slate-500 dark:text-slate-400">{formatFileSize(selected.fileSizeBytes)} · {selected.category.code}</p>
               </div>
               <a
                 href={getDownloadUrl(selected) + "&view=inline"}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-blue-700 hover:underline font-semibold flex items-center space-x-1 bg-white px-3 py-1.5 rounded-lg border border-slate-200 shadow-2xs"
+                className="text-blue-700 dark:text-blue-300 hover:underline font-semibold flex items-center space-x-1 bg-white dark:bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 shadow-2xs"
               >
                 <span>Open PDF</span>
                 <ExternalLink className="h-3 w-3" />
@@ -1411,7 +1411,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
 
             {/* Classification */}
             <div>
-              <label className="block text-xs font-semibold text-slate-700">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
                 Classification Status <span className="text-rose-500">*</span>
               </label>
               <select
@@ -1428,7 +1428,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
 
             {/* Source Reference */}
             <div>
-              <label className="block text-xs font-semibold text-slate-700">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
                 Source Reference or Examination Notice
               </label>
               <input
@@ -1442,7 +1442,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
 
             {/* Reviewer Name */}
             <div>
-              <label className="block text-xs font-semibold text-slate-700">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
                 Reviewer Name <span className="text-rose-500">*</span>
               </label>
               <input
@@ -1457,7 +1457,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
 
             {/* Review Notes */}
             <div>
-              <label className="block text-xs font-semibold text-slate-700">
+              <label className="block text-xs font-semibold text-slate-700 dark:text-slate-200">
                 Review Notes <span className="text-rose-500">*</span>
               </label>
               <textarea
@@ -1472,20 +1472,20 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
             </div>
 
             {/* Publish Checkbox */}
-            <div className="p-3 bg-blue-50/60 rounded-xl border border-blue-100">
-              <label className="flex items-center space-x-2.5 text-xs font-medium text-slate-800 cursor-pointer">
+            <div className="p-3 bg-blue-50/60 dark:bg-blue-950/40 rounded-xl border border-blue-100 dark:border-blue-900/70">
+              <label className="flex items-center space-x-2.5 text-xs font-medium text-slate-800 dark:text-slate-100 cursor-pointer">
                 <input
                   type="checkbox"
                   name="publish"
                   defaultChecked={selected.isPublished}
-                  className="h-4 w-4 rounded text-blue-600 focus:ring-blue-500 border-slate-300"
+                  className="h-4 w-4 rounded text-blue-600 dark:text-blue-400 focus:ring-blue-500 border-slate-300 dark:border-slate-600"
                 />
                 <span>Publish publicly on subject page for all students</span>
               </label>
             </div>
 
             {/* Actions */}
-            <div className="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100">
+            <div className="pt-3 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 dark:border-slate-700/80">
               <div className="flex items-center space-x-2">
                 <button
                   type="button"
@@ -1500,7 +1500,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
                       void handleReviewSubmit(pseudoEvent, false, "REJECTED");
                     }
                   }}
-                  className="px-3 py-2 text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 rounded-xl transition"
+                  className="px-3 py-2 text-xs font-semibold text-rose-700 dark:text-rose-300 bg-rose-50 dark:bg-rose-950/55 hover:bg-rose-100 dark:hover:bg-rose-900/60 border border-rose-200 dark:border-rose-800/70 rounded-xl transition"
                 >
                   Reject Resource
                 </button>
@@ -1511,14 +1511,14 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
                   type="button"
                   disabled={busy}
                   onClick={() => setSelected(null)}
-                  className="px-3.5 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition"
+                  className="px-3.5 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl transition"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={busy}
-                  className="px-5 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-xl shadow-xs transition disabled:opacity-50"
+                  className="px-5 py-2 text-xs font-bold text-white bg-slate-900 dark:bg-blue-600 hover:bg-slate-800 dark:hover:bg-blue-500 rounded-xl shadow-xs transition disabled:opacity-50"
                 >
                   {busy ? "Saving…" : "Save Review"}
                 </button>
@@ -1531,17 +1531,17 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
       {/* Reject Resource Modal (Mandatory Reason) */}
       {rejectingResource && (
         <Modal label="Reject submission" onClose={() => setRejectingResource(null)}>
-          <form onSubmit={handleRejectSubmit} className="bg-white rounded-2xl p-6 sm:p-7 max-w-md w-full space-y-4 shadow-2xl border border-slate-200">
-            <div className="flex items-center space-x-2 text-rose-700">
+          <form onSubmit={handleRejectSubmit} className="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-7 max-w-md w-full space-y-4 shadow-2xl border border-slate-200 dark:border-slate-700">
+            <div className="flex items-center space-x-2 text-rose-700 dark:text-rose-300">
               <XCircle className="h-5 w-5" />
-              <h3 className="text-base font-bold text-slate-900">Reject Submission</h3>
+              <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Reject Submission</h3>
             </div>
-            <p className="text-xs text-slate-600">
+            <p className="text-xs text-slate-600 dark:text-slate-300">
               You are rejecting <strong>&quot;{rejectingResource.title}&quot;</strong>. Please provide a clear rejection reason for the audit trail.
             </p>
 
             <div>
-              <label htmlFor="rejection-reason-input" className="block text-xs font-semibold text-slate-700 mb-1">
+              <label htmlFor="rejection-reason-input" className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">
                 Rejection Reason <span className="text-rose-500">*</span>
               </label>
               <textarea
@@ -1557,11 +1557,11 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
               />
             </div>
 
-            <div className="pt-2 flex items-center justify-end space-x-2 border-t border-slate-100">
+            <div className="pt-2 flex items-center justify-end space-x-2 border-t border-slate-100 dark:border-slate-700/80">
               <button
                 type="button"
                 onClick={() => setRejectingResource(null)}
-                className="px-3.5 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition"
+                className="px-3.5 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl transition"
               >
                 Cancel
               </button>
@@ -1580,14 +1580,14 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
       {/* Edit Metadata Modal */}
       {editingResource && (
         <Modal label="Edit resource metadata" onClose={() => setEditingResource(null)}>
-          <form onSubmit={handleEditMetadataSubmit} className="bg-white rounded-2xl p-6 sm:p-7 max-w-lg w-full space-y-4 shadow-2xl border border-slate-200">
-            <div className="flex items-center space-x-2 text-slate-800 border-b border-slate-100 pb-3">
-              <Edit3 className="h-5 w-5 text-blue-600" />
-              <h3 className="text-base font-bold text-slate-900">Edit Resource Metadata</h3>
+          <form onSubmit={handleEditMetadataSubmit} className="bg-white dark:bg-slate-800 rounded-2xl p-6 sm:p-7 max-w-lg w-full space-y-4 shadow-2xl border border-slate-200 dark:border-slate-700">
+            <div className="flex items-center space-x-2 text-slate-800 dark:text-slate-100 border-b border-slate-100 dark:border-slate-700/80 pb-3">
+              <Edit3 className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+              <h3 className="text-base font-bold text-slate-900 dark:text-slate-100">Edit Resource Metadata</h3>
             </div>
 
             <div>
-              <label htmlFor="edit-title-input" className="block text-xs font-semibold text-slate-700 mb-1">
+              <label htmlFor="edit-title-input" className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">
                 Resource Title
               </label>
               <input
@@ -1602,7 +1602,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
 
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label htmlFor="edit-unit-input" className="block text-xs font-semibold text-slate-700 mb-1">
+                <label htmlFor="edit-unit-input" className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">
                   Unit / Exp Number
                 </label>
                 <input
@@ -1618,7 +1618,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
               </div>
 
               <div>
-                <label htmlFor="edit-type-input" className="block text-xs font-semibold text-slate-700 mb-1">
+                <label htmlFor="edit-type-input" className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">
                   Resource Subtype
                 </label>
                 <input
@@ -1632,7 +1632,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
             </div>
 
             <div>
-              <label htmlFor="edit-author-input" className="block text-xs font-semibold text-slate-700 mb-1">
+              <label htmlFor="edit-author-input" className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">
                 Contributor / Author Name
               </label>
               <input
@@ -1645,7 +1645,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
             </div>
 
             <div>
-              <label htmlFor="edit-source-input" className="block text-xs font-semibold text-slate-700 mb-1">
+              <label htmlFor="edit-source-input" className="block text-xs font-semibold text-slate-700 dark:text-slate-200 mb-1">
                 Source Reference & Attribution
               </label>
               <input
@@ -1657,18 +1657,18 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
               />
             </div>
 
-            <div className="pt-2 flex items-center justify-end space-x-2 border-t border-slate-100">
+            <div className="pt-2 flex items-center justify-end space-x-2 border-t border-slate-100 dark:border-slate-700/80">
               <button
                 type="button"
                 onClick={() => setEditingResource(null)}
-                className="px-3.5 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition"
+                className="px-3.5 py-2 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded-xl transition"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={busy}
-                className="px-4 py-2 text-xs font-bold text-white bg-slate-900 hover:bg-slate-800 rounded-xl shadow-xs transition disabled:opacity-50"
+                className="px-4 py-2 text-xs font-bold text-white bg-slate-900 dark:bg-blue-600 hover:bg-slate-800 dark:hover:bg-blue-500 rounded-xl shadow-xs transition disabled:opacity-50"
               >
                 Save Metadata
               </button>

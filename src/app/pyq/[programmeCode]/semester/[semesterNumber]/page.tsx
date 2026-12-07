@@ -84,7 +84,7 @@ export default async function PYQSemesterSubjectsPage({ params: paramsPromise, s
         {/* Back Link */}
         <Link
           href={`/pyq/${encodeURIComponent(programme.code)}`}
-          className="inline-flex items-center text-xs font-semibold text-slate-500 hover:text-brand-blue transition"
+          className="inline-flex items-center text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-brand-blue dark:hover:text-blue-400 transition"
         >
           <ChevronLeft className="h-4 w-4 mr-1" />
           Back to {programme.code} Semesters
@@ -94,22 +94,22 @@ export default async function PYQSemesterSubjectsPage({ params: paramsPromise, s
         <div className="card-hero p-6 md:p-8">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-              <div className="flex items-center space-x-2 text-xs font-bold text-brand-blue uppercase tracking-wider mb-2">
+              <div className="flex items-center space-x-2 text-xs font-bold text-brand-blue dark:text-blue-400 uppercase tracking-wider mb-2">
                 <span>{programme.name}</span>
                 <span>•</span>
                 <span>{semester.title}</span>
               </div>
-              <h1 className="font-heading text-2xl sm:text-3xl font-extrabold text-brand-navy tracking-tight">
+              <h1 className="font-heading text-2xl sm:text-3xl font-extrabold text-brand-navy dark:text-slate-100 tracking-tight">
                 {semester.title} Previous-Year Papers
               </h1>
-              <p className="text-sm text-slate-600 mt-1">
+              <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">
                 Select a course to browse and download official end-semester and mid-semester examination papers.
               </p>
             </div>
 
-            <div className="bg-blue-50 border border-blue-200 px-4 py-2.5 rounded-xl text-center">
-              <span className="block text-[11px] text-brand-blue font-semibold uppercase">Semester Courses</span>
-              <span className="text-xl font-extrabold text-brand-navy">{semester.subjects.length}</span>
+            <div className="bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800/70 px-4 py-2.5 rounded-xl text-center">
+              <span className="block text-[11px] text-brand-blue dark:text-blue-400 font-semibold uppercase">Semester Courses</span>
+              <span className="text-xl font-extrabold text-brand-navy dark:text-slate-100">{semester.subjects.length}</span>
             </div>
           </div>
         </div>
@@ -122,27 +122,27 @@ export default async function PYQSemesterSubjectsPage({ params: paramsPromise, s
             return (
               <div
                 key={subject.id}
-                className="card-standard p-5 flex flex-col justify-between group hover:border-blue-400 transition"
+                className="card-standard p-5 flex flex-col justify-between group hover:border-blue-400 dark:hover:border-blue-500 transition"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-3">
-                    <span className="font-mono text-xs font-bold px-2.5 py-1 bg-brand-navy text-white rounded-md tracking-wider">
+                    <span className="font-mono text-xs font-bold px-2.5 py-1 bg-brand-navy dark:bg-blue-600 text-white rounded-md tracking-wider">
                       {subject.code}
                     </span>
-                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 text-brand-blue border border-blue-200">
+                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-brand-blue dark:text-blue-400 border border-blue-200 dark:border-blue-800/70">
                       {subject.subjectType}
                     </span>
                   </div>
 
-                  <h3 className="font-heading font-bold text-brand-navy group-hover:text-brand-blue transition line-clamp-2 text-base leading-snug mb-3">
+                  <h3 className="font-heading font-bold text-brand-navy dark:text-slate-100 group-hover:text-brand-blue dark:group-hover:text-blue-400 transition line-clamp-2 text-base leading-snug mb-3">
                     {subject.name}
                   </h3>
 
-                  <div className="flex items-center justify-between text-xs text-slate-600 bg-surface-ground p-2.5 rounded-lg border border-slate-200 mb-4">
+                  <div className="flex items-center justify-between text-xs text-slate-600 dark:text-slate-300 bg-surface-ground p-2.5 rounded-lg border border-slate-200 dark:border-slate-700 mb-4">
                     <span>
-                      Credits: <strong className="text-brand-navy">{subject.credits}</strong>
+                      Credits: <strong className="text-brand-navy dark:text-slate-100">{subject.credits}</strong>
                     </span>
-                    <span className="text-brand-blue font-semibold flex items-center">
+                    <span className="text-brand-blue dark:text-blue-400 font-semibold flex items-center">
                       <FileQuestion className="h-3.5 w-3.5 mr-1" />
                       {pyqCount > 0 ? `${pyqCount} Papers Available` : "No Papers Yet"}
                     </span>
@@ -151,7 +151,7 @@ export default async function PYQSemesterSubjectsPage({ params: paramsPromise, s
 
                 <Link
                   href={`/pyq/${encodeURIComponent(programme.code)}/semester/${semester.semesterNumber}/${encodeURIComponent(subject.code)}`}
-                  className="w-full inline-flex items-center justify-between px-3.5 py-2.5 text-xs font-semibold text-brand-blue bg-blue-50 group-hover:bg-brand-blue group-hover:text-white rounded-lg transition"
+                  className="w-full inline-flex items-center justify-between px-3.5 py-2.5 text-xs font-semibold text-brand-blue dark:text-blue-400 bg-blue-50 dark:bg-blue-950/60 group-hover:bg-brand-blue group-hover:text-white rounded-lg transition"
                 >
                   <span>Explore Question Papers</span>
                   <ArrowRight className="h-3.5 w-3.5 group-hover:translate-x-1 transition-transform" />

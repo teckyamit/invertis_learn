@@ -281,7 +281,7 @@ export function SubjectSyllabusView({
         {/* Back Link */}
         <Link
           href={`/syllabus/${encodeURIComponent(programme.code)}/semester/${semester.semesterNumber}`}
-          className="inline-flex items-center text-xs sm:text-sm font-semibold text-slate-500 hover:text-blue-600 transition"
+          className="inline-flex items-center text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition"
         >
           <ChevronLeft className="h-4 w-4 mr-1" />
           Back to {semester.title} Subjects
@@ -290,12 +290,12 @@ export function SubjectSyllabusView({
         {/* ========================================================================= */}
         {/* SECTION 1: SUBJECT OVERVIEW AND ACADEMIC INFORMATION                      */}
         {/* ========================================================================= */}
-        <section id="overview" className="card-hero bg-white border border-slate-200 p-4 sm:p-6 md:p-8">
-          <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 pb-6 border-b border-slate-100">
+        <section id="overview" className="card-hero bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 p-4 sm:p-6 md:p-8">
+          <div className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6 pb-6 border-b border-slate-100 dark:border-slate-700/80">
             <div className="space-y-3 min-w-0">
               {/* Badges Row */}
               <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-xs font-bold px-3 py-1 bg-slate-900 text-white rounded-md tracking-wider">
+                <span className="font-mono text-xs font-bold px-3 py-1 bg-slate-900 dark:bg-blue-600 text-white rounded-md tracking-wider">
                   {subject.code}
                 </span>
 
@@ -305,35 +305,35 @@ export function SubjectSyllabusView({
                 </span>
 
                 {subject.electiveGroup && (
-                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                  <span className="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70">
                     {subject.electiveGroup}
                   </span>
                 )}
 
                 {validationStatus === "VERIFIED" ? (
-                  <span className="inline-flex items-center text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
-                    <ShieldCheck className="h-3 w-3 mr-1 text-blue-600" />
+                  <span className="inline-flex items-center text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800/70">
+                    <ShieldCheck className="h-3 w-3 mr-1 text-blue-600 dark:text-blue-400" />
                     Source reviewed
                   </span>
                 ) : (
-                  <span className="inline-flex items-center text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200">
-                    <AlertCircle className="h-3 w-3 mr-1 text-amber-600" />
+                  <span className="inline-flex items-center text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70">
+                    <AlertCircle className="h-3 w-3 mr-1 text-amber-600 dark:text-amber-400" />
                     In Review
                   </span>
                 )}
 
-                <span className="text-xs text-slate-500 font-medium ml-1">
+                <span className="text-xs text-slate-500 dark:text-slate-400 font-medium ml-1">
                   {semester.title} • {programme.name}
                 </span>
               </div>
 
               {/* Subject Title */}
-              <h1 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 tracking-tight break-words">
+              <h1 className="font-heading text-2xl sm:text-3xl lg:text-4xl font-bold text-slate-900 dark:text-slate-100 tracking-tight break-words">
                 {subject.name}
               </h1>
 
               {/* Curriculum Scheme & Affiliation */}
-              <p className="text-xs text-slate-500 flex flex-wrap items-center gap-2">
+              <p className="text-xs text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-2">
                 <Calendar className="h-3.5 w-3.5 text-slate-400 flex-shrink-0" />
                 <span>
                   Curriculum Scheme: <strong>{curriculum.regulationName || `Session ${curriculum.versionYear || "2023-24"} Regulation`}</strong>
@@ -348,17 +348,17 @@ export function SubjectSyllabusView({
               <button
                 type="button"
                 onClick={() => { setRequestCategory("PYQ"); setRequestModalOpen(true); }}
-                className="inline-flex items-center px-3 py-2 text-xs font-semibold text-slate-700 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl transition cursor-pointer"
+                className="inline-flex items-center px-3 py-2 text-xs font-semibold text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 rounded-xl transition cursor-pointer"
                 title="Request missing past papers or lecture notes"
               >
-                <HelpCircle className="h-3.5 w-3.5 mr-1.5 text-blue-600" />
+                <HelpCircle className="h-3.5 w-3.5 mr-1.5 text-blue-600 dark:text-blue-400" />
                 Request Notes / PYQ
               </button>
 
               <button
                 type="button"
                 onClick={() => setReportModalOpen(true)}
-                className="inline-flex items-center px-3 py-2 text-xs font-semibold text-slate-500 hover:text-rose-600 bg-slate-50 hover:bg-rose-50 border border-slate-200 rounded-xl transition cursor-pointer"
+                className="inline-flex items-center px-3 py-2 text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 bg-slate-50 dark:bg-slate-900 hover:bg-rose-50 dark:hover:bg-rose-950/55 border border-slate-200 dark:border-slate-700 rounded-xl transition cursor-pointer"
                 title="Report inaccuracy in syllabus or broken resources"
               >
                 <Flag className="h-3.5 w-3.5 mr-1.5 text-amber-500" />
@@ -382,33 +382,33 @@ export function SubjectSyllabusView({
           {/* Academic Key Specifications 3-Card Grid */}
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
             {/* Card 1: Academic Credits */}
-            <div className="bg-slate-50 p-4 rounded-xl border border-slate-100">
-              <span className="text-xs text-slate-500 flex items-center mb-1">
-                <Award className="h-3.5 w-3.5 text-emerald-600 mr-1.5 flex-shrink-0" />
+            <div className="bg-slate-50 dark:bg-slate-900 p-4 rounded-xl border border-slate-100 dark:border-slate-700/80">
+              <span className="text-xs text-slate-500 dark:text-slate-400 flex items-center mb-1">
+                <Award className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 mr-1.5 flex-shrink-0" />
                 Academic Credits
               </span>
-              <span className="text-xl font-bold text-slate-900">{subject.credits} Credits</span>
+              <span className="text-xl font-bold text-slate-900 dark:text-slate-100">{subject.credits} Credits</span>
             </div>
 
             {/* Card 2: Teaching Hours (L-T-P) */}
-            <div className="bg-slate-50 p-4 rounded-xl border border-slate-100">
-              <span className="text-xs text-slate-500 flex items-center mb-1">
-                <Clock className="h-3.5 w-3.5 text-slate-500 mr-1.5 flex-shrink-0" />
+            <div className="bg-slate-50 dark:bg-slate-900 p-4 rounded-xl border border-slate-100 dark:border-slate-700/80">
+              <span className="text-xs text-slate-500 dark:text-slate-400 flex items-center mb-1">
+                <Clock className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400 mr-1.5 flex-shrink-0" />
                 Teaching Hours (L-T-P)
               </span>
-              <span className="text-xl font-bold text-slate-900">
+              <span className="text-xl font-bold text-slate-900 dark:text-slate-100">
                 {subject.lectureHours} - {subject.tutorialHours} - {subject.practicalHours}
               </span>
               <span className="block text-[10px] text-slate-400 mt-0.5">Lectures - Tutorials - Practicals</span>
             </div>
 
             {/* Card 3: Examination & Assessment Structure (Spans 2 columns on desktop) */}
-            <div className="bg-slate-50 p-4 rounded-xl border border-slate-100 sm:col-span-2">
-              <span className="text-xs text-slate-500 flex items-center mb-1">
-                <Layers className="h-3.5 w-3.5 text-slate-500 mr-1.5 flex-shrink-0" />
+            <div className="bg-slate-50 dark:bg-slate-900 p-4 rounded-xl border border-slate-100 dark:border-slate-700/80 sm:col-span-2">
+              <span className="text-xs text-slate-500 dark:text-slate-400 flex items-center mb-1">
+                <Layers className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400 mr-1.5 flex-shrink-0" />
                 Examination & Assessment Structure
               </span>
-              <span className="text-sm font-semibold text-slate-900 block break-words">
+              <span className="text-sm font-semibold text-slate-900 dark:text-slate-100 block break-words">
                 {subject.evaluationMarks || "Continuous Assessment (CA) & End Semester Examination"}
               </span>
               <span className="block text-[10px] text-slate-400 mt-0.5">Continuous Assessment (CA) & End Semester (EE)</span>
@@ -416,43 +416,43 @@ export function SubjectSyllabusView({
           </div>
 
           {/* Section Anchor Navigation Bar */}
-          <div className="mt-6 pt-4 border-t border-slate-100 flex flex-wrap items-center gap-2 text-xs font-semibold">
+          <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-700/80 flex flex-wrap items-center gap-2 text-xs font-semibold">
             <span className="text-slate-400 mr-1">Jump to:</span>
             {hasObjectivesOrOutcomes && (
-              <a href="#outcomes" className="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+              <a href="#outcomes" className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700/70 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 transition">
                 Objectives & Outcomes
               </a>
             )}
             {hasModules && (
-              <a href="#syllabus" className="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+              <a href="#syllabus" className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700/70 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 transition">
                 Unit Syllabus
               </a>
             )}
-            <a href="#syllabus-pdf" className="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+            <a href="#syllabus-pdf" className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700/70 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 transition">
               Syllabus PDF
             </a>
-            <a href="#pyqs" className="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+            <a href="#pyqs" className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700/70 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 transition">
               PYQs
             </a>
-            <a href="#notes" className="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+            <a href="#notes" className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700/70 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 transition">
               Study Notes
             </a>
             {practicalEligible && (
-              <a href="#practicals" className="px-2.5 py-1 rounded-md bg-emerald-50 hover:bg-emerald-100 text-emerald-800 transition">
+              <a href="#practicals" className="px-2.5 py-1 rounded-md bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 text-emerald-800 dark:text-emerald-300 transition">
                 Practicals & Labs
               </a>
             )}
             {hasBooks && (
-              <a href="#reference-books" className="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+              <a href="#reference-books" className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700/70 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 transition">
                 Reference Books
               </a>
             )}
             {externalResources.length > 0 && (
-              <a href="#external-resources" className="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+              <a href="#external-resources" className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700/70 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 transition">
                 External Resources
               </a>
             )}
-            <a href="#video-lectures" className="px-2.5 py-1 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+            <a href="#video-lectures" className="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-700/70 hover:bg-slate-200 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 transition">
               Video Lectures
             </a>
           </div>
@@ -460,11 +460,11 @@ export function SubjectSyllabusView({
 
         {/* Data Review Flag (Displayed if subject is awaiting complete departmental extraction/validation) */}
         {!isDownloadEligible && (
-          <div className="bg-amber-50 border border-amber-200 rounded-2xl p-5 text-xs text-amber-900 flex items-start space-x-3 shadow-sm">
-            <AlertCircle className="h-5 w-5 text-amber-600 flex-shrink-0 mt-0.5" />
+          <div className="bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 rounded-2xl p-5 text-xs text-amber-900 dark:text-amber-200 flex items-start space-x-3 shadow-sm">
+            <AlertCircle className="h-5 w-5 text-amber-600 dark:text-amber-400 flex-shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <h4 className="font-bold text-sm text-amber-950">Academic Content Verification Notice</h4>
-              <p className="text-amber-800 leading-relaxed">
+              <h4 className="font-bold text-sm text-amber-950 dark:text-amber-200">Academic Content Verification Notice</h4>
+              <p className="text-amber-800 dark:text-amber-300 leading-relaxed">
                 {validationNotes ||
                   `The official syllabus document and unit scheme for ${subject.code} (${subject.name}) are undergoing validation by the Department of Computer Science & Engineering. Content is presented in accordance with Invertis University Academic Regulations.`}
               </p>
@@ -476,30 +476,30 @@ export function SubjectSyllabusView({
         {/* SECTION 2: COURSE OBJECTIVES AND LEARNING OUTCOMES                        */}
         {/* ========================================================================= */}
         {hasObjectivesOrOutcomes && (
-          <section id="outcomes" className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm space-y-6">
-            <div className="flex items-center space-x-2.5 pb-3 border-b border-slate-100">
-              <div className="p-2 bg-purple-50 text-purple-700 rounded-lg">
+          <section id="outcomes" className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 md:p-8 shadow-sm space-y-6">
+            <div className="flex items-center space-x-2.5 pb-3 border-b border-slate-100 dark:border-slate-700/80">
+              <div className="p-2 bg-purple-50 dark:bg-purple-950/55 text-purple-700 dark:text-purple-300 rounded-lg">
                 <BookmarkCheck className="h-5 w-5" />
               </div>
               <div>
-                <h2 className="text-lg font-bold text-slate-900">Course Objectives & Learning Outcomes</h2>
-                <p className="text-xs text-slate-500">Academic objectives and expected competencies upon course completion</p>
+                <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">Course Objectives & Learning Outcomes</h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400">Academic objectives and expected competencies upon course completion</p>
               </div>
             </div>
 
             {/* Course Objectives */}
             {hasObjectives && (
               <div className="space-y-3">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center">
-                  <Target className="h-4 w-4 mr-1.5 text-blue-600" /> Course Objectives
+                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center">
+                  <Target className="h-4 w-4 mr-1.5 text-blue-600 dark:text-blue-400" /> Course Objectives
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {objectivesList.map((obj, idx) => (
                     <div
                       key={idx}
-                      className="flex items-start space-x-3 p-3.5 rounded-xl bg-blue-50/40 border border-blue-100 text-xs text-slate-700 leading-relaxed"
+                      className="flex items-start space-x-3 p-3.5 rounded-xl bg-blue-50/40 dark:bg-blue-950/35 border border-blue-100 dark:border-blue-900/70 text-xs text-slate-700 dark:text-slate-200 leading-relaxed"
                     >
-                      <span className="font-mono font-bold text-blue-700 bg-blue-100 px-1.5 py-0.5 rounded text-[11px] flex-shrink-0">
+                      <span className="font-mono font-bold text-blue-700 dark:text-blue-300 bg-blue-100 dark:bg-blue-900/50 px-1.5 py-0.5 rounded text-[11px] flex-shrink-0">
                         OBJ {idx + 1}
                       </span>
                       <span className="break-words">{obj.replace(/^(?:CO|OBJ)?\s*\d+[:.]?\s*/i, "")}</span>
@@ -512,8 +512,8 @@ export function SubjectSyllabusView({
             {/* Course Outcomes (COs) */}
             {hasOutcomes && (
               <div className="space-y-3">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center">
-                  <CheckCircle className="h-4 w-4 mr-1.5 text-purple-600" /> Course Outcomes (COs)
+                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center">
+                  <CheckCircle className="h-4 w-4 mr-1.5 text-purple-600 dark:text-purple-400" /> Course Outcomes (COs)
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
                   {outcomesList.map((co, idx) => {
@@ -521,9 +521,9 @@ export function SubjectSyllabusView({
                     return (
                       <div
                         key={idx}
-                        className="flex items-start space-x-3 p-3.5 rounded-xl bg-purple-50/40 border border-purple-100 text-xs text-slate-700 leading-relaxed"
+                        className="flex items-start space-x-3 p-3.5 rounded-xl bg-purple-50/40 dark:bg-purple-950/35 border border-purple-100 dark:border-purple-900/70 text-xs text-slate-700 dark:text-slate-200 leading-relaxed"
                       >
-                        <span className="font-mono font-bold text-purple-700 bg-purple-100 px-1.5 py-0.5 rounded text-[11px] flex-shrink-0">
+                        <span className="font-mono font-bold text-purple-700 dark:text-purple-300 bg-purple-100 dark:bg-purple-900/50 px-1.5 py-0.5 rounded text-[11px] flex-shrink-0">
                           CO{idx + 1}
                         </span>
                         <span className="break-words">{cleanOutcome}</span>
@@ -540,18 +540,18 @@ export function SubjectSyllabusView({
         {/* SECTION 3: UNIT-WISE DETAILED SYLLABUS                                    */}
         {/* ========================================================================= */}
         {hasModules && (
-          <section id="syllabus" className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm space-y-6">
-            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+          <section id="syllabus" className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 md:p-8 shadow-sm space-y-6">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-700/80">
               <div className="flex items-center space-x-2.5">
-                <div className="p-2 bg-blue-50 text-blue-700 rounded-lg">
+                <div className="p-2 bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 rounded-lg">
                   <BookOpen className="h-5 w-5" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-slate-900">Unit-Wise Detailed Syllabus</h2>
-                  <p className="text-xs text-slate-500">Modules and topics prescribed in university curriculum</p>
+                  <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">Unit-Wise Detailed Syllabus</h2>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Modules and topics prescribed in university curriculum</p>
                 </div>
               </div>
-              <span className="text-xs font-semibold px-2.5 py-1 bg-slate-100 text-slate-600 rounded-md">
+              <span className="text-xs font-semibold px-2.5 py-1 bg-slate-100 dark:bg-slate-700/70 text-slate-600 dark:text-slate-300 rounded-md">
                 {details!.modules!.length} Modules
               </span>
             </div>
@@ -560,17 +560,17 @@ export function SubjectSyllabusView({
               {details!.modules!.map((mod, idx) => (
                 <div
                   key={idx}
-                  className="border border-slate-200 rounded-xl overflow-hidden shadow-sm"
+                  className="border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden shadow-sm"
                 >
                   {/* Module Header Bar */}
-                  <div className="bg-slate-900 text-white px-5 py-3 flex items-center justify-between">
+                  <div className="bg-slate-900 dark:bg-blue-600 text-white px-5 py-3 flex items-center justify-between">
                     <h3 className="font-bold text-sm tracking-wide break-words pr-2">{mod.title}</h3>
                     <span className="text-[11px] font-mono px-2 py-0.5 bg-slate-800 text-slate-300 rounded flex-shrink-0">
                       Unit {idx + 1}
                     </span>
                   </div>
                   {/* Module Content Area */}
-                  <div className="p-5 bg-white text-xs text-slate-700 leading-relaxed">
+                  <div className="p-5 bg-white dark:bg-slate-800 text-xs text-slate-700 dark:text-slate-200 leading-relaxed">
                     <p className="whitespace-pre-line break-words">{mod.topics}</p>
                   </div>
                 </div>
@@ -584,16 +584,16 @@ export function SubjectSyllabusView({
         {/* ========================================================================= */}
         <section id="syllabus-pdf">
           {syllabusResource && isDownloadEligible && isAvailable ? (
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm space-y-4">
+            <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 md:p-8 shadow-sm space-y-4">
               <div>
-                <h2 className="text-lg font-bold text-slate-900">Official Syllabus PDF Document</h2>
-                <p className="text-xs text-slate-500">
+                <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">Official Syllabus PDF Document</h2>
+                <p className="text-xs text-slate-500 dark:text-slate-400">
                   Department-authenticated curriculum document for {subject.name}
                 </p>
               </div>
 
               {/* Document Information Card */}
-              <div className="bg-slate-900 text-white rounded-xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
+              <div className="bg-slate-900 dark:bg-blue-600 text-white rounded-xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
                 <div className="flex items-center space-x-3.5 min-w-0 w-full sm:w-auto sm:flex-1">
                   <div className="p-3 bg-emerald-500/20 text-emerald-400 rounded-xl flex-shrink-0">
                     <FileText className="h-6 w-6" />
@@ -650,9 +650,9 @@ export function SubjectSyllabusView({
               </div>
 
               {/* Document Verification Notice */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-500 pt-3 border-t border-slate-100 gap-2">
-                <span className="flex items-center text-slate-600">
-                  <FileCheck className="h-3.5 w-3.5 text-emerald-600 mr-1.5 flex-shrink-0" />
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-3 border-t border-slate-100 dark:border-slate-700/80 gap-2">
+                <span className="flex items-center text-slate-600 dark:text-slate-300">
+                  <FileCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400 mr-1.5 flex-shrink-0" />
                   {isVerified
                     ? "Authenticated against official university curriculum & academic council ordinance."
                     : "Confirm current syllabus and examination requirements with your department."}
@@ -663,14 +663,14 @@ export function SubjectSyllabusView({
               </div>
             </div>
           ) : (
-            <div className="bg-white rounded-2xl border border-slate-200 p-6 md:p-8 shadow-sm">
+            <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-6 md:p-8 shadow-sm">
               <div className="flex items-start space-x-3.5">
-                <div className="p-2.5 bg-amber-50 text-amber-600 rounded-xl flex-shrink-0 border border-amber-200/50">
+                <div className="p-2.5 bg-amber-50 dark:bg-amber-950/50 text-amber-600 dark:text-amber-400 rounded-xl flex-shrink-0 border border-amber-200/50 dark:border-amber-800/50">
                   <Clock className="h-5 w-5" />
                 </div>
                 <div className="space-y-1">
-                  <h3 className="text-sm font-bold text-slate-900">Official Syllabus Document In Progress</h3>
-                  <p className="text-xs text-slate-600 leading-relaxed">
+                  <h3 className="text-sm font-bold text-slate-900 dark:text-slate-100">Official Syllabus Document In Progress</h3>
+                  <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                     The official subject-specific syllabus document for <strong>{subject.code} — {subject.name}</strong> is currently being digitized and verified from university records. Interactive modules and unit details above remain accessible.
                   </p>
                 </div>
@@ -694,18 +694,18 @@ export function SubjectSyllabusView({
         {/* Rendered ONLY if subject is practical-eligible and experiments exist       */}
         {/* ========================================================================= */}
         {hasExperiments && (
-          <section id="practicals" className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 md:p-8 shadow-sm">
-            <div className="flex items-center justify-between pb-3 mb-5 border-b border-slate-100">
+          <section id="practicals" className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-6 md:p-8 shadow-sm">
+            <div className="flex items-center justify-between pb-3 mb-5 border-b border-slate-100 dark:border-slate-700/80">
               <div className="flex items-center space-x-2.5">
-                <div className="p-2 bg-emerald-50 text-emerald-700 rounded-lg">
+                <div className="p-2 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 rounded-lg">
                   <FlaskConical className="h-5 w-5" />
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-slate-900">Prescribed Practical Experiments</h2>
-                  <p className="text-xs text-slate-500">Laboratory exercises prescribed in official curriculum</p>
+                  <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100">Prescribed Practical Experiments</h2>
+                  <p className="text-xs text-slate-500 dark:text-slate-400">Laboratory exercises prescribed in official curriculum</p>
                 </div>
               </div>
-              <span className="text-xs font-semibold px-2.5 py-1 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-md">
+              <span className="text-xs font-semibold px-2.5 py-1 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/70 rounded-md">
                 {cleanExperiments.length} Experiments
               </span>
             </div>
@@ -714,9 +714,9 @@ export function SubjectSyllabusView({
               {cleanExperiments.map((exp, idx) => (
                 <div
                   key={idx}
-                  className="p-3.5 bg-slate-50 rounded-xl border border-slate-100 text-xs text-slate-800 font-medium leading-relaxed flex items-start space-x-2.5"
+                  className="p-3.5 bg-slate-50 dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-700/80 text-xs text-slate-800 dark:text-slate-100 font-medium leading-relaxed flex items-start space-x-2.5"
                 >
-                  <span className="font-mono text-[11px] font-bold text-emerald-700 bg-emerald-100 px-1.5 py-0.5 rounded flex-shrink-0 mt-0.5">
+                  <span className="font-mono text-[11px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-100 dark:bg-emerald-900/50 px-1.5 py-0.5 rounded flex-shrink-0 mt-0.5">
                     {idx + 1}
                   </span>
                   <span className="break-words">{exp.replace(/^[0-9]+[.)]\s*/, "")}</span>
@@ -741,18 +741,18 @@ export function SubjectSyllabusView({
             <div className={hasTextBooks && hasRefBooks ? "grid grid-cols-1 md:grid-cols-2 gap-6" : "w-full"}>
               {/* Recommended Textbooks */}
               {hasTextBooks && (
-                <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm">
-                  <h3 className="text-base font-bold text-slate-900 mb-3 flex items-center">
-                    <BookOpen className="h-4 w-4 mr-2 text-emerald-700 flex-shrink-0" />
+                <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-6 shadow-sm">
+                  <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 mb-3 flex items-center">
+                    <BookOpen className="h-4 w-4 mr-2 text-emerald-700 dark:text-emerald-300 flex-shrink-0" />
                     Recommended Textbooks
                   </h3>
-                  <ul className="space-y-2 text-xs text-slate-700">
+                  <ul className="space-y-2 text-xs text-slate-700 dark:text-slate-200">
                     {textBooksList.map((book, idx) => (
                       <li
                         key={idx}
-                        className="p-3 bg-slate-50 rounded-lg border border-slate-100 leading-relaxed"
+                        className="p-3 bg-slate-50 dark:bg-slate-900 rounded-lg border border-slate-100 dark:border-slate-700/80 leading-relaxed"
                       >
-                        <span className="font-semibold text-slate-900 block break-words">{book}</span>
+                        <span className="font-semibold text-slate-900 dark:text-slate-100 block break-words">{book}</span>
                       </li>
                     ))}
                   </ul>
@@ -761,18 +761,18 @@ export function SubjectSyllabusView({
 
               {/* Reference Books */}
               {hasRefBooks && (
-                <div className="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm">
-                  <h3 className="text-base font-bold text-slate-900 mb-3 flex items-center">
-                    <BookOpen className="h-4 w-4 mr-2 text-slate-600 flex-shrink-0" />
+                <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-4 sm:p-6 shadow-sm">
+                  <h3 className="text-base font-bold text-slate-900 dark:text-slate-100 mb-3 flex items-center">
+                    <BookOpen className="h-4 w-4 mr-2 text-slate-600 dark:text-slate-300 flex-shrink-0" />
                     Reference Books
                   </h3>
-                  <ul className="space-y-2 text-xs text-slate-700">
+                  <ul className="space-y-2 text-xs text-slate-700 dark:text-slate-200">
                     {referenceBooksList.map((book, idx) => (
                       <li
                         key={idx}
-                        className="p-3 bg-slate-50 rounded-lg border border-slate-100 leading-relaxed"
+                        className="p-3 bg-slate-50 dark:bg-slate-900 rounded-lg border border-slate-100 dark:border-slate-700/80 leading-relaxed"
                       >
-                        <span className="font-semibold text-slate-900 block break-words">{book}</span>
+                        <span className="font-semibold text-slate-900 dark:text-slate-100 block break-words">{book}</span>
                       </li>
                     ))}
                   </ul>

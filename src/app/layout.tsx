@@ -6,6 +6,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { NavigationProgress } from "@/components/common/NavigationProgress";
 import { GoatCounter } from "@/components/common/GoatCounter";
+import { ThemeProvider, THEME_INIT_SCRIPT } from "@/components/theme/ThemeProvider";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -91,26 +92,30 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${inter.variable} ${plusJakartaSans.variable}`}>
+    <html lang="en" className={`${inter.variable} ${plusJakartaSans.variable}`} suppressHydrationWarning>
       <head>
+        <meta name="color-scheme" content="light dark" />
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-[#F7F9FC] text-[#111827] font-sans antialiased">
-        <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-white focus:text-brand-navy focus:font-bold focus:shadow-md focus:ring-2 focus:ring-blue-600 focus:rounded-lg">
-          Skip to content
-        </a>
-        <Suspense fallback={null}>
-          <NavigationProgress />
-        </Suspense>
-        <Navbar />
-        <main id="main-content" className="flex-1 w-full">{children}</main>
-        <Footer />
-        <Suspense fallback={null}>
-          <GoatCounter />
-        </Suspense>
+      <body className="min-h-screen flex flex-col bg-[#F7F9FC] dark:bg-[#0F172A] text-[#111827] dark:text-[#F1F5F9] font-sans antialiased selection:bg-blue-100 dark:selection:bg-blue-900/60 selection:text-brand-navy dark:selection:text-blue-100">
+        <ThemeProvider>
+          <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-white dark:focus:bg-slate-900 focus:text-brand-navy dark:focus:text-slate-100 focus:font-bold focus:shadow-md focus:ring-2 focus:ring-blue-600 dark:focus:ring-blue-400 focus:rounded-lg">
+            Skip to content
+          </a>
+          <Suspense fallback={null}>
+            <NavigationProgress />
+          </Suspense>
+          <Navbar />
+          <main id="main-content" className="flex-1 w-full">{children}</main>
+          <Footer />
+          <Suspense fallback={null}>
+            <GoatCounter />
+          </Suspense>
+        </ThemeProvider>
       </body>
     </html>
   );

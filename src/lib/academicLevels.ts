@@ -43,7 +43,7 @@ export const ACADEMIC_LEVEL_METADATA: Record<AcademicLevel, AcademicLevelMeta> =
     shortTitle: "Diploma",
     badgeLabel: "Diploma",
     description: "Foundational polytechnic engineering & diploma credentials developing essential technical skills.",
-    badgeClass: "bg-amber-50 text-amber-800 border-amber-200",
+    badgeClass: "bg-amber-50 dark:bg-amber-950/50 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800/70",
     headerBorderClass: "border-l-4 border-amber-500",
   },
   undergraduate: {
@@ -53,7 +53,7 @@ export const ACADEMIC_LEVEL_METADATA: Record<AcademicLevel, AcademicLevelMeta> =
     shortTitle: "UG",
     badgeLabel: "Undergraduate",
     description: "Bachelor of Technology, Computer Applications, and specialized industry-aligned bachelor degrees.",
-    badgeClass: "bg-blue-50 text-blue-800 border-blue-200",
+    badgeClass: "bg-blue-50 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border-blue-200 dark:border-blue-800/70",
     headerBorderClass: "border-l-4 border-blue-600",
   },
   postgraduate: {
@@ -63,7 +63,7 @@ export const ACADEMIC_LEVEL_METADATA: Record<AcademicLevel, AcademicLevelMeta> =
     shortTitle: "PG",
     badgeLabel: "Postgraduate",
     description: "Master of Technology, MCA, and advanced post-graduate professional engineering studies.",
-    badgeClass: "bg-indigo-50 text-indigo-800 border-indigo-200",
+    badgeClass: "bg-indigo-50 dark:bg-indigo-950/55 text-indigo-800 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800/70",
     headerBorderClass: "border-l-4 border-indigo-600",
   },
   doctoral: {
@@ -73,7 +73,7 @@ export const ACADEMIC_LEVEL_METADATA: Record<AcademicLevel, AcademicLevelMeta> =
     shortTitle: "Ph.D.",
     badgeLabel: "Doctoral Research",
     description: "Terminal academic research degree covering advanced coursework, published research, and doctoral thesis.",
-    badgeClass: "bg-rose-50 text-rose-800 border-rose-200",
+    badgeClass: "bg-rose-50 dark:bg-rose-950/55 text-rose-800 dark:text-rose-300 border-rose-200 dark:border-rose-800/70",
     headerBorderClass: "border-l-4 border-rose-600",
   },
 };
