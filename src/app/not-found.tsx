@@ -13,7 +13,8 @@ export default function NotFound() {
             alt="Invertis Learn Logo"
             width={64}
             height={64}
-            className="w-16 h-16 aspect-square object-contain"
+            priority
+            className="w-16 h-16 rounded-full dark:ring-1 dark:ring-white/15 aspect-square object-contain"
           />
         </div>
 

@@ -1,10 +1,11 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ShieldCheck, MapPin, ExternalLink, Wrench, BookOpen, Info, ArrowUpRight, Search } from "lucide-react";
+import { PwaFooterInstallButton } from "@/components/pwa/PwaFooterInstallButton";
 
 export function Footer() {
   return (
-    <footer className="mt-auto bg-brand-navy dark:bg-[#0B1222] text-slate-300 border-t border-slate-800 dark:border-slate-800/90">
+    <footer className="mt-auto bg-brand-navy dark:bg-[#0B1222] text-slate-300 border-t border-slate-800 dark:border-slate-800/90 safe-area-bottom">
       <nav aria-label="Resource discovery" className="site-container py-3.5 flex flex-wrap items-center justify-between text-xs text-slate-400 border-b border-slate-800/80 gap-2">
         <div className="flex items-center gap-3 sm:gap-4 flex-wrap">
           <Link href="/search" className="hover:text-white transition flex items-center gap-1.5 font-medium text-slate-300">
@@ -160,15 +161,16 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-10 pt-6 border-t border-slate-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-3 text-center sm:text-left">
-          <p>© {new Date().getFullYear()} Invertis Learn. Open Academic Companion for Invertis University students.</p>
-          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-3 sm:gap-4 pt-1 sm:pt-0">
+        <div className="mt-10 pt-6 border-t border-slate-800 flex flex-col lg:flex-row items-center justify-between text-xs text-slate-500 gap-3 text-center lg:text-left">
+          <p className="shrink-0">© {new Date().getFullYear()} Invertis Learn. Open Academic Companion for Invertis University students.</p>
+          <div className="flex flex-wrap items-center justify-center lg:justify-end gap-x-3 gap-y-1.5 pt-1 lg:pt-0">
             <Link href="/about" className="hover:text-slate-300 py-1">About</Link>
             <Link href="/engineering" className="hover:text-slate-300 py-1">CSE Programmes</Link>
             <Link href="/privacy" className="hover:text-slate-300 py-1">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-slate-300 py-1">Terms of Use</Link>
             <Link href="/disclaimer" className="hover:text-slate-300 py-1">Disclaimer</Link>
             <Link href="/contact" className="hover:text-slate-300 py-1">Contact</Link>
+            <PwaFooterInstallButton />
             <a href="https://erp.invertisuniversity.ac.in/" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 flex items-center space-x-1 py-1">
               <span>University ERP</span>
               <ExternalLink className="w-3 h-3" />

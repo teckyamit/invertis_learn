@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Offline | Invertis Learn</title>
+  <link rel="icon" href="/favicon-32x32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <script>
+    (function () {
+      try {
+        var mode = localStorage.getItem("invertis_learn_theme_v1");
+        if (mode !== "light" && mode !== "dark" && mode !== "system") mode = "system";
+        var isDark = mode === "dark" || (mode === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+        if (isDark) document.documentElement.classList.add("dark");
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-main: #f7f9fc;
+      --bg-card: #ffffff;
+      --text-primary: #101e3a;
+      --text-secondary: #475569;
+      --border-subtle: #e2e8f0;
+      --badge-bg: #fff1f2;
+      --badge-text: #be123c;
+      --badge-border: #fecdd3;
+      --btn-primary: #2563eb;
+      --btn-primary-hover: #1d4ed8;
+      --btn-secondary-bg: #f1f5f9;
+      --btn-secondary-text: #334155;
+      --btn-secondary-hover: #e2e8f0;
+    }
+    html.dark {
+      --bg-main: #0f172a;
+      --bg-card: #1e293b;
+      --text-primary: #f1f5f9;
+      --text-secondary: #cbd5e1;
+      --border-subtle: #334155;
+      --badge-bg: rgba(136, 19, 55, 0.35);
+      --badge-text: #fda4af;
+      --badge-border: rgba(159, 18, 57, 0.65);
+      --btn-primary: #2563eb;
+      --btn-primary-hover: #3b82f6;
+      --btn-secondary-bg: #334155;
+      --btn-secondary-text: #f1f5f9;
+      --btn-secondary-hover: #475569;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      padding-top: max(1.5rem, env(safe-area-inset-top));
+      padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+    }
+    .card {
+      width: 100%;
+      max-width: 29rem;
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1rem;
+      padding: 2rem;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    }
+    .logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 9999px;
+      object-fit: contain;
+      margin: 0 auto 1rem;
+      display: block;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.75rem;
+      border-radius: 9999px;
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid var(--badge-border);
+      margin-bottom: 0.9rem;
+    }
+    h1 {
+      margin: 0 0 0.65rem;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    p {
+      margin: 0 0 1.5rem;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      justify-content: center;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.625rem 1.25rem;
+      border-radius: 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease;
+    }
+    .btn-primary {
+      background-color: var(--btn-primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background-color: var(--btn-primary-hover); }
+    .btn-secondary {
+      background-color: var(--btn-secondary-bg);
+      color: var(--btn-secondary-text);
+      border-color: var(--border-subtle);
+    }
+    .btn-secondary:hover { background-color: var(--btn-secondary-hover); }
+  </style>
+</head>
+<body>
+  <main class="card" role="main">
+    <img src="/images/invertis-learn-logo-192.png" alt="Invertis Learn Logo" class="logo" width="64" height="64" />
+    <span class="badge">Offline Mode</span>
+    <h1>You Are Currently Offline</h1>
+    <p>
+      Invertis Learn requires an internet connection to load live curricula, search queries, and PDF files that have not already been loaded in this session.
+    </p>
+    <div class="actions">
+      <button type="button" id="offline-retry-btn" class="btn btn-primary">Try Again</button>
+      <a href="/" class="btn btn-secondary">Return Home</a>
+    </div>
+  </main>
+  <script>
+    (function () {
+      var btn = document.getElementById("offline-retry-btn");
+      if (btn) {
+        btn.addEventListener("click", function () {
+          window.location.reload();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

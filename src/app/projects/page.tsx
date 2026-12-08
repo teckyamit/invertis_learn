@@ -1,11 +1,12 @@
 import React from "react";
 import Link from "next/link";
 import { db } from "@/lib/db";
+import { getPublicResourceCounts } from "@/lib/analytics";
+import { ProjectTemplateActions } from "@/components/analytics/ProjectTemplateActions";
 import { ContentNotice } from "@/components/resources/ContentNotice";
 import {
   FolderGit2,
   FileText,
-  Download,
   Calendar,
   Layers,
   ChevronRight,
@@ -47,6 +48,9 @@ export default async function ProjectsHubPage() {
   const uniqueTemplates = Array.from(
     new Map(projectResources.map((r) => [r.storedFileName, r])).values()
   );
+  const templateCounts = await getPublicResourceCounts(
+    uniqueTemplates.map((t) => t.id)
+  ).catch(() => ({} as Record<string, { opens: number; downloads: number }>));
 
   // Capstone subjects
   const capstoneSubjects = await db.subject.findMany({
@@ -227,18 +231,13 @@ export default async function ProjectsHubPage() {
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-slate-100 dark:border-slate-700/80 flex items-center justify-between">
-                    <span className="text-[11px] text-slate-400 font-mono">{formattedSize}</span>
-
-                    <a
-                      href={`/api/projects/download?file=${encodeURIComponent(tpl.storedFileName)}&name=${encodeURIComponent(tpl.title)}`}
-                      className="inline-flex items-center px-3 py-1.5 text-xs font-semibold text-white bg-brand-navy dark:bg-blue-600 hover:bg-brand-blue rounded-lg shadow-xs transition"
-                      title="Download official PDF"
-                    >
-                      <Download className="h-3.5 w-3.5 mr-1" />
-                      Download
-                    </a>
-                  </div>
+                  <ProjectTemplateActions
+                    resourceId={tpl.id}
+                    storedFileName={tpl.storedFileName}
+                    title={tpl.title}
+                    formattedSize={formattedSize}
+                    initialCounts={templateCounts[tpl.id] ?? { opens: 0, downloads: 0 }}
+                  />
                 </div>
               );
             })}

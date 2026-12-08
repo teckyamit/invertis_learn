@@ -1,6 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
+import { useResourceAnalytics } from "@/components/analytics/ResourceAnalyticsProvider";
+import { ResourceCounters } from "@/components/analytics/ResourceCounters";
 import {
   ExternalLink,
   Globe,
@@ -38,6 +40,7 @@ export function ExternalResourcesSection({
   resources,
 }: ExternalResourcesSectionProps) {
   const [selectedCategory, setSelectedCategory] = useState<string>("ALL");
+  const { trackResourceAction } = useResourceAnalytics();
 
   // Extract unique categories
   const categories = Array.from(new Set(resources.map((r) => r.category)));
@@ -166,22 +169,26 @@ export function ExternalResourcesSection({
               </div>
 
               {/* Direct Open in New Tab Action */}
-              <div className="pt-2 border-t border-slate-100 dark:border-slate-700/80 flex items-center justify-between">
-                <span className="text-[11px] text-slate-400 font-medium flex items-center">
-                  <CheckCircle2 className="h-3 w-3 mr-1 text-emerald-600 dark:text-emerald-400" />
-                  Verified Educational Source
-                </span>
+              <div className="pt-2.5 border-t border-slate-100 dark:border-slate-700/80 space-y-2 mt-2">
+                <ResourceCounters resourceId={res.id} />
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[11px] text-slate-400 font-medium flex items-center">
+                    <CheckCircle2 className="h-3 w-3 mr-1 text-emerald-600 dark:text-emerald-400" />
+                    Verified Educational Source
+                  </span>
 
-                <a
-                  href={res.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center text-xs font-semibold text-emerald-700 dark:text-emerald-300 hover:text-emerald-800 dark:hover:text-emerald-200 transition group-hover:underline"
-                  title={`Open ${res.title} in a new tab`}
-                >
-                  Visit Resource
-                  <ExternalLink className="h-3.5 w-3.5 ml-1" />
-                </a>
+                  <a
+                    href={res.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => trackResourceAction(res.id, "OPEN")}
+                    className="inline-flex items-center text-xs font-semibold text-emerald-700 dark:text-emerald-300 hover:text-emerald-800 dark:hover:text-emerald-200 transition group-hover:underline shrink-0"
+                    title={`Open ${res.title} in a new tab`}
+                  >
+                    Visit Resource
+                    <ExternalLink className="h-3.5 w-3.5 ml-1" />
+                  </a>
+                </div>
               </div>
             </div>
           ))}

@@ -6,6 +6,7 @@ import { FileQuestion, Filter, Plus, Calendar, AlertCircle, X, Download, Externa
 import { PYQCard, PYQResource } from "./PYQCard";
 import { PYQUploadModal } from "./PYQUploadModal";
 import { ResourceRequestModal } from "@/components/modals/ResourceRequestModal";
+import { useResourceAnalytics } from "@/components/analytics/ResourceAnalyticsProvider";
 
 interface PYQSectionProps {
   subjectId: string;
@@ -26,6 +27,7 @@ export function PYQSection({
   const [uploadModalOpen, setUploadModalOpen] = useState(false);
   const [requestModalOpen, setRequestModalOpen] = useState(false);
   const [previewPyq, setPreviewPyq] = useState<PYQResource | null>(null);
+  const { trackResourceAction } = useResourceAnalytics();
 
   // Derive unique years available
   const availableYears = useMemo(() => {
@@ -137,7 +139,10 @@ export function PYQSection({
             <PYQCard
               key={pyq.id}
               pyq={pyq}
-              onPreview={(item) => setPreviewPyq(item)}
+              onPreview={(item) => {
+                trackResourceAction(item.id, "OPEN");
+                setPreviewPyq(item);
+              }}
             />
           ))}
         </div>
@@ -231,6 +236,7 @@ export function PYQSection({
                   href={`/uploads/pyq/${previewPyq.storedFileName}`}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => trackResourceAction(previewPyq.id, "OPEN")}
                   className="px-2.5 py-1 text-xs font-medium text-slate-300 bg-slate-800 hover:bg-slate-700 rounded-lg flex items-center"
                 >
                   <ExternalLink className="h-3.5 w-3.5 mr-1" />
@@ -238,6 +244,7 @@ export function PYQSection({
                 </a>
                 <a
                   href={`/api/pyq/download?file=${encodeURIComponent(previewPyq.storedFileName)}&name=${encodeURIComponent(previewPyq.title)}`}
+                  onClick={() => trackResourceAction(previewPyq.id, "DOWNLOAD")}
                   className="px-3 py-1 text-xs font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-lg flex items-center"
                 >
                   <Download className="h-3.5 w-3.5 mr-1" />
@@ -265,6 +272,7 @@ export function PYQSection({
                   </p>
                   <a
                     href={`/api/pyq/download?file=${encodeURIComponent(previewPyq.storedFileName)}&name=${encodeURIComponent(previewPyq.title)}`}
+                    onClick={() => trackResourceAction(previewPyq.id, "DOWNLOAD")}
                     className="px-4 py-2 text-xs font-semibold text-white bg-blue-700 rounded-lg shadow-sm"
                   >
                     Download Question Paper PDF

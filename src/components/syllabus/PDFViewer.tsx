@@ -2,20 +2,28 @@
 
 import React, { useState } from "react";
 import { Download, ExternalLink, FileText, CheckCircle2, ShieldCheck } from "lucide-react";
+import {
+  PublicResourceCounts,
+  useResourceAnalytics,
+} from "@/components/analytics/ResourceAnalyticsProvider";
+import { ResourceCounters } from "@/components/analytics/ResourceCounters";
 
 interface PDFViewerProps {
   filePath: string;
   fileName: string;
   title: string;
   fileSizeBytes?: number;
+  resourceId?: string;
+  initialCounts?: PublicResourceCounts;
 }
 
 /**
  * Universal Official Syllabus PDF Document Card
  * (Phase 3 Standard: Zero embedded iframe/object viewers; pure validated download action)
  */
-export function PDFViewer({ filePath, fileName, title, fileSizeBytes }: PDFViewerProps) {
+export function PDFViewer({ filePath, fileName, title, fileSizeBytes, resourceId, initialCounts }: PDFViewerProps) {
   const [downloading, setDownloading] = useState(false);
+  const { trackResourceAction } = useResourceAnalytics();
 
   // Formatted file size string
   const formattedSize = fileSizeBytes
@@ -30,6 +38,9 @@ export function PDFViewer({ filePath, fileName, title, fileSizeBytes }: PDFViewe
 
   const handleDownload = () => {
     setDownloading(true);
+    if (resourceId) {
+      trackResourceAction(resourceId, "DOWNLOAD");
+    }
     const link = document.createElement("a");
     link.href = downloadUrl;
     link.download = fileName;
@@ -58,6 +69,13 @@ export function PDFViewer({ filePath, fileName, title, fileSizeBytes }: PDFViewe
               <span>•</span>
               <span className="text-emerald-400 font-medium">Official Invertis University Document</span>
             </div>
+            {resourceId && (
+              <ResourceCounters
+                resourceId={resourceId}
+                initialCounts={initialCounts}
+                className="text-slate-300 dark:text-slate-200 mt-1.5"
+              />
+            )}
           </div>
         </div>
 
@@ -66,6 +84,11 @@ export function PDFViewer({ filePath, fileName, title, fileSizeBytes }: PDFViewe
             href={staticPdfUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => {
+              if (resourceId) {
+                trackResourceAction(resourceId, "OPEN");
+              }
+            }}
             className="inline-flex items-center justify-center px-3.5 py-2 text-xs font-medium text-slate-200 bg-slate-800 hover:bg-slate-700 rounded-xl transition flex-1 sm:flex-initial"
             title="Open PDF in a new tab"
           >

@@ -33,10 +33,12 @@ import {
   TrendingUp,
   Sparkles,
   FileCheck,
-  Globe
+  Globe,
+  BarChart3
 } from "lucide-react";
 import { NOTE_RESOURCE_TYPES, PRACTICAL_RESOURCE_TYPES } from "@/lib/academic-categories";
 import { AcademicResourceManager } from "./AcademicResourceManager";
+import { ResourceAnalyticsPanel } from "./ResourceAnalyticsPanel";
 
 type Resource = {
   id: string;
@@ -127,8 +129,8 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
   const [rejectionReason, setRejectionReason] = useState<string>("");
   const [editingResource, setEditingResource] = useState<Resource | null>(null);
 
-  // Master Portal View: Moderation vs Requests & Reports vs Academic Resource Manager
-  const [activePortalTab, setActivePortalTab] = useState<"moderation" | "requests" | "academic_resources">("moderation");
+  // Master Portal View: Moderation vs Requests & Reports vs Academic Resource Manager vs Resource Analytics
+  const [activePortalTab, setActivePortalTab] = useState<"moderation" | "requests" | "academic_resources" | "analytics">("moderation");
   const [requestsSubTab, setRequestsSubTab] = useState<"demand" | "requests" | "reports">("demand");
   const [studentRequests, setStudentRequests] = useState<any[]>([]);
   const [contentReports, setContentReports] = useState<any[]>([]);
@@ -201,7 +203,7 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
     if (signedIn) {
       if (activePortalTab === "moderation") {
         void load();
-      } else {
+      } else if (activePortalTab === "requests") {
         void loadRequests();
       }
     }
@@ -681,6 +683,19 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
                 79
               </span>
             </button>
+
+            <button
+              type="button"
+              onClick={() => setActivePortalTab("analytics")}
+              className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center space-x-2 cursor-pointer ${
+                activePortalTab === "analytics"
+                  ? "bg-slate-900 dark:bg-blue-600 text-white shadow-xs"
+                  : "bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700"
+              }`}
+            >
+              <BarChart3 className="h-4 w-4 text-blue-500" />
+              <span>Resource Analytics</span>
+            </button>
           </div>
 
           {activePortalTab === "moderation" ? (
@@ -1058,6 +1073,8 @@ export function CuratorDashboard({ authenticated, configured }: { authenticated:
         </>
       ) : activePortalTab === "academic_resources" ? (
         <AcademicResourceManager />
+      ) : activePortalTab === "analytics" ? (
+        <ResourceAnalyticsPanel />
       ) : (
         /* Student Demand & Content Reports View */
         <div className="space-y-6">

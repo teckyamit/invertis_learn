@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { allowAttempt, createSession, curatorConfigured, isCurator, sameOrigin, SESSION_COOKIE, SESSION_SECONDS, validAccessKey } from "@/lib/access";
+import { allowAttempt, createSession, curatorConfigured, isCurator, sameOrigin, SESSION_COOKIE, SESSION_SECONDS, validAccessKey, VISITOR_COOKIE } from "@/lib/access";
+import { linkGuestVisitorToAccount } from "@/lib/analytics";
 export async function GET() { return NextResponse.json({ authenticated: await isCurator(), configured: curatorConfigured() }, { headers: { "Cache-Control": "no-store" } }); }
 export async function POST(request: NextRequest) {
   if (!sameOrigin(request)) return NextResponse.json({ error: "Invalid request origin" }, { status: 403 });
@@ -14,11 +15,15 @@ export async function POST(request: NextRequest) {
   let key: unknown;
   try { key = JSON.parse(Buffer.concat(chunks).toString()).key; } catch { return NextResponse.json({ error: "Invalid request" }, { status: 400 }); }
   if (typeof key !== "string" || !validAccessKey(key)) return NextResponse.json({ error: "Invalid access key" }, { status: 401 });
+  const guestVisitorToken = request.cookies.get(VISITOR_COOKIE)?.value;
+  if (guestVisitorToken) {
+    await linkGuestVisitorToAccount(guestVisitorToken, "curator:admin").catch(() => false);
+  }
   const response = NextResponse.json({ success: true });
-  response.cookies.set(SESSION_COOKIE, createSession(), { httpOnly: true, sameSite: "strict", secure: request.nextUrl.protocol === "https:", maxAge: SESSION_SECONDS, path: "/" });
+  response.cookies.set(SESSION_COOKIE, createSession(), { httpOnly: true, sameSite: "strict", secure: request.nextUrl.protocol === "https:" || request.headers.get("x-forwarded-proto") === "https", maxAge: SESSION_SECONDS, path: "/" });
   return response;
 }
 export async function DELETE(request: NextRequest) {
   if (!sameOrigin(request)) return NextResponse.json({ error: "Invalid request origin" }, { status: 403 });
-  const response = NextResponse.json({ success: true }); response.cookies.delete(SESSION_COOKIE); return response;
+  const response = NextResponse.json({ success: true }); response.cookies.delete(SESSION_COOKIE); response.cookies.delete(VISITOR_COOKIE); return response;
 }

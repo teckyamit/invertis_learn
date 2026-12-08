@@ -83,13 +83,13 @@ export function Navbar() {
   }, [drawerOpen]);
 
   return (
-    <header className="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-xs">
+    <header className="sticky top-0 z-50 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-xs safe-area-top">
       <div className="site-container max-sm:px-3 min-[375px]:max-sm:px-4">
         <div className="flex items-center justify-between gap-2 xl:gap-3 h-16">
           {/* Logo & Brand (Protected from flex compression at all widths) */}
           <Link
             href="/"
-            className="flex items-center gap-1.5 min-[375px]:gap-2.5 sm:gap-3 group shrink-0 whitespace-nowrap rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+            className="flex items-center gap-1.5 min-[375px]:gap-2.5 sm:gap-3 group shrink-0 whitespace-nowrap min-h-[44px] py-1 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
           >
             <Image
               src="/images/invertis-learn-logo.png"

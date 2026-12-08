@@ -132,10 +132,12 @@ model AcademicResource {
   reviewedAt       DateTime?
   reviewNote       String?
   uploadedById     String?
-  uploadedBy       User?             @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
+  uploadedBy       User?                      @relation(fields: [uploadedById], references: [id], onDelete: SetNull)
   blob             ResourceBlob?
-  createdAt        DateTime          @default(now())
-  updatedAt        DateTime          @updatedAt
+  analyticsSummary ResourceAnalyticsSummary?
+  analyticsEvents  ResourceAnalyticsEvent[]
+  createdAt        DateTime                   @default(now())
+  updatedAt        DateTime                   @updatedAt
 
   @@index([subjectId, categoryId])
   @@index([categoryId, academicYear])
@@ -177,10 +179,12 @@ model ExternalResource {
   unitNumber   Int?     // 1, 2, 3, etc. or null
   topic        String?
   pricingType  String   @default("FREE") // "FREE", "FREEMIUM", "PAID"
-  resourceType String   @default("TUTORIAL") // "DOCUMENTATION", "TUTORIAL", "COURSE", "PRACTICE", "SIMULATOR", "NOTES"
-  isVerified   Boolean  @default(true)
-  createdAt    DateTime @default(now())
-  updatedAt    DateTime @updatedAt
+  resourceType     String                    @default("TUTORIAL") // "DOCUMENTATION", "TUTORIAL", "COURSE", "PRACTICE", "SIMULATOR", "NOTES"
+  isVerified       Boolean                   @default(true)
+  analyticsSummary ResourceAnalyticsSummary?
+  analyticsEvents  ResourceAnalyticsEvent[]
+  createdAt        DateTime                  @default(now())
+  updatedAt        DateTime                  @updatedAt
 
   @@index([subjectId, category])
   @@index([subjectId, unitNumber])
@@ -198,10 +202,12 @@ model VideoLecture {
   unitNumber  Int?     // 1, 2, 3, etc. or null
   topic       String?
   description String
-  pricingType String   @default("FREE")
-  isVerified  Boolean  @default(true)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  pricingType      String                    @default("FREE")
+  isVerified       Boolean                   @default(true)
+  analyticsSummary ResourceAnalyticsSummary?
+  analyticsEvents  ResourceAnalyticsEvent[]
+  createdAt        DateTime                  @default(now())
+  updatedAt        DateTime                  @updatedAt
 
   @@index([subjectId, unitNumber])
 }
@@ -215,4 +221,68 @@ model AuditEvent {
   createdAt DateTime @default(now())
 
   @@index([createdAt])
+}
+
+model ResourceAnalyticsSummary {
+  id                 String            @id @default(cuid())
+  resourceId         String            @unique
+  resourceKind       String            @default("ACADEMIC_RESOURCE") // ACADEMIC_RESOURCE, EXTERNAL_RESOURCE, VIDEO_LECTURE
+  academicResourceId String?           @unique
+  academicResource   AcademicResource? @relation(fields: [academicResourceId], references: [id], onDelete: Cascade)
+  externalResourceId String?           @unique
+  externalResource   ExternalResource? @relation(fields: [externalResourceId], references: [id], onDelete: Cascade)
+  videoLectureId     String?           @unique
+  videoLecture       VideoLecture?     @relation(fields: [videoLectureId], references: [id], onDelete: Cascade)
+  openCount          Int               @default(0)
+  downloadCount      Int               @default(0)
+  updatedAt          DateTime          @updatedAt
+
+  @@index([resourceKind])
+}
+
+model ResourceAnalyticsEvent {
+  id                 String            @id @default(cuid())
+  eventId            String            @unique
+  resourceId         String
+  resourceKind       String            @default("ACADEMIC_RESOURCE") // ACADEMIC_RESOURCE, EXTERNAL_RESOURCE, VIDEO_LECTURE
+  academicResourceId String?
+  academicResource   AcademicResource? @relation(fields: [academicResourceId], references: [id], onDelete: Cascade)
+  externalResourceId String?
+  externalResource   ExternalResource? @relation(fields: [externalResourceId], references: [id], onDelete: Cascade)
+  videoLectureId     String?
+  videoLecture       VideoLecture?     @relation(fields: [videoLectureId], references: [id], onDelete: Cascade)
+  actionType         String            // OPEN, DOWNLOAD
+  measurementType    String            @default("FIRST_PARTY") // FIRST_PARTY, EXTERNAL_REQUEST
+  visitorKey         String
+  identityType       String            @default("GUEST") // ACCOUNT, GUEST
+  createdAt          DateTime          @default(now())
+
+  @@index([resourceId, createdAt])
+  @@index([createdAt, actionType])
+  @@index([visitorKey, createdAt])
+  @@index([resourceId, visitorKey, createdAt])
+  @@index([academicResourceId])
+  @@index([externalResourceId])
+  @@index([videoLectureId])
+}
+
+model SiteVisitEvent {
+  id           String   @id @default(cuid())
+  eventId      String   @unique
+  visitorKey   String
+  identityType String   @default("GUEST") // ACCOUNT, GUEST
+  path         String
+  createdAt    DateTime @default(now())
+
+  @@index([createdAt])
+  @@index([visitorKey, createdAt])
+}
+
+model AnalyticsVisitorLink {
+  id         String   @id @default(cuid())
+  guestKey   String   @unique
+  accountKey String
+  linkedAt   DateTime @default(now())
+
+  @@index([accountKey])
 }

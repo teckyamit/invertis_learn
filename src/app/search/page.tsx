@@ -2,8 +2,13 @@ import Link from "next/link";
 import { db } from "@/lib/db";
 import { activeSubject } from "@/lib/resource-policy";
 import { getSearchProgrammes } from "@/lib/catalogue";
-import { Search, BookOpen, Layers, ChevronRight, Home, Filter } from "lucide-react";
+import { getPublicResourceCounts } from "@/lib/analytics";
+import { Search, BookOpen, Layers, ChevronRight, Home, Filter, FileText } from "lucide-react";
 import { SearchFilterForm } from "@/components/search/SearchFilterForm";
+import {
+  SearchResourceCard,
+  SearchResourceCardItem,
+} from "@/components/analytics/SearchResourceCard";
 import { getSubjectCodeVariants } from "@/lib/academic-credits";
 
 export const dynamic = "force-dynamic";
@@ -66,7 +71,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
     }
   };
 
-  const [subjects, total, sortedProgrammes] = await Promise.all([
+  const [subjects, total, sortedProgrammes, matchingResourcesRaw] = await Promise.all([
     db.subject.findMany({ 
       where, 
       select: { 
@@ -97,7 +102,68 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
     }),
     db.subject.count({ where }),
     getSearchProgrammes(),
+    q
+      ? db.academicResource.findMany({
+          where: {
+            isPublished: true,
+            subject: where,
+            OR: [
+              { title: { contains: q, mode: "insensitive" as const } },
+              ...codeVariants.map((variant) => ({
+                subject: { code: { contains: variant, mode: "insensitive" as const } },
+              })),
+              { subject: { name: { contains: q, mode: "insensitive" as const } } },
+              ...synonyms.map((syn) => ({
+                title: { contains: syn, mode: "insensitive" as const },
+              })),
+            ],
+          },
+          select: {
+            id: true,
+            title: true,
+            storedFileName: true,
+            category: { select: { code: true, name: true } },
+            subject: {
+              select: {
+                code: true,
+                name: true,
+                semester: {
+                  select: {
+                    semesterNumber: true,
+                    curriculumVersion: {
+                      select: {
+                        programme: { select: { code: true } },
+                      },
+                    },
+                  },
+                },
+              },
+            },
+          },
+          orderBy: [{ createdAt: "desc" }, { id: "asc" }],
+          take: 12,
+        })
+      : Promise.resolve([]),
   ]);
+
+  const resourceCountsById = await getPublicResourceCounts(
+    matchingResourcesRaw.map((r) => r.id)
+  ).catch(() => ({} as Record<string, { opens: number; downloads: number }>));
+
+  const matchingResources: SearchResourceCardItem[] = matchingResourcesRaw.map(
+    (r) => ({
+      id: r.id,
+      title: r.title,
+      storedFileName: r.storedFileName,
+      categoryCode: r.category.code,
+      categoryName: r.category.name,
+      subjectCode: r.subject.code,
+      subjectName: r.subject.name,
+      programmeCode: r.subject.semester.curriculumVersion.programme.code,
+      semesterNumber: r.subject.semester.semesterNumber,
+      initialCounts: resourceCountsById[r.id] ?? { opens: 0, downloads: 0 },
+    })
+  );
 
   const pageUrl = (n: number) => `/search?${new URLSearchParams({ q, programme, semester: value("semester"), page: String(n) })}`;
 
@@ -174,7 +240,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
               );
             })}
           </div>
-        ) : (
+        ) : matchingResources.length === 0 ? (
           <div className="bg-white dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700 p-12 text-center space-y-3">
             <BookOpen className="w-10 h-10 text-slate-300 mx-auto" />
             <h3 className="text-base font-bold text-slate-800 dark:text-slate-100">No matching subjects found</h3>
@@ -188,6 +254,26 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
               Reset All Filters
             </Link>
           </div>
+        ) : null}
+
+        {matchingResources.length > 0 && (
+          <section className="space-y-4 pt-2" aria-label="Matching Academic Resources">
+            <div className="flex items-center justify-between gap-2 flex-wrap">
+              <h2 className="font-heading text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
+                <FileText className="w-5 h-5 text-blue-600 dark:text-blue-400" />
+                Matching Study Materials &amp; PDFs ({matchingResources.length})
+              </h2>
+              <span className="text-xs text-slate-500 dark:text-slate-400">
+                Open or download resources directly with live usage counters
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {matchingResources.map((item) => (
+                <SearchResourceCard key={item.id} item={item} />
+              ))}
+            </div>
+          </section>
         )}
 
         {/* Pagination Navigation */}

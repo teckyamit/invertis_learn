@@ -1,21 +1,41 @@
 {
+  "id": "/",
   "name": "Invertis Learn",
   "short_name": "Invertis Learn",
-  "description": "Academic Companion for Invertis University students",
+  "description": "A digital learning platform for accessing study materials and academic resources.",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#F7F9FC",
-  "theme_color": "#0052CC",
+  "theme_color": "#2563EB",
+  "lang": "en-IN",
+  "dir": "ltr",
+  "categories": ["education", "books"],
   "icons": [
     {
       "src": "/images/invertis-learn-logo-192.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "/images/invertis-learn-logo-512.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

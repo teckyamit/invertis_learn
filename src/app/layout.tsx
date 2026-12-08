@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { Suspense } from "react";
@@ -7,6 +7,11 @@ import { Footer } from "@/components/layout/Footer";
 import { NavigationProgress } from "@/components/common/NavigationProgress";
 import { GoatCounter } from "@/components/common/GoatCounter";
 import { ThemeProvider, THEME_INIT_SCRIPT } from "@/components/theme/ThemeProvider";
+import { ResourceAnalyticsProvider } from "@/components/analytics/ResourceAnalyticsProvider";
+import { SiteVisitTracker } from "@/components/analytics/SiteVisitTracker";
+import { PwaInstallProvider } from "@/components/pwa/PwaInstallProvider";
+import { PwaInstallBanner } from "@/components/pwa/PwaInstallBanner";
+import { PwaInstallDialog } from "@/components/pwa/PwaInstallDialog";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -67,6 +72,24 @@ export const metadata: Metadata = {
     ],
   },
   manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    title: "Invertis Learn",
+    statusBarStyle: "default",
+  },
+  other: {
+    "mobile-web-app-capable": "yes",
+  },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#2563EB" },
+    { media: "(prefers-color-scheme: dark)", color: "#0F172A" },
+  ],
 };
 
 export default function RootLayout({
@@ -103,18 +126,25 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col bg-[#F7F9FC] dark:bg-[#0F172A] text-[#111827] dark:text-[#F1F5F9] font-sans antialiased selection:bg-blue-100 dark:selection:bg-blue-900/60 selection:text-brand-navy dark:selection:text-blue-100">
         <ThemeProvider>
-          <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-white dark:focus:bg-slate-900 focus:text-brand-navy dark:focus:text-slate-100 focus:font-bold focus:shadow-md focus:ring-2 focus:ring-blue-600 dark:focus:ring-blue-400 focus:rounded-lg">
-            Skip to content
-          </a>
-          <Suspense fallback={null}>
-            <NavigationProgress />
-          </Suspense>
-          <Navbar />
-          <main id="main-content" className="flex-1 w-full">{children}</main>
-          <Footer />
-          <Suspense fallback={null}>
-            <GoatCounter />
-          </Suspense>
+          <ResourceAnalyticsProvider>
+            <SiteVisitTracker />
+          <PwaInstallProvider>
+            <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-white dark:focus:bg-slate-900 focus:text-brand-navy dark:focus:text-slate-100 focus:font-bold focus:shadow-md focus:ring-2 focus:ring-blue-600 dark:focus:ring-blue-400 focus:rounded-lg">
+              Skip to content
+            </a>
+            <Suspense fallback={null}>
+              <NavigationProgress />
+            </Suspense>
+            <Navbar />
+            <main id="main-content" className="flex-1 w-full">{children}</main>
+            <PwaInstallBanner />
+            <Footer />
+            <PwaInstallDialog />
+            <Suspense fallback={null}>
+              <GoatCounter />
+            </Suspense>
+          </PwaInstallProvider>
+          </ResourceAnalyticsProvider>
         </ThemeProvider>
       </body>
     </html>

@@ -5,6 +5,7 @@ import { z } from "zod";
 import { db } from "@/lib/db";
 import { allowAttempt, isCurator, sameOrigin } from "@/lib/access";
 import { activeSubject, publicResource } from "@/lib/resource-policy";
+import { getPublicResourceCounts } from "@/lib/analytics";
 import { savePdf, removeStoredFile } from "@/lib/private-storage";
 import { reportError } from "@/lib/observability";
 import { readBoundedBody } from "@/lib/request-body";
@@ -32,7 +33,15 @@ export async function GET(request: NextRequest) {
       db.academicResource.findMany({ where, orderBy: [{ academicYear: "desc" }, { createdAt: "desc" }, { id: "asc" }], skip: (page - 1) * limit, take: limit }),
       db.academicResource.count({ where }),
     ]);
-    return NextResponse.json({ pyqs, page, limit, total, hasMore: page * limit < total }, { headers: { "Cache-Control": "no-store" } });
+    const countsById = await getPublicResourceCounts(pyqs.map((item) => item.id)).catch(
+      () => ({} as Record<string, { opens: number; downloads: number }>)
+    );
+    const pyqsWithCounts = pyqs.map((item) => ({
+      ...item,
+      openCount: countsById[item.id]?.opens ?? 0,
+      downloadCount: countsById[item.id]?.downloads ?? 0,
+    }));
+    return NextResponse.json({ pyqs: pyqsWithCounts, page, limit, total, hasMore: page * limit < total }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) { return NextResponse.json({ error: "Unable to load papers", incidentId: reportError("pyq.list", error) }, { status: 500 }); }
 }
 export async function POST(request: NextRequest) {

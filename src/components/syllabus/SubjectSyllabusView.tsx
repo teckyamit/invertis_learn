@@ -25,6 +25,8 @@ import {
   Flag
 } from "lucide-react";
 import { Breadcrumbs } from "@/components/syllabus/Breadcrumbs";
+import { useResourceAnalytics } from "@/components/analytics/ResourceAnalyticsProvider";
+import { ResourceCounters } from "@/components/analytics/ResourceCounters";
 import {
   ExternalResourcesSection,
   ExternalResourceItem,
@@ -139,6 +141,7 @@ export function SubjectSyllabusView({
   progressionSlot,
   children
 }: SubjectSyllabusViewProps) {
+  const { trackResourceAction } = useResourceAnalytics();
   // Modal states for Student Material Requests & Content Reporting
   const [requestModalOpen, setRequestModalOpen] = useState(false);
   const [reportModalOpen, setReportModalOpen] = useState(false);
@@ -369,6 +372,7 @@ export function SubjectSyllabusView({
                 <a
                   href={downloadUrl}
                   download={syllabusResource.storedFileName}
+                  onClick={() => trackResourceAction(syllabusResource.id, "DOWNLOAD")}
                   className="inline-flex items-center px-4 py-2 text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-xs transition"
                   title={`Download official syllabus for ${subject.code}`}
                 >
@@ -621,6 +625,10 @@ export function SubjectSyllabusView({
                         </span>
                       )}
                     </div>
+                    <ResourceCounters
+                      resourceId={syllabusResource.id}
+                      className="text-slate-200 dark:text-blue-100 mt-2"
+                    />
                   </div>
                 </div>
 
@@ -630,6 +638,7 @@ export function SubjectSyllabusView({
                     href={openUrl}
                     target="_blank"
                     rel="noopener noreferrer"
+                    onClick={() => trackResourceAction(syllabusResource.id, "OPEN")}
                     className="inline-flex items-center justify-center px-4 py-2 text-xs font-semibold text-slate-100 bg-slate-800 hover:bg-slate-700 hover:text-white rounded-xl border border-slate-700/60 transition shadow-sm flex-1 sm:flex-initial"
                     title="Open syllabus PDF in a new tab"
                   >
@@ -640,6 +649,7 @@ export function SubjectSyllabusView({
                   <a
                     href={downloadUrl}
                     download={syllabusResource.storedFileName}
+                    onClick={() => trackResourceAction(syllabusResource.id, "DOWNLOAD")}
                     className="inline-flex items-center justify-center px-4 py-2 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-500 rounded-xl shadow-sm transition flex-1 sm:flex-initial"
                     title="Download official subject syllabus PDF"
                   >

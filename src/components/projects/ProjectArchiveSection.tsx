@@ -1,5 +1,7 @@
 "use client";
 import { provenanceLabel } from "@/lib/resource-policy";
+import { useResourceAnalytics } from "@/components/analytics/ResourceAnalyticsProvider";
+import { ResourceCounters } from "@/components/analytics/ResourceCounters";
 
 import React, { useState } from "react";
 import {
@@ -44,8 +46,10 @@ export function ProjectArchiveSection({
   projectResources,
 }: ProjectArchiveSectionProps) {
   const [downloadingFile, setDownloadingFile] = useState<string | null>(null);
+  const { trackResourceAction } = useResourceAnalytics();
 
-  const handleDownload = (storedFileName: string, title: string) => {
+  const handleDownload = (resourceId: string, storedFileName: string, title: string) => {
+    trackResourceAction(resourceId, "DOWNLOAD");
     setDownloadingFile(storedFileName);
     const link = document.createElement("a");
     link.href = `/api/projects/download?file=${encodeURIComponent(storedFileName)}&name=${encodeURIComponent(title)}`;
@@ -167,20 +171,23 @@ export function ProjectArchiveSection({
                     )}
                   </div>
 
-                  <div className="pt-2 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between">
-                    <span className="text-[11px] text-slate-400 flex items-center">
-                      <ShieldCheck className="h-3.5 w-3.5 mr-1 text-emerald-600 dark:text-emerald-400" />
-                      Session 2023-2024
-                    </span>
+                  <div className="pt-2 border-t border-slate-200/60 dark:border-slate-700/60 space-y-2">
+                    <ResourceCounters resourceId={res.id} />
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] text-slate-400 flex items-center">
+                        <ShieldCheck className="h-3.5 w-3.5 mr-1 text-emerald-600 dark:text-emerald-400" />
+                        Session 2023-2024
+                      </span>
 
-                    <button
-                      onClick={() => handleDownload(res.storedFileName, res.title)}
-                      disabled={isDownloading}
-                      className="inline-flex items-center px-3.5 py-1.5 text-xs font-semibold text-white bg-indigo-700 hover:bg-indigo-800 rounded-lg shadow-xs transition disabled:opacity-75"
-                    >
-                      <Download className="h-3.5 w-3.5 mr-1.5" />
-                      {isDownloading ? "Downloading..." : "Download PDF"}
-                    </button>
+                      <button
+                        onClick={() => handleDownload(res.id, res.storedFileName, res.title)}
+                        disabled={isDownloading}
+                        className="inline-flex items-center px-3.5 py-1.5 text-xs font-semibold text-white bg-indigo-700 hover:bg-indigo-800 rounded-lg shadow-xs transition disabled:opacity-75"
+                      >
+                        <Download className="h-3.5 w-3.5 mr-1.5" />
+                        {isDownloading ? "Downloading..." : "Download PDF"}
+                      </button>
+                    </div>
                   </div>
                 </div>
               );

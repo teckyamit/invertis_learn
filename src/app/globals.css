@@ -212,3 +212,17 @@ body {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Safe-area notch & standalone PWA bottom home-indicator support */
+.safe-area-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+.safe-area-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.safe-area-inline {
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}

@@ -283,7 +283,10 @@ export default async function SubjectDetailPage({ params: paramsPromise }: PageP
       }}
       syllabusResource={syllabusResource}
       externalResources={subject.externalResources}
-      videoLectures={subject.videoLectures}
+      videoLectures={subject.videoLectures.map((video) => ({
+        ...video,
+        isDbRecord: true,
+      }))}
       isDownloadEligible={isDownloadEligible}
       validationStatus={validationStatus}
       validationNotes={validationNotes}

@@ -16,6 +16,8 @@ import {
   Flag
 } from "lucide-react";
 import { ReportContentModal } from "@/components/modals/ReportContentModal";
+import { useResourceAnalytics } from "@/components/analytics/ResourceAnalyticsProvider";
+import { ResourceCounters } from "@/components/analytics/ResourceCounters";
 
 export interface VideoLectureItem {
   id: string;
@@ -31,6 +33,7 @@ export interface VideoLectureItem {
   language?: string;
   academicLevel?: string;
   verifiedAt?: string;
+  isDbRecord?: boolean;
 }
 
 interface VideoLecturesSectionProps {
@@ -511,6 +514,7 @@ export function VideoLecturesSection({
   subjectName,
   videos = [],
 }: VideoLecturesSectionProps) {
+  const { trackResourceAction } = useResourceAnalytics();
   const [selectedUnit, setSelectedUnit] = useState<string>("ALL");
   const [selectedType, setSelectedType] = useState<string>("ALL");
   const [searchQuery, setSearchQuery] = useState<string>("");
@@ -799,10 +803,19 @@ export function VideoLecturesSection({
                           <span className="hidden sm:inline">Report</span>
                         </button>
 
+                        {video.isDbRecord && (
+                          <ResourceCounters resourceId={video.id} className="mr-auto" />
+                        )}
+
                         <a
                           href={video.youtubeUrl}
                           target="_blank"
                           rel="noopener noreferrer"
+                          onClick={() => {
+                            if (video.isDbRecord) {
+                              trackResourceAction(video.id, "OPEN");
+                            }
+                          }}
                           className="inline-flex items-center px-4 py-2 text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 rounded-xl shadow-xs transition group-hover:shadow"
                         >
                           <span>Watch on YouTube</span>

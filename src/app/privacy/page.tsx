@@ -46,10 +46,10 @@ export default function PrivacyPage() {
             <section className="space-y-3">
               <h2 className="text-lg font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2">
                 <EyeOff className="w-4 h-4 text-blue-600 dark:text-blue-400" />
-                2. Privacy-Friendly, Cookieless Analytics
+                2. Privacy-Respecting Resource &amp; Site Analytics
               </h2>
               <p>
-                We use <strong>GoatCounter</strong>, an open-source, privacy-first web analytics tool. GoatCounter does not track visitors across websites, does not set persistent tracking cookies, and does not store personally identifiable information. We collect strictly non-identifiable aggregate metrics (such as page visits, referrers, and approximate screen resolutions) to understand which academic resources students need most and to optimize website performance.
+                We collect minimal aggregate usage analytics to understand which syllabi, notes, question papers, and learning resources students use most. Publicly, we display only anonymous aggregate open and download counts per resource. For signed-out visitors, an HTTP-only first-party cookie (<code>il_vid</code>) hashed server-side is used to estimate unique aggregate usage and avoid double-counting repeat opens without storing raw IP addresses or browser fingerprints.
               </p>
             </section>
 
